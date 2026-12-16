@@ -76,7 +76,7 @@ Cache normalized paths by geometry, layout and display scale. For Picks reuse a 
 
 ### Remaining surfaces
 
-Only Group, the active build and Picks use ribbons. First run, opening, all Add Person steps, Person, Rename, deletion, Settings, recovery, notices, all voting phases including draw and winner, and the entire website have none. Use leading headings, body paragraphs, Quiet secondary lines and native sections. Pair errors with one nearby recovery action before any secondary way out. Keep pending and group change notices inline above current content. Use native ProgressView with copy for waits outside Building. Align Person’s name with Rename, then state and explanation, then a separate switch section, secondary Reconnect and plain destructive removal. Consent keeps its final action after all links.
+Group, the active build, Picks and the host invitation use ribbons. First run, opening, all Add Person steps, Person, Rename, deletion, Settings, recovery, notices, other voting phases including draw and winner, and the entire website have none. Use leading headings, body paragraphs, Quiet secondary lines and native sections. Pair errors with one nearby recovery action before any secondary way out. Keep pending and group change notices inline above current content. Use native ProgressView with copy for waits outside Building. Align Person’s name with Rename, then state and explanation, then a separate switch section, secondary Reconnect and plain destructive removal. Consent keeps its final action after all links.
 
 ## Routes and notation
 
@@ -390,6 +390,7 @@ How Telescopes Work
 Night Sky
 [ Open in YouTube ]
 
+(Start Voting sheet)
 Blend sends each video ID, title,
 channel name, thumbnail link and
 the order of the picks to Blend's
@@ -402,7 +403,7 @@ names voters type.
 [ Play All in YouTube ]
 ~~~
 
-The two rows illustrate separate disclosure treatments. When privacy applies to the group, every row uses silver. Use ScrollView with a lazy stack of all 1 to 30 picks in Blend order keyed by video ID. Pin Play All as primary. The voting section follows the last row in scroll content. Put the disclosure immediately before the bordered Start Voting button. Use the exact text above plus “Blend doesn’t send your saved names or the reasons for these picks.” Only on tap, freeze all picks in order with their queue generation and send the first 1 to 15. Never start with an empty list. No second start step.
+The two rows illustrate separate disclosure treatments. When privacy applies to the group, every row uses silver. Use ScrollView with a lazy stack of all 1 to 30 picks in Blend order keyed by video ID. Pin Play All as primary. Keep Start Voting in the trailing toolbar at every scroll position. It opens a cancellable sheet without sending data. Put the disclosure immediately before the bordered Start Voting button. Use the exact text above plus “Blend doesn’t send your saved names or the reasons for these picks.” Only on tap, freeze all picks in order with their queue generation and send the first 1 to 15. Never start with an empty list. The sheet button is the only action that sends data.
 
 Lead every row with the reason and band described above. Use a full content width 16:9 slot, aspect fit without cropping, no overlays or corner rounding. Leave 12 below the picture, 4 between wrapping title and channel and 12 before the full width secondary open button. Put “Opened” in Quiet above the button when applicable. Keep the button available for repeats. No row tap. At accessibility sizes keep the same single column, let names and titles wrap freely and move Play All into the scroll above the credit. Never collapse the reason to an icon. Use AsyncImage with the supplied thumbnailURL from YouTube (medium, then default). Reserve space while loading, collapse missing or failed images, never construct URLs. Thumbnails are the only editorial imagery throughout. Never download, cache or serve video.
 
@@ -419,7 +420,7 @@ Night Sky
 < Blend           Picks
 You've opened every pick.
 ... rows ...
-... disclosure ...
+... toolbar invitation ...
 [ Start Voting ]
 
 < Blend           Picks
@@ -428,8 +429,8 @@ Couldn't open YouTube. Try again.
 ~~~
 
 * Open in YouTube calls UIApplication.open with https://www.youtube.com/watch?v=<videoID>. The universal link goes to the YouTube app or Safari. Mark “Opened” only on success for this list session, including the winner. A handoff says nothing about viewing. On failure keep the original action enabled with the inline error above.
-* If both the 3 and 30 video A7 trials open complete playlists in the YouTube app, use https://www.youtube.com/watch_videos?video_ids=<id1>,<id2>,... from the first unopened through the end in order, capped at 50. On success mark every pick sent as “Opened”. On failure mark none from the playlist attempt. No automatic next action on return.
-* If either trial fails, omit the playlist URL from the build. In that case, or if the playlist call returns false, Play All opens the first unopened single link. Continue one at a time. On foreground revalidate, scroll to the next unopened row and show “Open Next in YouTube” as the primary safe area action. It opens that pick once per tap. Keep ordinary row actions. Replace Play All with this continuation while active, moving it below that row at large sizes. When exhausted replace the bulk action with “You’ve opened every pick.” Keep voting and all rows.
+* Use https://www.youtube.com/watch_videos?video_ids=<id1>,<id2>,... from the first unopened through the end in order, capped at 50. On success mark every pick sent as “Opened”. On failure mark none from the playlist attempt. No automatic next action on return.
+* Only if the playlist call returns false, Play All opens the first unopened single link. Continue one at a time. On foreground revalidate, scroll to the next unopened row and show “Open Next in YouTube” as the primary safe area action. It opens that pick once per tap. Keep ordinary row actions. Replace Play All with this continuation while active, moving it below that row at large sizes. When exhausted replace the bulk action with “You’ve opened every pick.” Keep voting and all rows.
 * Allow age restrictions and videos with embedding disabled. Use the planner’s public, processed, region, live, upcoming and 60 second eligibility rules. Let YouTube handle any age check.
 
 ### Changes to the group
@@ -442,7 +443,7 @@ Couldn't open YouTube. Try again.
 The group changed. Blend updated
 the picks.
 [ Play All in YouTube ]
-... list then disclosure ...
+... list ...
 
 < Blend           Picks
 No Videos Found
@@ -490,6 +491,8 @@ Sam (2)               In progress
 ~~~
 
 Use one plain List. Center the phase heading, invitation and QR. Put Share Link and Vote on This Phone side by side with 8 pt between, then Voters with the count trailing and 52 pt minimum rows. Place a 26 by 3 pt horizontal mark 12 before each Ink name. Assign marks strictly by join position starting at Sky, then Lilac, Pear, Rose, Ice, Peach, Mint, Gold and repeat. Voters type their own names. Never match a voter to a saved person or use a saved color assignment. Keep marks stable through fresh sets and rating. At accessibility sizes stack invitation buttons, count below Voters, state below each wrapping name, totals below titles, and all actions in the scroll. Preserve QR quiet space and fit the available width. Use the same stack whenever a long name or URL needs it.
+
+Frame the invitation with two still bundles flowing from each edge, clipped 12 pt short of the white square. Use Quiet before anyone joins, then the first two voter marks in join order, one bundle with one voter. Never read saved identities. Leave the winner free of ribbons so no mark suggests who voted for it.
 
 Center the exact session URL as a QR code via CIFilter.qrCodeGenerator, black on white (21:1), integral module scale near 220 pt, no interpolation, four clear modules on each side. Keep the complete selectable URL wrapping below, even if generation fails (“Share the link to invite voters.”). ShareLink with square.and.arrow.up and “Share Link” opens the system activity view with only that URL. “Vote on This Phone” opens the same page in Safari. If it fails show “Couldn’t open Safari. Share the link instead.” Keep the invitation through both rounds for late arrivals. Use “Voters” as the roster section heading. The QR is functional data. Follow Apple’s activity-views.md › Best practices, “Use the Share button to display an activity view.”
 
