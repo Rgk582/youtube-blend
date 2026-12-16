@@ -78,20 +78,21 @@ final class VoteSleeper: @unchecked Sendable {
         }
     }
 
-    /// Returns the oldest current sleep, waiting for one to begin if needed.
-    @discardableResult
-    func settled() async -> Duration {
-        while true {
-            if let first = lock.withLock({ sleeping.first?.duration }) { return first }
+    /// Waits until `count` sleeps are going on at once.
+    func sleepers(_ count: Int) async {
+        while lock.withLock({ sleeping.count < count }) {
             await withCheckedContinuation { continuation in
                 let resumeNow = lock.withLock {
-                    if sleeping.isEmpty { waiters.append(continuation); return false }
+                    if sleeping.count < count { waiters.append(continuation); return false }
                     return true
                 }
                 if resumeNow { continuation.resume() }
             }
         }
     }
+
+    /// Waits until the loop, or whatever else is running, has gone to sleep.
+    func settled() async { await sleepers(1) }
 
     /// Ends the oldest sleep and returns how long it would have lasted.
     @discardableResult

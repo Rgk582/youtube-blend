@@ -563,7 +563,8 @@ final class VoteSessionControllerTests: XCTestCase {
         let close = c.closeRound()
         await h.until { c.connectionProblem == .rateLimited }
         XCTAssertEqual(c.pendingRequest, .closeRound)
-        // The waiting poll and the waiting close both sleep 2 seconds, in that order.
+        // The poll was asleep first, then the close.
+        await h.sleeper.sleepers(2)
         await h.sleeper.release()
         await h.sleeper.release()
         await close.value
