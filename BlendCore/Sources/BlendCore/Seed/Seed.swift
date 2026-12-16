@@ -1,5 +1,7 @@
 #if DEBUG
 import Foundation
+import ImageIO
+import CoreGraphics
 
 /// Made-up people, videos and voters for UI tests and screenshots. Never touches Google, YouTube or the vote server,
 /// and isn't compiled into release builds. Launch arguments, where only the first is required:
@@ -104,10 +106,57 @@ private actor SeedGoogle: AuthService, YouTubeAPI {
     }
 
     func videos(ids: [String], accessToken: String) async throws -> [Video] {
-        ids.compactMap { id in
+        // Let simulator tests capture the real findingVideos step before the local images arrive.
+        if UserDefaults.standard.bool(forKey: "seed-slow-thumbnails") { try await Task.sleep(for: .seconds(5)) }
+        return ids.compactMap { id -> Video? in
             let parts = id.split(separator: "-").compactMap { Int($0) }
-            return parts.count == 2 ? Self.video(parts[0], parts[1]) : nil
+            guard parts.count == 2 else { return nil }
+            var video = Self.video(parts[0], parts[1])
+            video.thumbnailURL = Self.thumbnail(parts[0], parts[1])
+            return video
         }
+    }
+
+    // Small, local landscape stills for the seeded queue. No remote artwork or account data.
+    private static func thumbnail(_ channel: Int, _ number: Int) -> String? {
+        let url = FileManager.default.temporaryDirectory.appending(path: "sky-\(channel)-\(number).png")
+        if FileManager.default.fileExists(atPath: url.path) { return url.absoluteString }
+        let space = CGColorSpaceCreateDeviceRGB()
+        guard let canvas = CGContext(data: nil, width: 480, height: 270, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        let phase = Double(channel * 9 + number)
+        let horizon = [0xF7A372, 0xB188EA, 0x64CBC8, 0xEF7783, 0x799BEF, 0xECD299][channel]
+        func color(_ rgb: Int) -> CGColor {
+            CGColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
+                    blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        }
+        let sky = [color(horizon), color(0x293D69), color(0x080F29)] as CFArray
+        if let gradient = CGGradient(colorsSpace: space, colors: sky, locations: nil) {
+            canvas.drawLinearGradient(gradient, start: CGPoint(x: 0, y: 55), end: CGPoint(x: 0, y: 270), options: [])
+        }
+        canvas.setFillColor(color(0xFFF8DE))
+        for i in 0..<400 {
+            let x = (sin(Double(i) * 297.7 + phase) + 1) * 240
+            let y = (cos(Double(i) * 79.9 + phase) + 1) * 90 + 90
+            let r = i.isMultiple(of: 12) ? 1.8 : 0.85
+            canvas.fillEllipse(in: CGRect(x: x, y: y, width: r, height: r))
+        }
+        canvas.fillEllipse(in: CGRect(x: 200 + 138 * cos(phase), y: 140 + 34 * sin(phase), width: 54, height: 54))
+        for (layer, shade) in [0x46517F, 0x252F56, 0x0C142E].enumerated() {
+            canvas.setFillColor(color(shade))
+            canvas.move(to: .zero)
+            for x in 0...480 {
+                let t = Double(x) * 0.018 + phase + Double(layer) * 3
+                let y = Double(108 - 33 * layer) + 22 * sin(t) + 9 * cos(t * 3.2) + 3 * sin(t * 19) + sin(t * 92)
+                canvas.addLine(to: CGPoint(x: Double(x), y: y))
+            }
+            canvas.addLine(to: CGPoint(x: 480, y: 0))
+            canvas.fillPath()
+        }
+        guard let image = canvas.makeImage(),
+              let destination = CGImageDestinationCreateWithURL(url as CFURL, "public.png" as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(destination, image, nil)
+        return CGImageDestinationFinalize(destination) ? url.absoluteString : nil
     }
 
     /// IDs have YouTube's 11 characters.

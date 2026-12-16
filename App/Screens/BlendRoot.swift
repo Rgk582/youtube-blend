@@ -37,6 +37,9 @@ struct BlendRoot: View {
             .environment(\.gutter, g.size.width < 375 ? 16 : 22)
             .environment(\.inFlow, type.isAccessibilitySize || g.size.height < 480)
             .tint(.ink)
+            #if DEBUG
+            .preferredColorScheme(UserDefaults.standard.bool(forKey: "seed-light") ? .light : nil)
+            #endif
             .announceChanges(model.vote.notice)
             .announceChanges(
                 model.vote.winnerStatus == .confirmed
