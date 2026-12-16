@@ -172,11 +172,7 @@ final class BlenderTests: XCTestCase {
         let (four, candidates) = F.overlappingFour(showNames: [false, true, true, true])
         let members = Array(four.prefix(3))
         for item in blend(members, candidates).items {
-            let contributors = members.filter { item.affinities[$0.id]! > 0.3 }
-            if contributors.contains(where: { !$0.showName }) {
-                XCTAssertEqual(item.explanation, "Matches this group's taste")
-            }
-            XCTAssertFalse(item.explanation.split(separator: " ").contains { $0.hasPrefix("ana") }, item.explanation)
+            XCTAssertEqual(item.explanation, "Matches this group's taste")
         }
     }
 
@@ -186,9 +182,9 @@ final class BlenderTests: XCTestCase {
         XCTAssertEqual(items.first { $0.video.channelID == "anaben" }!.explanation, "2 of you follow Anaben")
         XCTAssertEqual(items.first { $0.video.channelID == "together" }!.explanation, "4 of you follow Together")
         for item in items {
-            XCTAssertFalse(item.explanation.split(separator: " ").contains { $0.hasPrefix("ana") }, item.explanation)
             let digits = item.explanation.filter(\.isNumber)
-            XCTAssertTrue(digits.isEmpty || item.explanation.hasPrefix(digits + " of you"), item.explanation)
+            XCTAssertTrue(item.explanation == Explanation.fallback || (!digits.isEmpty && item.explanation.hasPrefix(digits + " of you")),
+                          item.explanation)
         }
     }
 

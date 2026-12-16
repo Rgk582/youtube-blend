@@ -18,8 +18,9 @@ enum Explanation {
         let topicFans = contributors.filter { Scoring.topicCosine(item.topicKeys, members[$0].profile.topics) > 0 }
         let topic = label(item.topicKeys, fans: topicFans.map { members[$0] })
 
-        if contributors.contains(where: { !members[$0].showName }) {
-            // Hidden members are never named, and in small groups a count would single them out.
+        if members.contains(where: { !$0.showName }) {
+            // Naming only the others would show which picks are about the hidden person, so this covers every pick.
+            // In small groups even a count would single them out.
             guard members.count > 3 else { return fallback }
             if followers.count >= 2 { return "\(followers.count) of you follow \(channel)" }
             if let topic, topicFans.count >= 2 { return "\(topicFans.count) of you are into \(topic)" }
