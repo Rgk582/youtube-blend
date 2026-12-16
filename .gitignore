@@ -1,0 +1,18 @@
+# Node and build output
+node_modules/
+dist/
+.vercel/
+
+# Secrets and local files
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+.DS_Store
+
+# Planning notes, kept local only
+PLAN.md
+PLAN-REVIEW-LOG.md
+SESSION.md
+research/

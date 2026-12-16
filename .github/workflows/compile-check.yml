@@ -1,0 +1,39 @@
+name: Compile Check
+on:
+  push:
+    branches: [wip]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)"
+          xcodebuild -version | tee xcode.txt
+          brew install xcodegen && xcodegen generate
+          CONFIG=$(cat ci/compile-config 2>/dev/null || echo Debug)   # put "Release" there on wip to check a release build
+          set +e
+          xcodebuild -project Blend.xcodeproj -scheme Blend -configuration "$CONFIG" -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > build.log 2>&1
+          echo $? > status.txt
+          grep -E "error:|fatal error" build.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -300 > errors.txt
+          if [ "$(cat status.txt)" != 0 ] && [ ! -s errors.txt ]; then tail -80 build.log > errors.txt; fi
+      - name: Save results to ci-errors
+        if: always()
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          mkdir -p /tmp/out && cp errors.txt status.txt xcode.txt /tmp/out/ 2>/dev/null; echo "$SHA" > /tmp/out/commit.txt
+          cd /tmp/out && git init -q -b ci-errors && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Compile results for $SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-errors
+      - name: Fail on errors
+        run: test "$(cat status.txt)" = 0

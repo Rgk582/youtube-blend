@@ -1,0 +1,36 @@
+name: Blend
+options:
+  bundleIdPrefix: com.rgk582
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Manual        # built unsigned; the sideloading tool signs it
+    DEVELOPMENT_TEAM: ""
+packages:
+  BlendCore:
+    path: BlendCore
+targets:
+  Blend:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rgk582.blend
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Blend
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+    dependencies:
+      - package: BlendCore
+    # ci/add_uitests.py looks for the next line
+    scheme: {}

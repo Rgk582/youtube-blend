@@ -1,0 +1,23 @@
+# YouTube Blend
+
+Find YouTube videos that everyone in a group of friends in the same room will enjoy, from their YouTube likes, subscriptions and optional watch history, and play them as a shared queue.
+Runs on: iPhone app (SwiftUI), built on GitHub Actions Macs.
+
+## Commands
+No Xcode here: every build runs on GitHub Actions. Work on branch `fixes`, then push it to a job branch:
+- `git push -qf origin fixes:wip` compiles (results on `ci-errors`), `fixes:coretest` runs `swift test` on BlendCore (`ci-core`), `fixes:fulltest` runs UI tests (`ci-fulltest`).
+- Read results: `git fetch -q origin ci-errors && git show origin/ci-errors:status.txt` (0 = pass; check `commit.txt` matches HEAD, see `errors.txt`, `output.txt` or `results.txt`).
+- Pushing `main` builds the unsigned `Blend.ipa` release: `gh api repos/Rgk582/youtube-blend/releases?per_page=1`.
+
+## Conventions
+- Make the smallest change that fully solves the task: use the ponytail skill.
+- Before UI work, load the design-direction and antislop skills.
+
+## Gotchas
+None yet. Add anything that had to be corrected twice.
+
+## Every session
+- At the start: load saved context with /save-session-coding.
+- Before a new piece of work: run /skill-finder for that task and use what fits.
+- For a new task described loosely: offer /prompt-master first.
+- At the end, or when asked: save context with /save-session-coding.

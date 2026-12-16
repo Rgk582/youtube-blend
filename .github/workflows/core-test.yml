@@ -1,0 +1,33 @@
+name: Core Test
+on:
+  push:
+    branches: [coretest]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: coretest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test BlendCore
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)"
+          set +e
+          swift test --package-path BlendCore > test.log 2>&1
+          echo $? > status.txt
+          tail -80 test.log > output.txt
+      - name: Save results to ci-core
+        if: always()
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          mkdir -p /tmp/out && cp output.txt status.txt /tmp/out/ 2>/dev/null; echo "$SHA" > /tmp/out/commit.txt
+          cd /tmp/out && git init -q -b ci-core && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Core test results for $SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-core
+      - name: Fail on errors
+        run: test "$(cat status.txt)" = 0

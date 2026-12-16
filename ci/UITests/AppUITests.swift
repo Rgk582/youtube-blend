@@ -1,0 +1,106 @@
+import XCTest
+
+class AppUITestCase: XCTestCase {
+    let app = XCUIApplication()
+    static var stepNumber = 0
+    var failures = 0
+
+    override func setUp() { super.setUp(); continueAfterFailure = true }
+    override func record(_ issue: XCTIssue) { failures += 1; super.record(issue) }
+
+    func mark(_ text: String) { print(String(format: "MARK %.3f %@", Date().timeIntervalSince1970, text)) }
+
+    /// Starts the app. No seed data or harness yet, so it waits for the home title instead of a tab bar.
+    func launch(extra: [String] = []) {
+        app.launchArguments = extra
+        app.launch()
+        mark("LAUNCHED \(name) ok=\(app.staticTexts["Blend"].waitForExistence(timeout: 30))")
+    }
+
+    /// One user action: timed, marked OK or FAIL, screenshot after.
+    func step(_ title: String, _ body: () -> Void) {
+        Self.stepNumber += 1
+        let n = String(format: "%03d", Self.stepNumber), before = failures, start = Date()
+        mark("STEP BEGIN \(n) \(title)")
+        XCTContext.runActivity(named: "\(n) \(title)") { _ in body() }
+        let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "\(n) \(title)"; shot.lifetime = .keepAlways; add(shot)
+        mark(String(format: "STEP END %@ %.0fms %@ :: %@", n, Date().timeIntervalSince(start) * 1000, failures == before ? "OK" : "FAIL", title))
+    }
+
+    /// A soft check: marks the failure, prints the screen's element tree, keeps going.
+    func check(_ cond: @autoclosure () -> Bool, _ msg: String, file: StaticString = #filePath, line: UInt = #line) {
+        if cond() { return }
+        mark("CHECK FAIL: \(msg)")
+        print("TREE BEGIN \(msg)\n\(app.debugDescription.prefix(6000))\nTREE END")
+        XCTFail(msg, file: file, line: line)
+    }
+
+    @discardableResult func waitFor(_ e: XCUIElement, _ t: Double = 5, _ msg: String) -> Bool {
+        let ok = e.waitForExistence(timeout: t); check(ok, msg); return ok
+    }
+    func tapIf(_ e: XCUIElement, _ t: Double = 3) -> Bool {
+        if e.waitForExistence(timeout: t) && e.isHittable { e.tap(); return true }; return false
+    }
+    func button(_ s: String) -> XCUIElement { app.buttons[s].firstMatch }
+    func label(_ s: String) -> NSPredicate { NSPredicate(format: "label == %@", s) }
+
+    /// Taps a tab until it's really selected: taps get lost while the app stalls.
+    func tab(_ name: String) {
+        let b = app.tabBars.buttons[name]
+        guard waitFor(b, 5, "tab \(name)") else { return }
+        for _ in 0..<3 { b.tap(); usleep(600_000); if b.isSelected { return } }
+    }
+
+    func scrollTo(_ e: XCUIElement, max: Int = 10) {
+        var n = 0
+        while (!e.exists || !e.isHittable) && n < max { app.swipeUp(velocity: .slow); n += 1 }
+        n = 0
+        while (!e.exists || !e.isHittable) && n < max { app.swipeDown(velocity: .slow); n += 1 }
+    }
+
+    /// The keyboard's Cancel and Done bar must be there exactly once. The app tags its buttons with these ids.
+    @discardableResult func keyboardBar(_ whereText: String, tapDone: Bool = true) -> Bool {
+        let done = app.buttons.matching(identifier: "keyboard-done")
+        let ok = done.firstMatch.waitForExistence(timeout: 3)
+        check(ok, "keyboard Done bar \(whereText)")
+        if ok { check(done.count == 1, "one keyboard bar \(whereText)"); if tapDone { done.firstMatch.tap() } }
+        return ok
+    }
+
+    /// Taps a destructive row, then the same choice in the popover it opens. Taps by position because the
+    /// popover's button can report itself not hittable while it animates in. Never ask a disappearing element
+    /// whether it's hittable: that throws.
+    @discardableResult func tapAndConfirm(_ title: String) -> Bool {
+        let row = button(title); scrollTo(row)
+        let first = row.frame
+        for _ in 0..<2 {
+            guard tapIf(row) else { return false }
+            for _ in 0..<10 {
+                usleep(500_000)
+                let others = app.buttons.matching(label(title)).allElementsBoundByIndex.filter { $0.exists && $0.frame != first && !$0.frame.isEmpty }
+                guard !others.isEmpty else { continue }
+                usleep(800_000)
+                app.buttons.matching(label(title)).allElementsBoundByIndex.filter { $0.exists && $0.frame != first && !$0.frame.isEmpty }
+                    .last?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                for _ in 0..<4 { sleep(1); if !row.exists { return true } }
+                break
+            }
+        }
+        return !row.exists
+    }
+
+    func closeSheet() {
+        for t in ["Cancel", "Done", "Close"] {
+            let b = app.navigationBars.buttons[t].firstMatch
+            if b.exists && b.isHittable { b.tap(); usleep(800_000); return }
+        }
+        app.swipeDown(velocity: .fast)
+    }
+}
+
+final class A_SmokeTests: AppUITestCase {
+    func test01_Launch() {
+        launch()
+        step("Home shows the app title") { waitFor(app.staticTexts["Blend"], 10, "Blend title on home") }
+    }
+}

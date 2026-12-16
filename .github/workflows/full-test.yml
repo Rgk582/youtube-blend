@@ -1,0 +1,97 @@
+name: Full test
+on:
+  push:
+    branches: [fulltest]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fulltest
+  cancel-in-progress: true
+env:
+  APP_ID: com.rgk582.blend
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode and simulator
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          c = [x for k, v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')]
+          pref = ['iPhone 17 Pro', 'iPhone 16 Pro', 'iPhone 17', 'iPhone 16']
+          print(next((x for p in pref for x in c if x['name'] == p), c[-1])['udid'])")
+          echo "UDID=$UDID" >> $GITHUB_ENV
+      - name: Build for testing
+        run: |
+          mkdir -p out
+          brew install xcodegen && python3 ci/add_uitests.py && xcodegen generate
+          set +e
+          xcodebuild build-for-testing -project Blend.xcodeproj -scheme Blend -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > out/build.log 2>&1
+          STATUS=$?; echo "build status $STATUS" > out/build-status.txt
+          grep -E "error:" out/build.log | sed "s#$GITHUB_WORKSPACE/##" | sort -u | head -200 > out/build-errors.txt
+          exit $STATUS
+      - name: Boot and install
+        timeout-minutes: 10
+        run: |
+          boot() { xcrun simctl boot "$1" 2>/dev/null; perl -e 'alarm shift; exec @ARGV' 300 xcrun simctl bootstatus "$1" -b; }
+          if ! boot "$UDID"; then
+            xcrun simctl shutdown "$UDID" 2>/dev/null; xcrun simctl erase "$UDID"
+            if ! boot "$UDID"; then
+              RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
+              UDID=$(xcrun simctl create "Fresh" "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro" "$RT")
+              echo "UDID=$UDID" >> $GITHUB_ENV; boot "$UDID"
+            fi
+          fi
+          xcrun simctl ui "$UDID" appearance dark
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Blend.app
+      - name: Run the UI tests
+        run: |
+          ONLY=""
+          while read -r t; do t=$(echo "$t" | xargs); [ -z "$t" ] && continue; ONLY="$ONLY -only-testing:BlendUITests/$t"; done < ci/only-testing.txt
+          set +e
+          xcodebuild test-without-building -project Blend.xcodeproj -scheme Blend -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build \
+            -parallel-testing-enabled NO -test-timeouts-enabled NO $ONLY \
+            -resultBundlePath out/result.xcresult CODE_SIGNING_ALLOWED=NO > out/test.log 2>&1
+          STATUS=$?; echo "test status $STATUS" > out/test-status.txt
+          grep -E "^MARK " out/test.log > out/marks.txt
+          grep -E "error:|Test Case .* (passed|failed)|Executed " out/test.log | head -400 > out/results.txt
+          exit $STATUS
+      - name: Collect logs, crashes and screenshots
+        if: always()
+        run: |
+          mkdir -p out/crashes out/shots
+          find ~/Library/Logs/DiagnosticReports -iname "*Blend*" -mmin -60 -exec cp {} out/crashes/ \; 2>/dev/null || true
+          xcrun simctl spawn "$UDID" log show --last 30m --style compact --predicate 'process == "Blend" AND (messageType == fault OR messageType == error)' > out/warnings.txt 2>/dev/null || true
+          if [ -d out/result.xcresult ]; then
+            xcrun xcresulttool export attachments --path out/result.xcresult --output-path out/att >/dev/null 2>&1 || true
+            python3 - <<'PY'
+          import json, os, re, subprocess
+          man = "out/att/manifest.json"
+          if os.path.exists(man):
+              n = 0
+              for test in json.load(open(man)):
+                  tname = test.get("testIdentifier", "test").split("/")[-1]
+                  for a in test.get("attachments", []):
+                      n += 1
+                      name = re.sub(r"[^A-Za-z0-9 ._-]", "", a.get("suggestedHumanReadableName", ""))[:80]
+                      subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "55", "-Z", "900",
+                                      os.path.join("out/att", a["exportedFileName"]), "--out", f"out/shots/{n:04d} {tname} {name}.jpg"],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          PY
+            rm -rf out/att out/result.xcresult
+          fi
+      - name: Save results to ci-fulltest
+        if: always()
+        run: |
+          echo "$(git rev-parse --short HEAD)" > out/commit.txt
+          cd out && git init -q -b ci-fulltest && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Full test ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-fulltest
