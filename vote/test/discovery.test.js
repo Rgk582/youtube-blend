@@ -6,6 +6,7 @@ import { handle } from '../src/worker.js';
 const topics = ['cooking', 'astronomy'];
 const candidate = { id: 'abcdef12345', title: 'A recipe', days: 7, newChannel: true };
 const respond = values => async (url, options) => {
+  assert.equal(options.redirect, 'manual');
   assert.match(url, /gemini-3\.8-flash:generateContent$/);
   assert.equal(options.headers['x-goog-api-key'], 'test');
   assert.ok(!options.body.includes('privateName'));
