@@ -79,11 +79,14 @@ public struct TasteProfile: Codable, Sendable, Equatable {
 }
 
 /// Video metadata from `videos.list` (snippet, topicDetails, contentDetails, status). Kept in memory only.
+/// Videos open in the YouTube app, so `embeddable` and `ageRestricted` no longer filter anything.
 public struct Video: Codable, Sendable, Identifiable, Hashable {
     public var id: String
     public var channelID: String
     public var channelTitle: String
     public var title: String
+    /// From `snippet.thumbnails` (medium, else default). Never built by hand.
+    public var thumbnailURL: String?
     public var tags: [String]
     public var topics: [String]
     public var categoryID: String?
@@ -99,11 +102,12 @@ public struct Video: Codable, Sendable, Identifiable, Hashable {
     /// When set, playback is allowed only in these regions.
     public var allowedRegions: Set<String>?
 
-    public init(id: String, channelID: String, channelTitle: String, title: String, tags: [String] = [], topics: [String] = [],
+    public init(id: String, channelID: String, channelTitle: String, title: String, thumbnailURL: String? = nil, tags: [String] = [], topics: [String] = [],
                 categoryID: String? = nil, durationSeconds: Int, publishedAt: Date, isLiveOrUpcoming: Bool = false,
                 embeddable: Bool = true, isPublic: Bool = true, isProcessed: Bool = true, ageRestricted: Bool = false,
                 blockedRegions: Set<String> = [], allowedRegions: Set<String>? = nil) {
-        self.id = id; self.channelID = channelID; self.channelTitle = channelTitle; self.title = title; self.tags = tags
+        self.id = id; self.channelID = channelID; self.channelTitle = channelTitle; self.title = title
+        self.thumbnailURL = thumbnailURL; self.tags = tags
         self.topics = topics; self.categoryID = categoryID; self.durationSeconds = durationSeconds; self.publishedAt = publishedAt
         self.isLiveOrUpcoming = isLiveOrUpcoming; self.embeddable = embeddable; self.isPublic = isPublic
         self.isProcessed = isProcessed; self.ageRestricted = ageRestricted; self.blockedRegions = blockedRegions

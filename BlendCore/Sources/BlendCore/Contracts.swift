@@ -115,19 +115,3 @@ public protocol PeopleStoring: Actor {
     /// Fires after any change that affects the queue: expiry, authorization loss, name switch, deletion (R6).
     var changes: AsyncStream<Void> { get }
 }
-
-// MARK: Player (owner D, implemented in the app target)
-
-public enum PlayerEvent: Sendable, Equatable {
-    case ready, playing, paused, ended, autoplayBlocked
-    /// IFrame API error code. 153 is an app bug and must not be skipped (P2).
-    case error(Int)
-}
-
-@MainActor
-public protocol VideoPlayer: AnyObject {
-    var events: AsyncStream<PlayerEvent> { get }
-    func load(videoID: String)
-    func play()
-    func pause()
-}
