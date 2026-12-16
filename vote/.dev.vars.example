@@ -1,0 +1,2 @@
+# Dev-only HMAC key for wrangler dev. Copy to .dev.vars. Never use this value in production.
+CODE_KEY="dev-only-not-a-secret-0123456789abcdef"

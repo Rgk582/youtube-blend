@@ -1,0 +1,67 @@
+# Blend group voting server. Keys checked against Cloudflare's docs on 2026-12-16:
+#   Durable Objects SQLite class: https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/
+#     (that page now prefers an `exports` map; the `migrations` array below is the supported legacy form:
+#      https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/)
+#   Alarms and deleteAll: https://developers.cloudflare.com/durable-objects/api/alarms/
+#     and https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#deleteall
+#   Static assets: https://developers.cloudflare.com/workers/static-assets/binding/
+#   Custom domains: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+#   Rate limiting binding: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+#   Workers Logs (kept off): https://developers.cloudflare.com/workers/observability/logs/workers-logs/
+#
+# Secret, not in this file: CODE_KEY (HMAC key for session codes). Create it with
+#   openssl rand -base64 32 | npx wrangler secret put CODE_KEY
+# For `wrangler dev`, copy .dev.vars.example to .dev.vars.
+
+name = "blend-vote"
+main = "src/worker.js"
+# 2026-02-24 or later makes deleteAll() also remove the alarm.
+compatibility_date = "2026-12-01"
+
+# Served only on the custom domain, never on workers.dev.
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "vote.ryanhq.me"
+custom_domain = true
+
+[assets]
+directory = "./public/"
+binding = "ASSETS"
+# The Worker adds the security headers to every response, pages included.
+run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "VOTE_SESSION"
+class_name = "VoteSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VoteSession"]
+
+# Limits are per Cloudflare location and approximate; period must be 10 or 60.
+[[ratelimits]]
+name = "CREATE_LIMITER"   # session creation, keyed by client IP
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
+
+[[ratelimits]]
+name = "KEYED_LIMITER"    # requests with a host or voter key, keyed by that key
+namespace_id = "1002"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+[[ratelimits]]
+name = "ANON_LIMITER"     # requests without a valid key, keyed by client IP
+namespace_id = "1003"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+# No request logs of our own (rule V5).
+[observability]
+enabled = false
