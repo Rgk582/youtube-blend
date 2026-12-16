@@ -21,7 +21,7 @@ struct PersonScreen: View {
     private var person: AccountRecord? { model.people.first { $0.id == id } }
     var body: some View {
         Form {
-            VoteNotice().listRowBackground(Color.room)
+            if model.vote.notice != nil { VoteNotice().listRowBackground(Color.room) }
             if let p = person {
                 let name = model.name(p)
                 let index = model.people.firstIndex { $0.id == id } ?? 0

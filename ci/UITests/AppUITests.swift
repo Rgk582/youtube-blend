@@ -153,7 +153,7 @@ final class BlendTests: AppUITestCase {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
     private func tap(_ id: String) {
-        let e = find(id)
+        let e = id == "Blend" ? button(id) : find(id)
         if !e.waitForExistence(timeout: 2) || !e.isHittable { scrollTo(e, max: 4) }
         check(e.exists && e.isHittable, "Can tap \(id)")
         e.tap()
@@ -366,7 +366,7 @@ final class BlendTests: AppUITestCase {
         build(true)
     }
     func testPrivacy() {
-        start()
+        start(3, ["-seed-check-cache", "YES"])
         person()
         step("Private") {
             toggle()
@@ -377,6 +377,16 @@ final class BlendTests: AppUITestCase {
         let reasons = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Why this pick'"))
         check(reasons.firstMatch.label.contains("Matches this group's taste"), "Only generic reasons")
         check(!reasons.firstMatch.label.contains("Sam"), "No hidden name")
+        step("Private queue end") {
+            for _ in 0..<18 {
+                if button("lastPick").exists && button("lastPick").isHittable { break }
+                app.swipeUp(velocity: .fast)
+            }
+            check(button("lastPick").isHittable, "Reached the last pick")
+            let stats = button("voteToolbar").value as? String
+            mark("Cache: \(stats ?? "none")")
+            check(stats == "picks=30 renders=1", "All 30 private picks share one raster")
+        }
     }
     func testAccessibility() {
         start(3, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityExtraLarge"])
@@ -385,6 +395,62 @@ final class BlendTests: AppUITestCase {
         step("Large row") { app.swipeUp(velocity: .slow) }
         invite()
         step("Large voters") { app.swipeUp(velocity: .slow) }
+    }
+    func testGroupChange() {
+        start()
+        build()
+        invite()
+        step("Return to Picks") {
+            app.navigationBars.buttons.firstMatch.tap()
+            waitFor(find("voteToolbar"), 5, "Voting return")
+            check(find("voteToolbar").label == "View Voting", "Active vote")
+        }
+        step("Return to Group") {
+            app.navigationBars.buttons.firstMatch.tap()
+            waitFor(button("View Voting"), 5, "Return to vote from Group")
+        }
+        person()
+        step("Limit name disclosure") { toggle() }
+        app.navigationBars.buttons.firstMatch.tap()
+        step("Resume Voting") {
+            tap("View Voting")
+            see("Swipe Round")
+        }
+        app.navigationBars.buttons.firstMatch.tap()
+        person()
+        step("Group changed") {
+            tap("Forget This Person")
+            tap("confirmRemoval")
+            see("Voting ended because the group changed")
+            check(!button("View Voting").exists, "Session invalidated")
+        }
+    }
+    func testDuplicateNames() {
+        start(2)
+        for i in 0..<2 {
+            tap("person\(i)")
+            tap("Rename")
+            let field = find("nameField")
+            field.tap()
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: i == 0 ? 3 : 2))
+            field.typeText("Evergreen Mountain")
+            tap("Save")
+            waitFor(find("nameToggle"), 5, "Name saved")
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+        step("Long duplicate names") {
+            let second = find("person1")
+            check(second.label.contains("Evergreen Mountain (2)"), "Local ordinal")
+        }
+    }
+    func testCancelBuild() {
+        start(2, ["-seed-slow-thumbnails", "YES"])
+        step("Cancel build") {
+            tap("Blend")
+            see("Finding recent videos…")
+            app.navigationBars.buttons.firstMatch.tap()
+            waitFor(button("Add Person"), 5, "Group after Back")
+        }
     }
     func testNobody() {
         start(3, ["-seed-vote", "nobody"])

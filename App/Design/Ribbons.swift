@@ -88,8 +88,11 @@ struct Weave: View {
 
 // Each Picks screen owns its rendered bands. Path keys contain no participant data.
 @MainActor final class BandCache {
-    private var paths: [String: [Path]] = [:]
-    private var images: [String: UIImage] = [:]
+    private var paths: [Int: [Path]] = [:]
+    #if DEBUG
+        private(set) var renders = 0
+    #endif
+    private var images: [[Int]: UIImage] = [:]
     private var environment = ""
     private var roster: [UUID] = []
     private var visible: [Bool] = []
@@ -108,11 +111,11 @@ struct Weave: View {
             images.removeAll()
             environment = key
         }
-        let id = slots.description
+        let id = slots.map { $0 % Color.slots.count }
         if let image = images[id] { return image }
         let lanes = slots.count > 8 ? 1 : max(1, slots.count)
         let count = lanes == 1 ? 31 : max(3, Int((30.0 / Double(lanes)).rounded()))
-        let geometry = String(lanes)
+        let geometry = lanes
         if paths[geometry] == nil {
             var lines: [Path] = []
             for i in 0..<lanes {
@@ -169,7 +172,7 @@ struct Weave: View {
         if images.count >= 64 { images.removeAll() }
         images[id] = image
         #if DEBUG
-            print("Rendered pick band")
+            renders += 1
         #endif
         return image
     }

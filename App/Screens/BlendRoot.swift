@@ -8,6 +8,7 @@ enum Route: Hashable {
 @MainActor @Observable final class Navigation {
     var path: [Route] = []
     var adding = false
+    var showDraw = false
     func home(add: Bool = false) {
         path = []
         adding = add
@@ -38,9 +39,15 @@ struct BlendRoot: View {
             .environment(\.inFlow, type.isAccessibilitySize || g.size.height < 480)
             .tint(.ink)
             #if DEBUG
-            .preferredColorScheme(UserDefaults.standard.bool(forKey: "seed-light") ? .light : nil)
+                .preferredColorScheme(UserDefaults.standard.bool(forKey: "seed-light") ? .light : nil)
             #endif
-            .announceChanges(model.vote.notice)
+            .onChange(of: model.vote.winnerStatus) { _, status in
+                nav.showDraw = status == .drawing && nav.path.last == .voting
+            }
+            .onChange(of: nav.path) { _, path in
+                if path.last != .voting { nav.showDraw = false }
+            }
+            .announceChanges(model.vote.connectionProblem == .rateLimited ? nil : model.vote.notice)
             .announceChanges(
                 model.vote.winnerStatus == .confirmed
                     ? model.vote.result.map { "Winner. \($0.sentence) \($0.winner.title)" } : nil)
@@ -84,6 +91,7 @@ private struct GroupScreen: View {
     @Environment(\.gutter) private var pad
     @Environment(\.inFlow) private var flow
     @ScaledMetric(relativeTo: .largeTitle) private var title = 45.0
+    private var inlineControls: Bool { flow || (!ready && model.people.count > 2) }
     private var ready: Bool { model.members.count >= 2 }
     var body: some View {
         ScrollView {
@@ -116,12 +124,14 @@ private struct GroupScreen: View {
                         SectionTitle("People").padding(.horizontal, pad).padding(.top, 12)
                         Roster()
                         add.padding(.horizontal, pad).padding(.top, 12)
-                        if flow { controls }
+                        if inlineControls { controls }
                     }
                 }
             }.padding(.bottom, 16)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { if !flow && !model.people.isEmpty && model.isLoaded { controls } }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !inlineControls && !model.people.isEmpty && model.isLoaded { controls }
+        }
         .page("Blend").toolbar(.hidden, for: .navigationBar)
     }
     private var add: some View {
@@ -183,7 +193,6 @@ private struct Roster: View {
             ViewThatFits(in: .horizontal) {
                 if weave && !type.isAccessibilitySize && available > 0 {
                     rows(side: true, slots: slots)
-                        .padding(.trailing, width * 0.52 + 12)
                         .overlayPreferenceValue(Centers.self) { anchors in
                             GeometryReader { g in
                                 let centers = slots.compactMap { i in anchors[model.people[i].id].map { g[$0].y } }
@@ -232,9 +241,10 @@ private struct Roster: View {
                         }.fixedSize(horizontal: side, vertical: true)
                         Spacer(minLength: 0)
                         if !side { chevron }
-                    }.padding(.vertical, 12).frame(
-                        maxWidth: .infinity, minHeight: compact ? 82 : 110, alignment: .leading
-                    ).contentShape(Rectangle())
+                    }.padding(.trailing, side ? width * 0.52 + 12 : 0)
+                        .padding(.vertical, 12).frame(
+                            maxWidth: .infinity, minHeight: compact ? 82 : 110, alignment: .leading
+                        ).contentShape(Rectangle())
                 }.buttonStyle(.plain).accessibilityElement(children: .combine).accessibilityIdentifier("person\(index)")
             }
         }.padding(.leading, pad)

@@ -8,6 +8,9 @@ struct PicksScreen: View {
     @Environment(\.inFlow) private var flow
     @Environment(\.scenePhase) private var phase
     @State private var cache = BandCache()
+    #if DEBUG
+        @State private var bandStats = ""
+    #endif
     @State private var disclosure = false
     @AccessibilityFocusState private var focused: String?
     private var current: String? { model.playsOneAtATime ? model.nextPick?.id : nil }
@@ -18,7 +21,7 @@ struct PicksScreen: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    VoteNotice()
+                    if model.vote.notice != nil { VoteNotice() }
                     if model.picksFollowGroupChange {
                         Text("The group changed. Blend updated the picks.").onAppear {
                             AccessibilityNotification.Announcement("The group changed. Blend updated the picks.").post()
@@ -35,7 +38,15 @@ struct PicksScreen: View {
                         }
                     }
                 }.padding(.horizontal, pad).padding(.vertical, 16)
-            }.onChange(of: phase) { _, new in
+            }
+            #if DEBUG
+                .onScrollPhaseChange { _, phase in
+                    if phase == .idle && UserDefaults.standard.bool(forKey: "seed-check-cache") {
+                        bandStats = "picks=\(model.picks.count) renders=\(cache.renders)"
+                    }
+                }
+            #endif
+            .onChange(of: phase) { _, new in
                 if new == .active, let current {
                     proxy.scrollTo(current, anchor: .top)
                     focused = current
@@ -55,6 +66,9 @@ struct PicksScreen: View {
                 Button(model.vote.returnable ? "View Voting" : "Start Voting") {
                     if model.vote.returnable { nav.path.append(.voting) } else { disclosure = true }
                 }.accessibilityIdentifier("voteToolbar")
+                    #if DEBUG
+                        .accessibilityValue(bandStats)
+                    #endif
             }
         }
         .sheet(isPresented: $disclosure) {
@@ -125,6 +139,7 @@ private struct PickRow: View {
             if model.failedToOpen == item.id { Text("Couldn’t open YouTube. Try again.").foregroundStyle(Color.alert) }
             Button("Open in YouTube") { Task { await model.open(item.id) } }
                 .buttonStyle(ActionStyle(primary: false)).accessibilityLabel("Open in YouTube, \(v.title)")
+                .accessibilityIdentifier(item.id == model.picks.last?.id ? "lastPick" : "openPick")
         }
     }
 }

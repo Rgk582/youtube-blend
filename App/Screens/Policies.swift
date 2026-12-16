@@ -53,7 +53,7 @@ struct SettingsScreen: View {
     @State private var deleting = false
     var body: some View {
         Form {
-            VoteNotice().listRowBackground(Color.room)
+            if model.vote.notice != nil { VoteNotice().listRowBackground(Color.room) }
             Text("To cast to a TV, use the YouTube app.").listRowBackground(Color.room)
             Section("Group Voting") {
                 VStack(alignment: .leading, spacing: 16) { ForEach(Policies.voting, id: \.self) { Text($0) } }
