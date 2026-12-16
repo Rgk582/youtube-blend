@@ -184,6 +184,7 @@ final class BlendTests: AppUITestCase {
         step("Invitation") {
             tap("sendVote")
             see("Swipe Round")
+            waitFor(button("Share Link"), 6, "Share action")
             usleep(500000)
         }
     }
@@ -201,6 +202,7 @@ final class BlendTests: AppUITestCase {
         step("Consent end") {
             let agree = button("Agree and Continue")
             scrollTo(agree, max: 5)
+            app.swipeUp(velocity: .fast)
             check(agree.isHittable, "Consent action")
         }
         tap("Agree and Continue")
@@ -389,12 +391,15 @@ final class BlendTests: AppUITestCase {
         }
     }
     func testAccessibility() {
-        start(3, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityExtraLarge"])
-        step("Large group") { usleep(800000) }
+        start(3, ["-seed-accessibility", "YES"])
+        step("Large group") {
+            usleep(800000)
+            check(app.staticTexts["blendRoot"].frame.height > 65, "Accessibility size applied")
+        }
         build()
         step("Large row") { app.swipeUp(velocity: .slow) }
         invite()
-        step("Large voters") { app.swipeUp(velocity: .slow) }
+        step("Large voters") { scrollTo(button("Close Swipe Round"), max: 5) }
     }
     func testGroupChange() {
         start()

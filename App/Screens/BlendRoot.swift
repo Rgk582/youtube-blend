@@ -16,6 +16,20 @@ enum Route: Hashable {
 }
 
 struct BlendRoot: View {
+    var body: some View {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "seed-accessibility") {
+            RootContent().dynamicTypeSize(.accessibility2)
+        } else {
+            RootContent()
+        }
+        #else
+        RootContent()
+        #endif
+    }
+}
+
+private struct RootContent: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var type
     @State private var nav = Navigation()

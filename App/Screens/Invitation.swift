@@ -58,8 +58,8 @@ struct Invitation: View {
             ViewThatFits(in: .horizontal) {
                 if !type.isAccessibilitySize {
                     HStack(spacing: 8) {
-                        share.fixedSize(horizontal: true, vertical: false)
-                        local.fixedSize(horizontal: true, vertical: false)
+                        share.fixedSize()
+                        local.fixedSize()
                     }
                 }
                 VStack(spacing: 8) {
@@ -71,8 +71,12 @@ struct Invitation: View {
         }
     }
     private var share: some View {
-        ShareLink(item: url) { Label("Share Link", systemImage: "square.and.arrow.up") }.buttonStyle(
-            ActionStyle(primary: false))
+        ShareLink(item: url) {
+            HStack(spacing: 6) {
+                Image(systemName: "square.and.arrow.up").accessibilityHidden(true)
+                Text("Share Link")
+            }
+        }.buttonStyle(ActionStyle(primary: false))
     }
     private var local: some View {
         Button("Vote on This Phone") { openURL(url) { failed = !$0 } }.buttonStyle(ActionStyle(primary: false))
