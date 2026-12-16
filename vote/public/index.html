@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Blend Voting</title>
+<link rel="stylesheet" href="/vote.css">
+<script type="module" src="/vote.js"></script>
+</head>
+<body>
+<main>
+  <div id="view" aria-busy="false"></div>
+  <p id="conn" class="quiet"></p>
+  <p id="storage-note" class="quiet" hidden>This browser saves a key so you can return to your vote. You can’t open a vote once 24 hours have passed since it started. Its data is deleted then, and if that fails the server tries again every hour.</p>
+  <button id="not-you" type="button" class="link" hidden>Not you? Join with another name</button>
+  <div id="live" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="alert" class="visually-hidden" role="alert"></div>
+</main>
+<dialog id="switch" aria-labelledby="switch-title">
+  <h2 id="switch-title" tabindex="-1">Join with Another Name?</h2>
+  <p>Your saved answers will stay in the vote. You won’t be able to change them from this browser.</p>
+  <div class="row">
+    <button id="switch-cancel" type="button">Cancel</button>
+    <button id="switch-confirm" type="button" class="primary">Join with Another Name</button>
+  </div>
+</dialog>
+<noscript><p>Blend Voting needs JavaScript.</p></noscript>
+</body>
+</html>

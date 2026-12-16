@@ -1,0 +1,13 @@
+{
+  "name": "blend-vote",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "wrangler dev",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}
