@@ -61,7 +61,9 @@ final class PlayerModel: NSObject, ObservableObject, WKScriptMessageHandler {
 
     private func advance() {
         guard !stopped else { return }
-        index = (index + 1) % queue.count
+        // Stops at the end instead of wrapping, so errors on every video can't loop forever.
+        guard index + 1 < queue.count else { add("end of queue"); stopped = true; return }
+        index += 1
         add("loadVideoById \(queue[index]) (\(index + 1) of \(queue.count))")
         js("player.loadVideoById('\(queue[index])')")
     }
@@ -69,7 +71,8 @@ final class PlayerModel: NSObject, ObservableObject, WKScriptMessageHandler {
     private func add(_ s: String) { log.append(SpikeLog.stamp(s)) }
 
     private func js(_ code: String) {
-        webView.evaluateJavaScript(code) { [weak self] _, error in
+        // void 0: player calls return the player object, which WebKit can't hand back to Swift.
+        webView.evaluateJavaScript(code + "; void 0") { [weak self] _, error in
             if let error { self?.add("JS error: \(error.localizedDescription)") }
         }
     }
