@@ -113,6 +113,9 @@ public protocol PeopleStoring: Actor {
     func rename(_ id: PersonID, to name: String)
     func forget(_ id: PersonID) async -> RevocationNotice?
     func deleteAll() async -> RevocationNotice?
+    /// `.removeManually` once, after `maintain()` dropped a token Google never confirmed as removed (D4).
+    /// Ask after each `maintain()`.
+    func takeNotice() -> RevocationNotice?
     /// A valid access token for API calls on behalf of a ready member, refreshed if needed.
     func accessToken(for id: PersonID) async throws -> String
     /// Fires after any change that affects the queue: expiry, authorization loss, name switch, deletion (R6).
