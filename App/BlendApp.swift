@@ -17,7 +17,7 @@ struct BlendApp: App {
 
     var body: some Scene {
         WindowGroup {
-            SpikesView()  // temporary: phase 3 spikes
+            BlendRoot()
                 .environment(model)
                 .task {
                     #if DEBUG
