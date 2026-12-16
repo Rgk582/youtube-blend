@@ -12,8 +12,7 @@ CLAUDE.local.md
 .DS_Store
 
 # Planning notes, kept local only
-PLAN.md
-PLAN-REVIEW-LOG.md
+PLAN*.md
 SESSION.md
 research/
 
