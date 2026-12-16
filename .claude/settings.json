@@ -12,6 +12,7 @@
     ]
   },
   "enabledPlugins": {
-    "playwright@anthropic-plugin-directory": true
+    "playwright@anthropic-plugin-directory": true,
+    "cloudflare@anthropic-plugin-directory": true
   }
 }
