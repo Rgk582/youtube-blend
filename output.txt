@@ -1,0 +1,80 @@
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testGroupChangeWhileFreshPicksAreRateLimitedSendsNothing]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testLateAnswerFromAReplacedSessionIsIgnored]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testLateAnswerFromAReplacedSessionIsIgnored]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testMaintenanceThatChangesTheGroupBeatsAWaitingResult]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testMaintenanceThatChangesTheGroupBeatsAWaitingResult]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testManualOpenChecksExpiryAndGroup]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testManualOpenChecksExpiryAndGroup]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testNameSwitchKeepsTheVote]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testNameSwitchKeepsTheVote]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testNoPollingWhileInactiveAndMaintenanceRunsFirst]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testNoPollingWhileInactiveAndMaintenanceRunsFirst]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testOlderResponseArrivingLateIsIgnored]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testOlderResponseArrivingLateIsIgnored]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPicksPastThirtyAreNeverSent]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPicksPastThirtyAreNeverSent]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollBacksOffAndRecovers]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollBacksOffAndRecovers]' passed (0.004 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollFinishingAfterBackgroundingKeepsTheResultPending]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollFinishingAfterBackgroundingKeepsTheResultPending]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollsEveryTwoSecondsAndShowsVoters]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testPollsEveryTwoSecondsAndShowsVoters]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRateLimitedCloseRecovers]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRateLimitedCloseRecovers]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRateLimitedStartRetriesByItself]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRateLimitedStartRetriesByItself]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testResultAfterTheHostEndedIsIgnored]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testResultAfterTheHostEndedIsIgnored]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRetriedCloseReadsStateAndNeverClosesTheNextRound]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRetriedCloseReadsStateAndNeverClosesTheNextRound]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRetriedCloseRepeatsForTheSameRound]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testRetriedCloseRepeatsForTheSameRound]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testSessionCreatedAfterEndingIsEndedOnTheServer]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testSessionCreatedAfterEndingIsEndedOnTheServer]' passed (0.004 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testSessionGoneFromTheServerEnds]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testSessionGoneFromTheServerEnds]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testStartShowsTheLinkAndPicks]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testStartShowsTheLinkAndPicks]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testStartWithNoPicksDoesNothing]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testStartWithNoPicksDoesNothing]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testTieShowsTheDrawBeforeOpening]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testTieShowsTheDrawBeforeOpening]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerOpensOnceAfterAFreshRead]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerOpensOnceAfterAFreshRead]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerOutsideTheSnapshotOpensNothing]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerOutsideTheSnapshotOpensNothing]' passed (0.001 seconds).
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerWaitsForTheFreshRead]' started.
+Test Case '-[BlendCoreTests.VoteSessionControllerTests testWinnerWaitsForTheFreshRead]' passed (0.001 seconds).
+Test Suite 'VoteSessionControllerTests' passed at 2026-12-16 23:30:29.982.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 0.084 (0.094) seconds
+Test Suite 'YouTubeClientTests' started at 2026-12-16 23:30:29.982.
+Test Case '-[BlendCoreTests.YouTubeClientTests testDecodesEveryField]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testDecodesEveryField]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testDurations]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testDurations]' passed (0.000 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testErrorMappingAndRetries]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testErrorMappingAndRetries]' passed (0.008 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testLatestUploadsBatchesChannelsAndPropagatesOtherErrors]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testLatestUploadsBatchesChannelsAndPropagatesOtherErrors]' passed (0.004 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testLatestUploads]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testLatestUploads]' passed (0.003 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testNoChannel]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testNoChannel]' passed (0.002 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testOneRetryRecovers]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testOneRetryRecovers]' passed (0.004 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testPagingStopsAtFiveHundred]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testPagingStopsAtFiveHundred]' passed (0.019 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testSnapshotOfSmallAccount]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testSnapshotOfSmallAccount]' passed (0.010 seconds).
+Test Case '-[BlendCoreTests.YouTubeClientTests testVideosDeduplicateAndBatch]' started.
+Test Case '-[BlendCoreTests.YouTubeClientTests testVideosDeduplicateAndBatch]' passed (0.009 seconds).
+Test Suite 'YouTubeClientTests' passed at 2026-12-16 23:30:30.045.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.061 (0.063) seconds
+Test Suite 'BlendCorePackageTests.xctest' passed at 2026-12-16 23:30:30.045.
+	 Executed 167 tests, with 0 failures (0 unexpected) in 2.378 (2.419) seconds
+Test Suite 'All tests' passed at 2026-12-16 23:30:30.045.
+	 Executed 167 tests, with 0 failures (0 unexpected) in 2.378 (2.424) seconds
+◇ Test run started.
+↳ Testing Library Version: 1501
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
