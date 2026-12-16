@@ -173,6 +173,7 @@ final class BlenderTests: XCTestCase {
         let members = Array(four.prefix(3))
         for item in blend(members, candidates).items {
             XCTAssertEqual(item.explanation, "Matches this group's taste")
+            XCTAssertTrue(item.named.isEmpty)
         }
     }
 
@@ -183,9 +184,22 @@ final class BlenderTests: XCTestCase {
         XCTAssertEqual(items.first { $0.video.channelID == "together" }!.explanation, "4 of you follow Together")
         for item in items {
             let digits = item.explanation.filter(\.isNumber)
+            XCTAssertTrue(item.named.isEmpty)
             XCTAssertTrue(item.explanation == Explanation.fallback || (!digits.isEmpty && item.explanation.hasPrefix(digits + " of you")),
                           item.explanation)
         }
+    }
+
+    func testNamedListsExactlyThePeopleInTheTextInOrder() {
+        let (members, candidates) = F.overlappingFour()
+        var counts = Set<Int>()
+        for item in blend(members, candidates).items {
+            let words = item.explanation.components(separatedBy: CharacterSet.letters.inverted)
+            let expected = words.compactMap { word in members.first { $0.displayName == word }?.id }
+            XCTAssertEqual(item.named, expected, item.explanation)
+            counts.insert(item.named.count)
+        }
+        XCTAssertTrue(counts.isSuperset(of: [2, 4]), "\(counts)")
     }
 
     func testNamedLinesCarryNoNumbers() {
@@ -199,7 +213,9 @@ final class BlenderTests: XCTestCase {
         let music = F.uploads("likedben", 4, topics: ["Rock_music"], tags: ["rock"], category: nil)
         let members = [F.member("ana", subs: ["band"]), F.member("ben", likes: music)]
         let video = F.video("gig", channel: "band", title: "Rock", tags: ["rock"], topics: ["Rock_music"], category: nil)
-        XCTAssertEqual(blend(members, [video]).items[0].explanation, "From ana's subscriptions, matches ben's rock music likes")
+        let item = blend(members, [video]).items[0]
+        XCTAssertEqual(item.explanation, "From ana's subscriptions, matches ben's rock music likes")
+        XCTAssertEqual(item.named, members.map(\.id))
     }
 
     func testTopicLabels() {

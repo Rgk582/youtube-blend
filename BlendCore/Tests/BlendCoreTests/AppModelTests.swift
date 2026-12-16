@@ -151,6 +151,7 @@ import XCTest
         XCTAssertTrue(h.reasons.contains("Samantha and jo both follow"))
         try await h.model.setShowName(false, for: ids[1])
         XCTAssertEqual(Set(h.model.picks.map(\.explanation)), [Explanation.fallback])
+        XCTAssertTrue(h.model.picks.allSatisfy(\.named.isEmpty))
 
         XCTAssertEqual(h.model.picks.map(\.id), order)
         XCTAssertEqual(h.model.vote.phase, .swipe)

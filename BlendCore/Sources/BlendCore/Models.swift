@@ -144,12 +144,14 @@ public struct QueueItem: Sendable, Identifiable, Equatable {
     public var video: Video
     /// The "why this pick" line. Names a channel or broad topic only (C4).
     public var explanation: String
+    /// The people `explanation` names, in the order they appear. Empty when it names nobody.
+    public var named: [PersonID]
     /// Per-member affinity after the sparse shrink, each in 0...1. Not shown on screen.
     public var affinities: [PersonID: Double]
     public var groupScore: Double
     public var id: String { video.id }
-    public init(video: Video, explanation: String, affinities: [PersonID: Double], groupScore: Double) {
-        self.video = video; self.explanation = explanation; self.affinities = affinities; self.groupScore = groupScore
+    public init(video: Video, explanation: String, named: [PersonID] = [], affinities: [PersonID: Double], groupScore: Double) {
+        self.video = video; self.explanation = explanation; self.named = named; self.affinities = affinities; self.groupScore = groupScore
     }
 }
 

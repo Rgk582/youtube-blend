@@ -64,9 +64,10 @@ public enum Blender {
             queue = build(scored, members: members, confidence: confidence, step: step)
         }
         let items = queue.map { item in
-            QueueItem(video: item.video, explanation: Explanation.line(for: item, members: members),
-                      affinities: Dictionary(uniqueKeysWithValues: zip(members.map(\.id), item.shrunk)),
-                      groupScore: Scoring.clamp(item.group))
+            let reason = Explanation.line(for: item, members: members)
+            return QueueItem(video: item.video, explanation: reason.text, named: reason.named,
+                             affinities: Dictionary(uniqueKeysWithValues: zip(members.map(\.id), item.shrunk)),
+                             groupScore: Scoring.clamp(item.group))
         }
         return .queue(items, relaxation: step)
     }
@@ -78,7 +79,7 @@ public enum Blender {
             let scored = Scored(video: item.video, raw: [], shrunk: members.map { item.affinities[$0.id] ?? 0 },
                                 group: item.groupScore, coLiked: false, topicKeys: ProfileBuilder.topicKeys(of: item.video))
             var item = item
-            item.explanation = Explanation.line(for: scored, members: members)
+            (item.explanation, item.named) = Explanation.line(for: scored, members: members)
             return item
         }
     }
