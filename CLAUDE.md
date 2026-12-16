@@ -14,7 +14,8 @@ No Xcode here: every build runs on GitHub Actions. Work on branch `fixes`, then 
 - Before UI work, load the design-direction and antislop skills.
 
 ## Gotchas
-None yet. Add anything that had to be corrected twice.
+- This repo is public. `PLAN.md`, `PLAN-REVIEW-LOG.md`, `SESSION.md` and `research/` are gitignored and stay local: never commit them, and skip the commit step when saving session context.
+- Never put "YouTube" in the app's name or icon. The app is called Blend.
 
 ## Every session
 - At the start: load saved context with /save-session-coding.
