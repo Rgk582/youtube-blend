@@ -32,6 +32,8 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         LSApplicationQueriesSchemes: [youtube]
+        BGTaskSchedulerPermittedIdentifiers: [com.rgk582.blend.refresh]
+        UIBackgroundModes: [fetch]
         CFBundleURLTypes:
           - CFBundleURLName: google-oauth
             CFBundleURLSchemes: [com.googleusercontent.apps.368907719584-o3i44a37qj71vtr40gq30al496nadovp]
