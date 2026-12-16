@@ -27,17 +27,27 @@ p,li{margin:0 0 12px}.dim{color:var(--dim)}a{color:var(--link)}ul{padding-left:2
 <p>Blend turns this data into a short taste summary and compares it with the summaries of the other people in the group to choose videos. A pick can show a short reason, such as a channel that several people follow, with your name. You can turn your name off. Your lists of likes, subscriptions and playlists are never shown on screen.</p>
 
 <h2>Where it is stored</h2>
-<p>Everything stays on the iPhone running Blend. Nothing is sent to a server run by Blend, and nothing is shared with anyone else, sold or used for advertising. Blend has no analytics and no tracking.</p>
+<p>Your sign-in, your lists and your taste summary stay on the iPhone running Blend. They are never sent to a server run by Blend. The only things Blend sends to its own server are the details of the picks in a group vote, described under <a href="#voting">Group voting</a>.</p>
+<p>Nothing is sold or used for advertising. Blend has no analytics and no tracking.</p>
 <p>Your sign-in is kept in the iPhone's Keychain so Blend can refresh your data. Your taste summary is kept in the app's private storage.</p>
 
-<h2>How long it is kept</h2>
+<h2 id="voting">Group voting</h2>
+<p>The owner of the phone can start a vote so friends can choose between the picks on their own phones, at vote.ryanhq.me. Voting is optional, and nothing is sent there until the owner starts a vote.</p>
+<p><strong>What the app sends.</strong> For each pick: the video ID, title, channel name, thumbnail link and its place in the group's order. Anyone with the vote link can see the picks and the result. The app does not send your name, your likes, subscriptions or playlists, your taste summary, or the reason a video was picked.</p>
+<p><strong>What voters send.</strong> The name they type, their yes or no answers and their ratings. Only the phone's owner sees the names. Voters never see each other's names or answers. The result shows everyone the total score of each finalist.</p>
+<p><strong>How long it is kept.</strong> When the owner taps End Voting, the names, answers and picks are deleted at once. You can't open a vote once 24 hours have passed since it started. Its data is deleted then, and if that fails the server tries again every hour.</p>
+<p><strong>On a voter's phone.</strong> There are no accounts and no cookies. The voting page saves a key in the browser so a voter can return to their vote. The key is removed when the page finds that the vote has ended or when the voter joins with another name. An expired key is removed the next time that browser opens a vote link.</p>
+<p><strong>Other companies involved.</strong> The voting server runs on Cloudflare, which handles every request to it, including the IP address, and may keep its own technical logs. Blend uses the IP address only to block too many requests and does not store it. Thumbnails load from YouTube's image servers, so Google receives the IP address of anyone who opens the voting page. The <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> cover what they do with it.</p>
+
+<h2>How long YouTube data is kept on the phone</h2>
 <p>Stored YouTube data is refreshed before it is 30 days old. Data that cannot be refreshed in time is no longer used and is deleted the next time the app runs. If the phone stays unused, that deletion happens when Blend is next opened.</p>
 
 <h2>Removing your data</h2>
 <ul>
 <li>In Blend, "Forget this person" deletes your data from the phone at once and asks Google to cancel Blend's access. "Delete all data" does this for everyone.</li>
 <li>You can cancel Blend's access yourself at any time on Google's <a href="https://myaccount.google.com/permissions">third-party access page</a>.</li>
-<li>Deleting the app removes everything it stored.</li>
+<li>Deleting the app removes the data it stored. Use "Delete all data" first, because iPhone can keep Keychain items after an app is deleted.</li>
+<li>To remove what you entered in a vote, ask the phone's owner to tap End Voting, or wait until the 24 hours are over.</li>
 </ul>
 
 <h2>Google API Services User Data Policy</h2>
