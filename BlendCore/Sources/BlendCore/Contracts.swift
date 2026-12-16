@@ -27,6 +27,7 @@ public protocol YouTubeAPI: Sendable {
     func snapshot(accessToken: String) async throws -> Snapshot
     /// Video IDs of the newest uploads for each channel, read from uploads playlists. Never uses search.
     func latestUploads(channelIDs: [String], perChannel: Int, accessToken: String) async throws -> [String]
+    func search(_ query: String, after: Date, region: String, accessToken: String) async throws -> [String]
     /// Full metadata in batches of 50. IDs missing from the response are simply absent from the result.
     func videos(ids: [String], accessToken: String) async throws -> [Video]
     /// Quota units used since this instance was created, for the debug log.

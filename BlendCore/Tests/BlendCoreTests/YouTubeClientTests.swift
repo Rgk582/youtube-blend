@@ -332,3 +332,30 @@ final class Counter: @unchecked Sendable {
     private let lock = NSLock()
     func next() -> Int { lock.withLock { value += 1; return value } }
 }
+
+extension YouTubeClientTests {
+    func testDiscoverySearchOnlyRequestsVideoIDs() async throws {
+        let client = StubProtocol.client { _ in
+            (200, #"{"items":[{"id":{"videoId":"abcdef12345"}},{"id":{}}]}"#)
+        }
+        let hits = try await client.search("night sky & food", after: Fixture.now, region: "US", accessToken: "token")
+        XCTAssertEqual(hits, ["abcdef12345"])
+        let request = try XCTUnwrap(StubProtocol.requests.first)
+        XCTAssertEqual(request.path, "search")
+        XCTAssertEqual(request.query["type"], "video")
+        XCTAssertEqual(request.query["q"], "night sky & food")
+        XCTAssertEqual(request.query["publishedAfter"], Fixture.now.ISO8601Format())
+        XCTAssertEqual(request.query["maxResults"], "24")
+        XCTAssertEqual(request.query["fields"], "items(id/videoId)")
+        XCTAssertEqual(request.value(forHTTPHeaderField: "Authorization"), "Bearer token")
+    }
+
+    func testDiscoveryDoesNotRetrySearch() async {
+        let client = StubProtocol.client { _ in (503, "{}") }
+        do {
+            _ = try await client.search("sky", after: Fixture.now, region: "US", accessToken: "token")
+            XCTFail("Expected search failure")
+        } catch {}
+        XCTAssertEqual(StubProtocol.requests.count, 1)
+    }
+}

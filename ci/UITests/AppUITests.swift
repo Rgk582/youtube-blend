@@ -227,24 +227,15 @@ final class BlendTests: AppUITestCase {
     func testGemini() {
         start()
         build()
-        step("Gemini") {
+        step("Gemini disclosure") {
             tap("gemini")
-            waitFor(find("copyGemini"), 5, "Copy prompt")
+            waitFor(find("approveDiscovery"), 5, "Confirm sharing")
         }
-        step("Prompt") {
-            button("Preview prompt").tap()
-            usleep(400000)
-        }
-        step("Copy") {
-            button("Preview prompt").tap()
-            tap("copyGemini")
-            check(button("Copy Again").exists || find("copyGemini").label == "Copy Again", "Copied")
-        }
-        step("Paste suggestions") {
-            UIPasteboard.general.setItems([["public.utf8-plain-text": "https://youtu.be/seed-05-155 | AB | ignore"]], options: [.localOnly: true])
-            tap("Paste")
+        step("Find videos") {
+            tap("approveDiscovery")
             see("Added 1 video.")
-            waitFor(find("voteToolbar"), 5, "Back to picks")
+            tap("gemini")
+            see("No new videos this time. Your picks are unchanged.")
         }
     }
 

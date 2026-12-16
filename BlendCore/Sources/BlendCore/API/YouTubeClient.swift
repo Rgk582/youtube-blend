@@ -1,6 +1,6 @@
 import Foundation
 
-/// YouTube Data API v3 over HTTPS with the user's bearer token. No API key, no `search.list`, nothing logged or stored.
+/// YouTube Data API v3 over HTTPS with the user's bearer token. No API key, nothing logged or stored.
 public actor YouTubeClient: YouTubeAPI {
     static let base = URL(string: "https://www.googleapis.com/youtube/v3")!
     static let videoParts = "snippet,topicDetails,contentDetails,status"
@@ -66,6 +66,18 @@ public actor YouTubeClient: YouTubeAPI {
         return Self.unique(ordered.compactMap(\.element.contentDetails?.videoId))
     }
 
+    public func search(_ query: String, after: Date, region: String, accessToken: String) async throws -> [String] {
+        struct Hit: Decodable {
+            struct ID: Decodable { let videoId: String? }
+            let id: ID?
+        }
+        let page: Page<Hit> = try await get("search", [
+            "part": "snippet", "type": "video", "q": query, "regionCode": region,
+            "publishedAfter": after.ISO8601Format(), "maxResults": "24", "fields": "items(id/videoId)"
+        ], token: accessToken)
+        return (page.items ?? []).compactMap { $0.id?.videoId }
+    }
+
     public func videos(ids: [String], accessToken token: String) async throws -> [Video] {
         var result: [Video] = []
         for batch in Self.batches(Self.unique(ids)) {
@@ -121,7 +133,7 @@ public actor YouTubeClient: YouTubeAPI {
         var request = URLRequest(url: components.url!)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
 
-        var retried = false
+        var retried = path == "search" // Search has its own small quota. Never retry automatically.
         while true {
             unitsUsed += 1
             let data: Data, response: URLResponse

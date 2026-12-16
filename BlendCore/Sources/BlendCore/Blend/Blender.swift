@@ -78,8 +78,7 @@ public enum Blender {
             let scored = Scored(video: item.video, raw: [], shrunk: members.map { item.affinities[$0.id] ?? 0 },
                                 group: item.groupScore, coLiked: false, topicKeys: ProfileBuilder.topicKeys(of: item.video))
             var item = item
-            item.reason = item.geminiMatches.map { Gemini.reason($0, members: members) }
-                ?? Explanation.line(for: scored, members: members)
+            item.reason = item.discovery ? [ReasonPart("Gemini suggested this for the group")] : Explanation.line(for: scored, members: members)
             return item
         }
     }

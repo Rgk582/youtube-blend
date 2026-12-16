@@ -153,7 +153,7 @@ public struct QueueItem: Sendable, Identifiable, Equatable {
     public var reason: [ReasonPart]
     /// Per-member affinity after the sparse shrink, each in 0...1. Not shown on screen.
     public var affinities: [PersonID: Double]
-    var geminiMatches: [PersonID]?
+    var discovery = false
     public var groupScore: Double
     public var id: String { video.id }
     public var explanation: String { reason.map(\.text).joined() }

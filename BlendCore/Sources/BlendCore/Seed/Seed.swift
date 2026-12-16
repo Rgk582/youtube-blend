@@ -37,7 +37,7 @@ public struct Seed: Sendable {
         let google = SeedGoogle(seed: self)
         return AppModel(auth: google, api: google, secrets: SeedSecrets(), voteService: SeedVotes(outcome: vote),
                         directory: .temporaryDirectory.appending(path: "seed-\(UUID().uuidString)"), region: "US",
-                        sleep: sleep, openURL: openURL)
+                        sleep: sleep, discovery: { request, _ in request.candidates?.map(\.id) ?? ["astronomy", "food"] }, openURL: openURL)
     }
 
     /// Call before `AppModel.start()`.
@@ -103,6 +103,10 @@ private actor SeedGoogle: AuthService, YouTubeAPI {
                 Self.titles.indices.map { Self.video(channel, $0).id }
             }
         }
+    }
+
+    func search(_ query: String, after: Date, region: String, accessToken: String) async throws -> [String] {
+        ["seed-05-155", "seed-05-156", "seed-99-159"]
     }
 
     func videos(ids: [String], accessToken: String) async throws -> [Video] {

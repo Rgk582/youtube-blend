@@ -1,71 +1,81 @@
 import BlendCore
 import SwiftUI
-import UniformTypeIdentifiers
 
-struct GeminiScreen: View {
+struct GeminiAction: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.gutter) private var pad
-    @State private var copied = false
+    @State private var showing = false
+    @State private var access = ""
+    @State private var approved: [String] = []
+    @State private var message: String?
     @State private var request: Task<Void, Never>?
-    @State private var problem: String?
-    let prompt: String
-    let added: (Int) -> Void
 
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Find More with Gemini").font(.largeTitle.bold())
-                    if model.geminiPrompt != prompt {
-                        Text("These picks changed. Close this sheet and start again.")
-                    } else {
-                        Text("Ask Gemini for videos beyond the channels you already follow.")
-                        Text("The prompt includes each person’s channels and topics under a letter, plus video IDs to skip. Friends may recognize each other’s interests. Check with everyone before pasting it into Gemini.")
-                            .foregroundStyle(Color.quiet)
-                        DisclosureGroup("Preview prompt") {
-                            Text(prompt).font(.callout).padding(.top, 12)
-                        }
-                        Button(copied ? "Copy Again" : "Copy Prompt") {
-                            UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: prompt]],
-                                options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(600)])
-                            copied = true
-                        }.buttonStyle(ActionStyle(primary: true)).accessibilityIdentifier("copyGemini")
-                        Text("Paste the prompt into Gemini. Copy its reply, then come back here.")
-                        if request != nil {
-                            ProgressView("Checking videos with YouTube…")
-                        } else {
-                            PasteButton(payloadType: String.self) { strings in
-                                guard let reply = strings.first else { return }
-                                check(reply)
-                            }.buttonBorderShape(.capsule).controlSize(.large)
-                        }
-                        if let problem { Text(problem).foregroundStyle(Color.quiet) }
-                    }
-                }.frame(maxWidth: .infinity, alignment: .leading).padding(pad)
-            }.page("Gemini").toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-            }
-        }.onDisappear { request?.cancel() }
+    private var needsCode: Bool {
+        #if DEBUG
+        if UserDefaults.standard.object(forKey: "seed-people") != nil { return false }
+        #endif
+        return !model.hasDiscoveryAccess
     }
 
-    private func check(_ reply: String) {
-        guard request == nil else { return }
-        problem = nil
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if model.discovering {
+                ProgressView("Finding videos with Gemini…")
+            } else {
+                Button("Find More with Gemini") {
+                    if approved == model.discoveryTopics && !needsCode { find() }
+                    else { showing = true }
+                }.buttonStyle(ActionStyle(primary: false)).accessibilityIdentifier("gemini")
+            }
+            if let message { Text(message).font(.callout).foregroundStyle(Color.quiet) }
+        }
+        .onDisappear { request?.cancel() }
+        .sheet(isPresented: $showing, onDismiss: { access = "" }) {
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text("Share group topics?").font(.title.bold())
+                        Text(model.discoveryTopics.joined(separator: ", ")).font(.headline)
+                        Text("Blend sends these combined topics through its Cloudflare server to Google Gemini. YouTube receives the searches on a signed-in account.")
+                        Text("Gemini ranks public video IDs, titles, ages and whether the group knows each channel. It gets no names, sign-ins or personal lists. Topics can still reveal interests.")
+                        Text("Ask everyone first. This also applies to repeat searches for these topics until you leave Picks.")
+                        if needsCode {
+                            SecureField("Blend host code", text: $access)
+                                .textFieldStyle(.roundedBorder).textInputAutocapitalization(.never).autocorrectionDisabled()
+                            Text("Saved in Keychain on this phone. Use the host code, never a Google API key.").font(.footnote)
+                        }
+                        Button("Agree and Find Videos") {
+                            approved = model.discoveryTopics
+                            showing = false
+                            find()
+                        }.buttonStyle(ActionStyle()).accessibilityIdentifier("approveDiscovery")
+                            .disabled(needsCode && access.isEmpty)
+                    }.padding(pad)
+                }.page("Gemini").toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showing = false } }
+                }
+            }
+        }
+    }
+
+    private func find() {
+        var code = access.trimmingCharacters(in: .whitespacesAndNewlines)
+        #if DEBUG
+        if UserDefaults.standard.object(forKey: "seed-people") != nil { code = "seed" }
+        #endif
+        message = nil
         request = Task {
-            defer { request = nil }
             do {
-                let count = try await model.importGemini(reply, prompt: prompt)
-                added(count)
-                dismiss()
-            } catch AppModel.ImportError.invalid {
-                problem = "Copy the reply with one YouTube link and its matching letters per line."
-            } catch AppModel.ImportError.noNewVideos {
-                problem = "No new playable videos. Ask Gemini for different links."
-            } catch AppModel.ImportError.changed {
-                problem = "Close this sheet and copy a new prompt."
+                let count = try await model.discover(access: code, approvedTopics: approved)
+                message = count == 1 ? "Added 1 video." : "Added \(count) videos."
+            } catch DiscoveryError.access {
+                message = "Check the Blend host code and try again."
+            } catch DiscoveryError.limit, APIError.quotaExceeded {
+                message = "Search limit reached. Your picks are unchanged."
+            } catch DiscoveryError.noResults {
+                message = "No new videos this time. Your picks are unchanged."
             } catch {
-                problem = "Couldn’t check the links with YouTube. Try pasting again later."
+                message = "Couldn’t find more videos. You can still use your picks."
             }
         }
     }

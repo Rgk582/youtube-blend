@@ -22,6 +22,11 @@ public final class AppModel {
     public private(set) var people: [AccountRecord] = []
     /// The people a blend would use, in saved order.
     public private(set) var members: [Member] = []
+    private let secrets: any SecretStore
+    private static let discoveryKey = "discovery.access"
+    public var hasDiscoveryAccess: Bool { (try? secrets.read(Self.discoveryKey)) != nil }
+    private let discovery: @Sendable (DiscoveryRequest, String) async throws -> [String]
+    public private(set) var discovering = false
     private var previousSuggestions: Set<String> = []
     public private(set) var picks: [QueueItem] = []
     public private(set) var buildState = BuildState.idle
@@ -60,11 +65,14 @@ public final class AppModel {
     public init(auth: any AuthService, api: any YouTubeAPI, secrets: any SecretStore, voteService: any VoteService,
                 directory: URL, region: String, clock: any Clock = SystemClock(),
                 sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
+                discovery: @escaping @Sendable (DiscoveryRequest, String) async throws -> [String] = { try await $0.send(access: $1) },
                 openURL: @escaping @MainActor (URL) async -> Bool) {
         let progress = SignInProgress()
         signInProgress = progress
         store = PeopleStore(auth: ReportingAuth(base: auth, progress: progress), api: api, secrets: secrets, clock: clock,
                             directory: directory, requiredConsentVersion: Self.consentVersion)
+        self.secrets = secrets
+        self.discovery = discovery
         self.api = api; self.voteService = voteService; self.clock = clock; self.region = region
         self.sleep = sleep; self.openURL = openURL
     }
@@ -192,6 +200,7 @@ public final class AppModel {
     }
 
     public func deleteAll() async {
+        try? secrets.delete(Self.discoveryKey)
         await remove({ [store] in await store.deleteAll() }, isDone: { self.people.isEmpty })
     }
 
@@ -403,43 +412,74 @@ extension AppModel {
         members.filter { picks.first?.affinities[$0.id] != nil }
     }
 
-    public var geminiPrompt: String? {
-        let roster = blendMembers
-        guard (2...Gemini.labels.count).contains(roster.count), buildState == .idle,
-              vote.phase == .idle || vote.phase == .ended,
-              vote.failedRequest != .endVoting, vote.pendingRequest == nil else { return nil }
-        return Gemini.prompt(roster, picks: picks, excluding: previousSuggestions.union(picks.map(\.id)))
-    }
+    public var discoveryTopics: [String] { DiscoveryRequest.interests(blendMembers) }
 
-    public enum ImportError: Error { case changed, invalid, noNewVideos }
-
-    public func importGemini(_ reply: String, prompt: String) async throws -> Int {
-        await maintain()
-        guard prompt == geminiPrompt else { throw ImportError.changed }
-        let roster = blendMembers
-        let matches = Gemini.parse(reply, count: roster.count)
-        guard !matches.isEmpty else { throw ImportError.invalid }
-        let excluded = previousSuggestions.union(picks.map(\.id)).union(opened)
-            .union(roster.flatMap { $0.profile.liked.map(\.id) })
-        let ids = matches.keys.filter { !excluded.contains($0) }.sorted()
-        guard !ids.isEmpty else { throw ImportError.noNewVideos }
-        let videos = try await fetchVideos(for: roster, ids: ids)
-        await sync()
-        try Task.checkCancellation()
-        guard roster == blendMembers, prompt == geminiPrompt else { throw ImportError.changed }
-        guard case let .queue(ranked, _) = Blender.blend(members: roster, candidates: videos.filter { ids.contains($0.id) }, now: clock.now)
-        else { throw ImportError.noNewVideos }
-
-        var channels = Set<String>()
-        var fresh = ranked.filter { channels.insert($0.video.channelID).inserted }
-        for i in fresh.indices {
-            fresh[i].geminiMatches = matches[fresh[i].id]?.map { roster[$0].id }
+    public func discover(access supplied: String = "", approvedTopics: [String]) async throws -> Int {
+        guard !discovering else { throw DiscoveryError.unavailable }
+        let access = supplied.isEmpty ? try secrets.read(Self.discoveryKey) ?? "" : supplied
+        guard !access.isEmpty else { throw DiscoveryError.access }
+        discovering = true
+        defer { discovering = false }
+        let roster = blendMembers, original = picks, version = generation
+        func validate() async throws {
+            await sync()
+            try Task.checkCancellation()
+            guard roster.count >= 2, roster == blendMembers, original == picks, version == generation,
+                  approvedTopics == discoveryTopics, !approvedTopics.isEmpty, buildState == .idle,
+                  vote.phase == .idle || vote.phase == .ended, vote.pendingRequest == nil,
+                  vote.failedRequest != .endVoting else { throw DiscoveryError.changed }
         }
+        await maintain()
+        try await validate()
+        let queries: [String]
+        do {
+            queries = try await discovery(DiscoveryRequest(topics: approvedTopics, candidates: nil), access)
+        } catch DiscoveryError.access {
+            try? secrets.delete(Self.discoveryKey)
+            throw DiscoveryError.access
+        }
+        try await validate()
+        if !supplied.isEmpty { try secrets.write(access, for: Self.discoveryKey) }
+        let now = clock.now, cutoff = clock.now.addingTimeInterval(-365 * 86400)
+        var seen = previousSuggestions.union(picks.map(\.id)).union(opened).union(roster.flatMap { $0.profile.liked.map(\.id) })
+        var ids = [String]()
+        for query in queries.prefix(2) where !query.isEmpty && query.count <= 96 {
+            try await validate()
+            let token = try await store.accessToken(for: roster[0].id)
+            let hits = try await api.search(query, after: cutoff, region: region, accessToken: token)
+            for id in hits.prefix(24) where seen.insert(id).inserted { ids.append(id) }
+        }
+        guard !ids.isEmpty else { throw DiscoveryError.noResults }
+        try await validate()
+        let videos = try await fetchVideos(for: roster, ids: ids)
+        let known = Set(roster.flatMap { $0.profile.subscribedChannels.union($0.profile.channelLikeCounts.keys) })
+        var channels = Set(picks.filter { $0.discovery }.map { $0.video.channelID })
+        let eligible = videos.filter { ids.contains($0.id) && (cutoff...now).contains($0.publishedAt) && !$0.title.isEmpty }
+            .sorted { a, b in
+                let x = known.contains(a.channelID), y = known.contains(b.channelID)
+                return x == y ? a.publishedAt > b.publishedAt : !x
+            }.filter { channels.insert($0.channelID).inserted }.prefix(24)
+        guard case let .queue(items, _) = Blender.blend(members: roster, candidates: Array(eligible), now: now)
+        else { throw DiscoveryError.noResults }
+        let options = eligible.map {
+            DiscoveryRequest.Candidate(id: $0.id, title: String($0.title.prefix(60)), newChannel: !known.contains($0.channelID),
+                                       days: Int(now.timeIntervalSince($0.publishedAt) / 86400))
+        }
+        try await validate()
+        let ranked = try await discovery(DiscoveryRequest(topics: approvedTopics, candidates: options), access)
+        try await validate()
+        var allowed = Dictionary(uniqueKeysWithValues: items.map { ($0.id, $0) })
+        var fresh = [QueueItem]()
+        for id in ranked.prefix(15) {
+            guard var item = allowed.removeValue(forKey: id) else { continue }
+            item.discovery = true
+            fresh.append(item)
+        }
+        guard !fresh.isEmpty else { throw DiscoveryError.noResults }
         previousSuggestions.formUnion(picks.map(\.id))
         previousSuggestions.formUnion(fresh.map(\.id))
-        // Alternate with the original ranking, retaining older discoveries in unused places.
-        let originals = picks.filter { $0.geminiMatches == nil }
-        let discoveries = fresh + picks.filter { $0.geminiMatches != nil }.prefix(15 - fresh.count)
+        let originals = picks.filter { !$0.discovery }
+        let discoveries = fresh + picks.filter(\.discovery).prefix(15 - fresh.count)
         var queue = [QueueItem]()
         for i in 0..<max(originals.count, discoveries.count) {
             if discoveries.indices.contains(i) { queue.append(discoveries[i]) }

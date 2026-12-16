@@ -162,6 +162,10 @@ actor FakeGoogle: AuthService, YouTubeAPI {
         return hasUploads ? channelIDs.flatMap { Fixture.uploads($0, 5).map(\.id) } : []
     }
 
+    func search(_ query: String, after: Date, region: String, accessToken: String) async throws -> [String] {
+        ["abcdefghijk"]
+    }
+
     func videos(ids: [String], accessToken: String) async throws -> [Video] {
         ids.map { Fixture.video($0, channel: $0.components(separatedBy: "-v")[0]) }
     }

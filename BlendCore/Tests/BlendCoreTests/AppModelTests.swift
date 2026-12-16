@@ -14,6 +14,9 @@ import XCTest
         model = AppModel(auth: google, api: google, secrets: MemorySecrets(), voteService: votes,
                          directory: Phone.newDirectory(), region: "US", clock: clock,
                          sleep: { [sleeper] in await sleeper.sleep($0) },
+                         discovery: { request, _ in
+                             request.candidates == nil ? ["comedy"] : ["fakevideo00", "abcdefghijk", "abcdefghijk"]
+                         },
                          openURL: { [unowned self] url in
                              links.append(url.absoluteString)
                              return opens(url.absoluteString)
@@ -299,14 +302,8 @@ extension AppModelTests {
         let model = await seeded(Seed(people: 3))
         await model.build().value
         let original = model.picks
-        let prompt = try XCTUnwrap(model.geminiPrompt)
-        XCTAssertTrue(prompt.contains("astronomy"))
-        let reply = """
-        https://youtu.be/seed-05-155 | ABC | discovery
-        https://youtu.be/seed-05-156 | AB | same channel
-        https://youtu.be/seed-99-159 | A | missing
-        """
-        let count = try await model.importGemini(reply, prompt: prompt)
+        XCTAssertTrue(model.discoveryTopics.contains("astronomy"))
+        let count = try await model.discover(access: "test", approvedTopics: model.discoveryTopics)
         XCTAssertEqual(count, 1)
         XCTAssertEqual(model.picks.count, 30)
         XCTAssertEqual(Array(model.picks.dropFirst()), Array(original.prefix(29)))
@@ -318,44 +315,27 @@ extension AppModelTests {
         await model.vote.endVoting().value
     }
 
-    func testGeminiParserLimitsAndHosts() {
-        let reply = """
-        ```
-        https://www.youtube.com/watch?v=Ab_12345-67&t=3 | A, B | ignored
-        https://youtu.be/12345678901 | b | ignored
-        https://youtube.com.evil/watch?v=abcdefghijk | AB | bad host
-        https://youtu.be/abcdefghijk | C | bad member
-        https://youtu.be/short | A | bad id
-        ```
-        """
-        XCTAssertEqual(Gemini.parse(reply, count: 2), ["Ab_12345-67": [0, 1], "12345678901": [1]])
-        XCTAssertTrue(Gemini.parse(String(repeating: reply, count: 200), count: 2).isEmpty)
-        let many = (10000000000...10000000030).map { "https://youtu.be/\($0) | AB" }.joined(separator: "\n")
-        XCTAssertEqual(Gemini.parse(many, count: 2).count, 15)
-    }
-
-    func testGeminiImportPrivacyAndRepeats() async throws {
+    func testDiscoveryRejectsInventedIDsRepeatsAndActiveVotes() async throws {
         let (h, ids) = try await AppHarness.withPicks("account1", "account2")
         let model = try XCTUnwrap(h.model)
         await model.rename(ids[0], to: "Alice")
-        let prompt = try XCTUnwrap(model.geminiPrompt)
-        XCTAssertFalse(prompt.contains("Alice"))
-        XCTAssertTrue(prompt.contains("last 12 months"))
-        let reply = "https://youtu.be/abcdefghijk | AB | untrusted text"
-        let count = try await model.importGemini(reply, prompt: prompt)
+        try await model.setShowName(false, for: ids[1])
+        let topics = model.discoveryTopics
+        XCTAssertFalse(topics.contains("Alice"))
+        let count = try await model.discover(access: "test", approvedTopics: topics)
         XCTAssertEqual(count, 1)
         XCTAssertEqual(model.picks.first?.id, "abcdefghijk")
-        XCTAssertEqual(model.picks.first?.named, ids)
-        XCTAssertFalse(h.reasons.contains("untrusted"))
-        try await model.setShowName(false, for: ids[1])
         XCTAssertTrue(model.picks.allSatisfy { $0.named.isEmpty })
-        let next = try XCTUnwrap(model.geminiPrompt)
-        XCTAssertTrue(next.contains("abcdefghijk"))
+        let picks = model.picks
         do {
-            _ = try await model.importGemini(reply, prompt: next)
+            _ = try await model.discover(access: "test", approvedTopics: topics)
             XCTFail("Duplicate accepted")
-        } catch AppModel.ImportError.noNewVideos {}
+        } catch DiscoveryError.noResults {}
         await model.startVoting()
-        XCTAssertNil(model.geminiPrompt)
+        do {
+            _ = try await model.discover(access: "test", approvedTopics: topics)
+            XCTFail("Active queue changed")
+        } catch DiscoveryError.changed {}
+        XCTAssertEqual(picks, model.picks)
     }
 }

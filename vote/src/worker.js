@@ -1,3 +1,4 @@
+import { cleanDiscovery, generate, reserve } from './discovery.js';
 import * as L from './logic.js';
 import { makeCode, verifyCode, randomBase64url, randomInt, KEY_RE } from './codes.js';
 
@@ -142,6 +143,23 @@ async function api(request, url, env, limiters) {
   return res;
 }
 
+async function discovery(request, env, limiters) {
+  if (request.method !== 'POST') return json(405);
+  if (!env.DISCOVERY_ACCESS || !env.GEMINI_API_KEY) return json(503);
+  if (!await limiters.create('discovery:' + request.headers.get('CF-Connecting-IP'))) return json(429);
+  const auth = request.headers.get('Authorization');
+  if (auth !== 'Bearer ' + env.DISCOVERY_ACCESS) return json(401);
+  const { body } = await readBody(request);
+  const data = body && cleanDiscovery(body);
+  if (!data || JSON.stringify(data).length > 5000) return json(400);
+  try {
+    const permit = await env.VOTE_SESSION.get(env.VOTE_SESSION.idFromName('discovery-budget-v1'))
+      .fetch('https://session/', { method: 'POST', body: JSON.stringify({ op: 'reserveDiscovery' }) });
+    if (!permit.ok) return json(429);
+    return json(200, await generate(data, env.GEMINI_API_KEY));
+  } catch { return json(503); }
+}
+
 export async function handle(request, env, limiters = bindingLimiters(env)) {
   const url = new URL(request.url);
   // Cloudflare also answers on port 80. ALLOW_HTTP is set only in .dev.vars, for wrangler dev.
@@ -151,7 +169,9 @@ export async function handle(request, env, limiters = bindingLimiters(env)) {
   }
   const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
   let res;
-  if (isApi) {
+  if (url.pathname === '/api/discovery') {
+    res = await discovery(request, env, limiters);
+  } else if (isApi) {
     res = await api(request, url, env, limiters);
   } else if (/^\/s\/[^/]+$/.test(url.pathname)) {
     // Every vote link gets the same page; the page reads the code from its own address.
@@ -178,6 +198,7 @@ export class VoteSession {
   async fetch(request) {
     const { op, key, args } = await request.json();
     try {
+      if (op === 'reserveDiscovery') return json(reserve(this.ctx.storage, this.now()) ? 204 : 429);
       const out = await this.run(op, key, args);
       return out === null ? json(204) : json(200, out);
     } catch (e) {

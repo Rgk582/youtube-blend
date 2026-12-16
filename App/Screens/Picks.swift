@@ -11,12 +11,6 @@ struct PicksScreen: View {
     #if DEBUG
         @State private var bandStats = ""
     #endif
-    private struct Prompt: Identifiable {
-        let id = UUID()
-        let text: String
-    }
-    @State private var prompt: Prompt?
-    @State private var imported = 0
     @State private var disclosure = false
     @AccessibilityFocusState private var focused: String?
     private var current: String? { model.playsOneAtATime ? model.nextPick?.id : nil }
@@ -34,14 +28,7 @@ struct PicksScreen: View {
                         }
                     }
                     if flow && current == nil { bulk }
-                    if !model.vote.returnable {
-                        Button("Find More with Gemini") {
-                            if let text = model.geminiPrompt { prompt = Prompt(text: text) }
-                        }.buttonStyle(ActionStyle(primary: false)).accessibilityIdentifier("gemini")
-                        if imported > 0 {
-                            Text(imported == 1 ? "Added 1 video." : "Added \(imported) videos.")
-                        }
-                    }
+                    if !model.vote.returnable && !model.discoveryTopics.isEmpty { GeminiAction() }
                     Text("Videos from YouTube").foregroundStyle(Color.quiet)
                     LazyVStack(alignment: .leading, spacing: 32) {
                         ForEach(model.picks) { item in
@@ -84,9 +71,6 @@ struct PicksScreen: View {
                         .accessibilityValue(bandStats)
                     #endif
             }
-        }
-        .sheet(item: $prompt) { value in
-            GeminiScreen(prompt: value.text) { imported = $0 }
         }
         .sheet(isPresented: $disclosure) {
             NavigationStack {

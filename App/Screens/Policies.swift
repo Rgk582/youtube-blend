@@ -9,6 +9,7 @@ enum Policies {
         "The owner of this phone can include you in a blend with any group on this phone, even when you’re away.",
         "A pick can say why it fits the group and show your name next to a channel or topic. Your name is on for picks unless you turn it off. You can change Show My Name on Picks by tapping your name.",
         "When the phone's owner starts a group vote, the videos picked for the group (video ID, title, channel name, thumbnail link and their order) are sent to Blend's voting website, where anyone with the vote link can see them. Nothing else about you is sent.",
+        "With everyone’s permission, Find More with Gemini sends combined group topics and public video details through Blend’s server to Google Gemini. YouTube receives the search terms. Blend leaves out names, sign-ins and individual lists.",
         "Only the phone’s owner sees the names voters type.",
         "To remove your data, tap your name and choose Forget This Person. You can also remove Blend’s access in your Google Account.",
         "Google may warn you that it hasn’t verified Blend.",
