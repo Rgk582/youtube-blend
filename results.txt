@@ -1,0 +1,18 @@
+Test Case '-[BlendUITests.BlendTests testAccessibility]' passed (47.041 seconds).
+Test Case '-[BlendUITests.BlendTests testAccounts]' passed (90.258 seconds).
+Test Case '-[BlendUITests.BlendTests testAdd]' passed (34.917 seconds).
+Test Case '-[BlendUITests.BlendTests testBuildFailures]' passed (28.512 seconds).
+Test Case '-[BlendUITests.BlendTests testCancelBuild]' passed (11.392 seconds).
+Test Case '-[BlendUITests.BlendTests testDark]' passed (83.145 seconds).
+Test Case '-[BlendUITests.BlendTests testDirectWinner]' passed (30.468 seconds).
+Test Case '-[BlendUITests.BlendTests testDuplicateNames]' passed (36.646 seconds).
+Test Case '-[BlendUITests.BlendTests testGemini]' passed (23.326 seconds).
+Test Case '-[BlendUITests.BlendTests testGroupChange]' passed (49.608 seconds).
+Test Case '-[BlendUITests.BlendTests testLight]' passed (18.472 seconds).
+Test Case '-[BlendUITests.BlendTests testMismatch]' passed (23.573 seconds).
+Test Case '-[BlendUITests.BlendTests testNobody]' passed (35.310 seconds).
+Test Case '-[BlendUITests.BlendTests testPrivacy]' passed (67.244 seconds).
+Test Case '-[BlendUITests.BlendTests testSettings]' passed (26.200 seconds).
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.129) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.133) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.135) seconds

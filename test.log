@@ -1,0 +1,2260 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Blend.xcodeproj -scheme Blend -configuration Debug -destination "platform=iOS Simulator,id=EB7C7654-52AA-4EC6-81C8-88AC08DCBAE4" -derivedDataPath build -parallel-testing-enabled NO -test-timeouts-enabled NO -resultBundlePath out/result.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  BlendCore: /Users/runner/work/youtube-blend/youtube-blend/BlendCore
+
+Writing result bundle at path:
+	/Users/runner/work/youtube-blend/youtube-blend/out/result.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:EB7C7654-52AA-4EC6-81C8-88AC08DCBAE4, OS:26.0.1, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:EB7C7654-52AA-4EC6-81C8-88AC08DCBAE4, OS:26.0.1, name:iPhone 17 Pro }
+2026-12-16 23:33:07.480210+0000 BlendUITests-Runner[7253:25574] [Default] Running tests...
+2026-12-16 23:33:08.203556+0000 BlendUITests-Runner[7253:26054] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-16 23:33:10.144144+0000 BlendUITests-Runner[7253:26056] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-16 23:33:15.706.
+Test Suite 'BlendUITests.xctest' started at 2026-12-16 23:33:15.707.
+Test Suite 'BlendTests' started at 2026-12-16 23:33:15.707.
+Test Case '-[BlendUITests.BlendTests testAccessibility]' started.
+    t =     0.00s Start Test at 2026-12-16 23:33:15.708
+    t =     0.63s Set Up
+    t =     0.64s Open com.rgk582.blend
+    t =     0.64s     Launch com.rgk582.blend
+    t =    13.63s         Setting up automation session
+    t =    16.45s         Wait for com.rgk582.blend to idle
+    t =    18.79s Waiting 30.0s for "Add Person" Button to exist
+    t =    19.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =    19.82s         Checking existence of `"Add Person" Button`
+MARK 1797464015.655 LAUNCHED -[BlendTests testAccessibility] ok=true
+    t =    19.96s Checking existence of `"Add Person" Button`
+MARK 1797464015.720 STEP BEGIN 001 Large group
+    t =    20.01s 001 Large group
+    t =    20.82s     Find the "blendRoot" StaticText
+    t =    20.91s Find the Target Application 'com.rgk582.blend'
+    t =    21.18s Added attachment named '001 Large group'
+MARK 1797464016.890 STEP END 001 1169ms OK :: Large group
+    t =    21.18s Waiting 2.0s for "Blend" Button to exist
+    t =    22.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =    22.19s         Checking existence of `"Blend" Button`
+    t =    22.25s Find the "Blend" Button
+    t =    22.34s Checking existence of `"Blend" Button`
+    t =    22.41s Find the "Blend" Button
+    t =    22.50s Tap "Blend" Button
+    t =    22.50s     Wait for com.rgk582.blend to idle
+    t =    22.53s     Find the "Blend" Button
+    t =    22.89s     Check for interrupting elements affecting "Blend" Button
+    t =    23.02s     Synthesize event
+    t =    23.47s     Wait for com.rgk582.blend to idle
+MARK 1797464020.400 STEP BEGIN 002 Picks
+    t =    24.69s 002 Picks
+    t =    24.69s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    25.74s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    25.75s             Checking existence of `"voteToolbar" Any`
+    t =    27.19s Find the Target Application 'com.rgk582.blend'
+    t =    27.50s Added attachment named '002 Picks'
+MARK 1797464023.210 STEP END 002 2811ms OK :: Picks
+MARK 1797464023.210 STEP BEGIN 003 Large row
+    t =    27.50s 003 Large row
+    t =    27.50s     Swipe up Target Application 'com.rgk582.blend'
+    t =    27.51s         Wait for com.rgk582.blend to idle
+    t =    27.51s         Find the Target Application 'com.rgk582.blend'
+    t =    27.54s         Check for interrupting elements affecting "Blend" Application
+    t =    27.58s         Synthesize event
+    t =    28.09s         Wait for com.rgk582.blend to idle
+    t =    30.74s Find the Target Application 'com.rgk582.blend'
+    t =    31.04s Added attachment named '003 Large row'
+MARK 1797464026.749 STEP END 003 3538ms OK :: Large row
+MARK 1797464026.749 STEP BEGIN 004 Disclosure
+    t =    31.04s 004 Disclosure
+    t =    31.04s     Waiting 2.0s for "voteToolbar" Any to exist
+    t =    32.09s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    32.09s             Checking existence of `"voteToolbar" Any`
+    t =    32.19s     Find the "voteToolbar" Any
+    t =    32.31s     Checking existence of `"voteToolbar" Other`
+    t =    32.43s     Find the "voteToolbar" Other
+    t =    32.55s     Tap "voteToolbar" Other
+    t =    32.55s         Wait for com.rgk582.blend to idle
+    t =    32.56s         Find the "voteToolbar" Other
+    t =    32.66s         Check for interrupting elements affecting "voteToolbar" Other
+    t =    32.77s         Synthesize event
+    t =    33.10s         Wait for com.rgk582.blend to idle
+    t =    33.88s     Waiting 5.0s for "sendVote" Any to exist
+    t =    34.93s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    34.93s             Checking existence of `"sendVote" Any`
+    t =    35.27s Find the Target Application 'com.rgk582.blend'
+    t =    35.55s Added attachment named '004 Disclosure'
+MARK 1797464031.260 STEP END 004 4511ms OK :: Disclosure
+MARK 1797464031.260 STEP BEGIN 005 Invitation
+    t =    35.55s 005 Invitation
+    t =    35.55s     Waiting 2.0s for "sendVote" Any to exist
+    t =    36.59s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    36.59s             Checking existence of `"sendVote" Any`
+    t =    36.90s     Find the "sendVote" Any
+    t =    37.20s     Checking existence of `"sendVote" Button`
+    t =    37.66s     Find the "sendVote" Button
+    t =    38.08s     Tap "sendVote" Button
+    t =    38.08s         Wait for com.rgk582.blend to idle
+    t =    38.09s         Find the "sendVote" Button
+    t =    38.41s         Check for interrupting elements affecting "sendVote" Button
+    t =    38.53s         Synthesize event
+    t =    38.84s         Wait for com.rgk582.blend to idle
+    t =    40.61s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    41.62s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    41.62s             Checking existence of `"Swipe Round" StaticText`
+    t =    41.76s     Waiting 6.0s for "Share Link" Button to exist
+    t =    42.81s         Checking `Expect predicate `existsNoRetry == 1` for object "Share Link" Button`
+    t =    42.81s             Checking existence of `"Share Link" Button`
+    t =    43.42s Find the Target Application 'com.rgk582.blend'
+    t =    43.58s Added attachment named '005 Invitation'
+MARK 1797464039.289 STEP END 005 8029ms OK :: Invitation
+MARK 1797464039.289 STEP BEGIN 006 Large voters
+    t =    43.58s 006 Large voters
+    t =    43.58s     Checking existence of `"Close Swipe Round" Button`
+    t =    43.68s     Swipe up Target Application 'com.rgk582.blend'
+    t =    43.68s         Wait for com.rgk582.blend to idle
+    t =    43.69s         Find the Target Application 'com.rgk582.blend'
+    t =    43.71s         Check for interrupting elements affecting "Blend" Application
+    t =    43.76s         Synthesize event
+    t =    44.26s         Wait for com.rgk582.blend to idle
+    t =    45.44s     Checking existence of `"Close Swipe Round" Button`
+    t =    45.59s     Find the "Close Swipe Round" Button
+    t =    45.86s     Checking existence of `"Close Swipe Round" Button`
+    t =    45.99s     Find the "Close Swipe Round" Button
+    t =    46.13s Find the Target Application 'com.rgk582.blend'
+    t =    46.38s Added attachment named '006 Large voters'
+MARK 1797464042.087 STEP END 006 2798ms OK :: Large voters
+    t =    46.39s Tear Down
+Test Case '-[BlendUITests.BlendTests testAccessibility]' passed (47.041 seconds).
+Test Case '-[BlendUITests.BlendTests testAccounts]' started.
+    t =     0.00s Start Test at 2026-12-16 23:34:02.751
+    t =     0.12s Set Up
+    t =     0.12s Open com.rgk582.blend
+    t =     0.12s     Launch com.rgk582.blend
+    t =     0.12s         Terminate com.rgk582.blend:7692
+    t =     2.60s         Setting up automation session
+    t =     6.49s         Wait for com.rgk582.blend to idle
+    t =     8.51s Waiting 30.0s for "Add Person" Button to exist
+    t =     9.55s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     9.55s         Checking existence of `"Add Person" Button`
+MARK 1797464052.358 LAUNCHED -[BlendTests testAccounts] ok=true
+    t =     9.61s Checking existence of `"Add Person" Button`
+MARK 1797464052.382 STEP BEGIN 007 Name
+    t =     9.63s 007 Name
+    t =     9.63s     Waiting 2.0s for "Add Person" Any to exist
+    t =    10.68s         Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Any`
+    t =    10.68s             Checking existence of `"Add Person" Any`
+    t =    10.74s     Find the "Add Person" Any
+    t =    10.84s     Checking existence of `"Add Person" Button`
+    t =    10.89s     Find the "Add Person" Button
+    t =    10.93s     Tap "Add Person" Button
+    t =    10.93s         Wait for com.rgk582.blend to idle
+    t =    10.94s         Find the "Add Person" Button
+    t =    10.99s         Check for interrupting elements affecting "Add Person" Button
+    t =    11.05s         Synthesize event
+    t =    11.37s         Wait for com.rgk582.blend to idle
+    t =    11.81s     Tap "nameField" Any
+    t =    11.81s         Wait for com.rgk582.blend to idle
+    t =    12.51s         Find the "nameField" Any
+    t =    12.82s         Check for interrupting elements affecting "nameField" TextField
+    t =    12.91s         Synthesize event
+    t =    13.21s         Wait for com.rgk582.blend to idle
+    t =    15.24s     Type 'Someone' into "nameField" TextField
+    t =    15.24s         Wait for com.rgk582.blend to idle
+    t =    15.59s         Find the "nameField" TextField
+    t =    16.28s         Check for interrupting elements affecting "nameField" TextField
+    t =    16.61s         Synthesize event
+    t =    17.07s         Wait for com.rgk582.blend to idle
+    t =    17.09s Find the Target Application 'com.rgk582.blend'
+    t =    17.38s Added attachment named '007 Name'
+MARK 1797464060.128 STEP END 007 7746ms OK :: Name
+MARK 1797464060.128 STEP BEGIN 008 Consent
+    t =    17.38s 008 Consent
+    t =    17.38s     Waiting 2.0s for "Continue" Any to exist
+    t =    18.42s         Checking `Expect predicate `existsNoRetry == 1` for object "Continue" Any`
+    t =    18.42s             Checking existence of `"Continue" Any`
+    t =    18.98s     Find the "Continue" Any
+    t =    19.67s     Checking existence of `"Continue" Button`
+    t =    20.20s     Find the "Continue" Button
+    t =    20.86s     Tap "Continue" Button
+    t =    20.86s         Wait for com.rgk582.blend to idle
+    t =    20.86s         Find the "Continue" Button
+    t =    21.29s         Check for interrupting elements affecting "Continue" Button
+    t =    21.38s         Synthesize event
+    t =    21.73s         Wait for com.rgk582.blend to idle
+    t =    23.01s     Waiting 8.0s for "Someone, before you sign in" StaticText to exist
+    t =    24.03s         Checking `Expect predicate `existsNoRetry == 1` for object "Someone, before you sign in" StaticText`
+    t =    24.04s             Checking existence of `"Someone, before you sign in" StaticText`
+    t =    24.35s Find the Target Application 'com.rgk582.blend'
+    t =    24.59s Added attachment named '008 Consent'
+MARK 1797464067.341 STEP END 008 7213ms OK :: Consent
+MARK 1797464067.342 STEP BEGIN 009 Consent end
+    t =    24.59s 009 Consent end
+    t =    24.59s     Checking existence of `"Agree and Continue" Button`
+    t =    24.80s     Find the "Agree and Continue" Button
+    t =    24.96s     Swipe up Target Application 'com.rgk582.blend'
+    t =    24.96s         Wait for com.rgk582.blend to idle
+    t =    24.97s         Find the Target Application 'com.rgk582.blend'
+    t =    25.01s         Check for interrupting elements affecting "Blend" Application
+    t =    25.06s         Synthesize event
+    t =    25.57s         Wait for com.rgk582.blend to idle
+    t =    27.64s     Checking existence of `"Agree and Continue" Button`
+    t =    28.75s     Find the "Agree and Continue" Button
+    t =    28.95s     Swipe up Target Application 'com.rgk582.blend'
+    t =    28.95s         Wait for com.rgk582.blend to idle
+    t =    29.00s         Find the Target Application 'com.rgk582.blend'
+    t =    29.07s         Check for interrupting elements affecting "Blend" Application
+    t =    29.16s         Synthesize event
+    t =    29.66s         Wait for com.rgk582.blend to idle
+    t =    30.42s     Checking existence of `"Agree and Continue" Button`
+    t =    30.59s     Find the "Agree and Continue" Button
+    t =    30.82s     Checking existence of `"Agree and Continue" Button`
+    t =    31.08s     Find the "Agree and Continue" Button
+    t =    31.23s     Swipe up Target Application 'com.rgk582.blend'
+    t =    31.23s         Wait for com.rgk582.blend to idle
+    t =    31.46s         Find the Target Application 'com.rgk582.blend'
+    t =    31.53s         Check for interrupting elements affecting "Blend" Application
+    t =    31.61s         Synthesize event
+    t =    32.01s         Wait for com.rgk582.blend to idle
+    t =    32.91s     Find the "Agree and Continue" Button
+    t =    33.13s Find the Target Application 'com.rgk582.blend'
+    t =    33.40s Added attachment named '009 Consent end'
+MARK 1797464076.147 STEP END 009 8805ms OK :: Consent end
+    t =    33.40s Waiting 2.0s for "Agree and Continue" Any to exist
+    t =    34.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Agree and Continue" Any`
+    t =    34.42s         Checking existence of `"Agree and Continue" Any`
+    t =    34.70s Find the "Agree and Continue" Any
+    t =    34.94s Checking existence of `"Agree and Continue" Button`
+    t =    35.10s Find the "Agree and Continue" Button
+    t =    35.33s Tap "Agree and Continue" Button
+    t =    35.33s     Wait for com.rgk582.blend to idle
+    t =    35.34s     Find the "Agree and Continue" Button
+    t =    35.55s     Check for interrupting elements affecting "Agree and Continue" Button
+    t =    35.66s     Synthesize event
+    t =    35.97s     Wait for com.rgk582.blend to idle
+MARK 1797464079.170 STEP BEGIN 010 Duplicate
+    t =    36.42s 010 Duplicate
+    t =    36.42s     Waiting 5.0s for Alert (First Match) to exist
+    t =    37.48s         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    37.48s             Checking existence of `Alert (First Match)`
+    t =    37.51s Find the Target Application 'com.rgk582.blend'
+    t =    37.81s Added attachment named '010 Duplicate'
+MARK 1797464080.563 STEP END 010 1394ms OK :: Duplicate
+MARK 1797464080.563 STEP BEGIN 011 Updated
+    t =    37.81s 011 Updated
+    t =    37.81s     Tap "Update" Button
+    t =    37.82s         Wait for com.rgk582.blend to idle
+    t =    37.83s         Find the "Update" Button
+    t =    37.93s         Check for interrupting elements affecting "Update" Button
+    t =    38.05s         Synthesize event
+    t =    38.38s         Wait for com.rgk582.blend to idle
+    t =    38.64s     Waiting 8.0s for "Sam is ready." StaticText to exist
+    t =    39.64s         Checking `Expect predicate `existsNoRetry == 1` for object "Sam is ready." StaticText`
+    t =    39.64s             Checking existence of `"Sam is ready." StaticText`
+    t =    39.73s Find the Target Application 'com.rgk582.blend'
+    t =    39.89s Added attachment named '011 Updated'
+MARK 1797464082.643 STEP END 011 2080ms OK :: Updated
+    t =    39.89s Waiting 2.0s for "Done" Any to exist
+    t =    40.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Any`
+    t =    40.95s         Checking existence of `"Done" Any`
+    t =    41.12s Find the "Done" Any
+    t =    41.27s Checking existence of `"Done" Button`
+    t =    41.40s Find the "Done" Button
+    t =    41.56s Tap "Done" Button
+    t =    41.56s     Wait for com.rgk582.blend to idle
+    t =    41.58s     Find the "Done" Button
+    t =    41.76s     Check for interrupting elements affecting "Done" Button
+    t =    41.87s     Synthesize event
+    t =    42.18s     Wait for com.rgk582.blend to idle
+MARK 1797464085.439 STEP BEGIN 012 Person
+    t =    42.69s 012 Person
+    t =    42.69s     Waiting 2.0s for "person0" Any to exist
+    t =    43.72s         Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =    43.73s             Checking existence of `"person0" Any`
+    t =    43.82s     Find the "person0" Any
+    t =    43.89s     Checking existence of `"person0" Button`
+    t =    43.96s     Find the "person0" Button
+    t =    44.04s     Tap "person0" Button
+    t =    44.04s         Wait for com.rgk582.blend to idle
+    t =    44.04s         Find the "person0" Button
+    t =    44.11s         Check for interrupting elements affecting "person0" Button
+    t =    44.19s         Synthesize event
+    t =    44.49s         Wait for com.rgk582.blend to idle
+    t =    45.24s     Waiting 5.0s for "nameToggle" Any to exist
+    t =    46.28s         Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =    46.29s             Checking existence of `"nameToggle" Any`
+    t =    46.65s Find the Target Application 'com.rgk582.blend'
+    t =    46.91s Added attachment named '012 Person'
+MARK 1797464089.665 STEP END 012 4226ms OK :: Person
+MARK 1797464089.665 STEP BEGIN 013 Off
+    t =    46.92s 013 Off
+    t =    46.92s     Tap "nameToggle" Switch[0.93, 0.50]
+    t =    46.92s         Wait for com.rgk582.blend to idle
+    t =    46.93s         Find the "nameToggle" Switch
+    t =    47.02s         Check for interrupting elements affecting "nameToggle" Switch
+    t =    47.08s         Synthesize event
+    t =    47.09s             Find the "nameToggle" Switch
+    t =    47.19s             Find the "nameToggle" Switch
+    t =    47.29s             Find the "nameToggle" Switch
+    t =    47.76s         Wait for com.rgk582.blend to idle
+    t =    49.51s Find the Target Application 'com.rgk582.blend'
+    t =    49.72s Added attachment named '013 Off'
+MARK 1797464092.468 STEP END 013 2803ms OK :: Off
+MARK 1797464092.468 STEP BEGIN 014 Authorize
+    t =    49.72s 014 Authorize
+    t =    49.72s     Tap "nameToggle" Switch[0.93, 0.50]
+    t =    49.72s         Wait for com.rgk582.blend to idle
+    t =    49.73s         Find the "nameToggle" Switch
+    t =    49.85s         Check for interrupting elements affecting "nameToggle" Switch
+    t =    49.91s         Synthesize event
+    t =    49.92s             Find the "nameToggle" Switch
+    t =    50.01s             Find the "nameToggle" Switch
+    t =    50.07s             Find the "nameToggle" Switch
+    t =    50.44s         Wait for com.rgk582.blend to idle
+    t =    51.06s     Waiting 5.0s for Alert (First Match) to exist
+    t =    52.08s         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    52.08s             Checking existence of `Alert (First Match)`
+    t =    52.09s Find the Target Application 'com.rgk582.blend'
+    t =    52.30s Added attachment named '014 Authorize'
+MARK 1797464095.050 STEP END 014 2582ms OK :: Authorize
+MARK 1797464095.050 STEP BEGIN 015 On
+    t =    52.30s 015 On
+    t =    52.30s     Tap "Sign In" Button
+    t =    52.30s         Wait for com.rgk582.blend to idle
+    t =    52.30s         Find the "Sign In" Button
+    t =    52.35s         Check for interrupting elements affecting "Sign In" Button
+    t =    52.39s         Synthesize event
+    t =    52.69s         Wait for com.rgk582.blend to idle
+    t =    52.96s     Waiting 8.0s for "Your name can appear on picks." StaticText to exist
+    t =    54.02s         Checking `Expect predicate `existsNoRetry == 1` for object "Your name can appear on picks." StaticText`
+    t =    54.02s             Checking existence of `"Your name can appear on picks." StaticText`
+    t =    54.19s Find the Target Application 'com.rgk582.blend'
+    t =    54.49s Added attachment named '015 On'
+MARK 1797464097.237 STEP END 015 2187ms OK :: On
+MARK 1797464097.237 STEP BEGIN 016 Reconnect
+    t =    54.49s 016 Reconnect
+    t =    54.49s     Waiting 2.0s for "Reconnect" Any to exist
+    t =    55.50s         Checking `Expect predicate `existsNoRetry == 1` for object "Reconnect" Any`
+    t =    55.50s             Checking existence of `"Reconnect" Any`
+    t =    55.65s     Find the "Reconnect" Any
+    t =    55.79s     Checking existence of `"Reconnect" Button`
+    t =    55.89s     Find the "Reconnect" Button
+    t =    56.04s     Tap "Reconnect" Button
+    t =    56.04s         Wait for com.rgk582.blend to idle
+    t =    56.04s         Find the "Reconnect" Button
+    t =    56.16s         Check for interrupting elements affecting "Reconnect" Button
+    t =    56.22s         Synthesize event
+    t =    56.53s         Wait for com.rgk582.blend to idle
+    t =    57.17s     Waiting 8.0s for "Sam, before you sign in" StaticText to exist
+    t =    58.22s         Checking `Expect predicate `existsNoRetry == 1` for object "Sam, before you sign in" StaticText`
+    t =    58.22s             Checking existence of `"Sam, before you sign in" StaticText`
+    t =    58.73s Find the Target Application 'com.rgk582.blend'
+    t =    58.95s Added attachment named '016 Reconnect'
+MARK 1797464101.703 STEP END 016 4466ms OK :: Reconnect
+MARK 1797464101.703 STEP BEGIN 017 Consent end
+    t =    58.95s 017 Consent end
+    t =    58.95s     Checking existence of `"Agree and Continue" Button`
+    t =    59.06s     Find the "Agree and Continue" Button
+    t =    59.19s     Swipe up Target Application 'com.rgk582.blend'
+    t =    59.19s         Wait for com.rgk582.blend to idle
+    t =    59.19s         Find the Target Application 'com.rgk582.blend'
+    t =    59.26s         Check for interrupting elements affecting "Blend" Application
+    t =    59.36s         Synthesize event
+    t =    60.03s         Wait for com.rgk582.blend to idle
+    t =    61.85s     Checking existence of `"Agree and Continue" Button`
+    t =    62.40s     Find the "Agree and Continue" Button
+    t =    62.70s     Swipe up Target Application 'com.rgk582.blend'
+    t =    62.70s         Wait for com.rgk582.blend to idle
+    t =    62.70s         Find the Target Application 'com.rgk582.blend'
+    t =    62.79s         Check for interrupting elements affecting "Blend" Application
+    t =    62.94s         Synthesize event
+    t =    63.48s         Wait for com.rgk582.blend to idle
+    t =    64.31s     Checking existence of `"Agree and Continue" Button`
+    t =    64.51s     Find the "Agree and Continue" Button
+    t =    64.71s     Checking existence of `"Agree and Continue" Button`
+    t =    64.92s     Find the "Agree and Continue" Button
+    t =    65.14s     Swipe up Target Application 'com.rgk582.blend'
+    t =    65.14s         Wait for com.rgk582.blend to idle
+    t =    65.19s         Find the Target Application 'com.rgk582.blend'
+    t =    65.25s         Check for interrupting elements affecting "Blend" Application
+    t =    65.32s         Synthesize event
+    t =    65.73s         Wait for com.rgk582.blend to idle
+    t =    66.68s     Find the "Agree and Continue" Button
+    t =    66.88s Find the Target Application 'com.rgk582.blend'
+    t =    67.07s Added attachment named '017 Consent end'
+MARK 1797464109.822 STEP END 017 8119ms OK :: Consent end
+    t =    67.07s Waiting 2.0s for "Agree and Continue" Any to exist
+    t =    68.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Agree and Continue" Any`
+    t =    68.08s         Checking existence of `"Agree and Continue" Any`
+    t =    68.32s Find the "Agree and Continue" Any
+    t =    68.66s Checking existence of `"Agree and Continue" Button`
+    t =    69.06s Find the "Agree and Continue" Button
+    t =    69.41s Tap "Agree and Continue" Button
+    t =    69.41s     Wait for com.rgk582.blend to idle
+    t =    69.41s     Find the "Agree and Continue" Button
+    t =    69.84s     Check for interrupting elements affecting "Agree and Continue" Button
+    t =    69.94s     Synthesize event
+    t =    70.25s     Wait for com.rgk582.blend to idle
+MARK 1797464113.526 STEP BEGIN 018 Reconnected
+    t =    70.78s 018 Reconnected
+    t =    70.78s     Waiting 8.0s for "Sam is ready." StaticText to exist
+    t =    71.82s         Checking `Expect predicate `existsNoRetry == 1` for object "Sam is ready." StaticText`
+    t =    71.82s             Checking existence of `"Sam is ready." StaticText`
+    t =    71.89s Find the Target Application 'com.rgk582.blend'
+    t =    72.08s Added attachment named '018 Reconnected'
+MARK 1797464114.831 STEP END 018 1305ms OK :: Reconnected
+MARK 1797464114.831 STEP BEGIN 019 Rename
+    t =    72.08s 019 Rename
+    t =    72.08s     Waiting 2.0s for "Rename" Any to exist
+    t =    73.10s         Checking `Expect predicate `existsNoRetry == 1` for object "Rename" Any`
+    t =    73.10s             Checking existence of `"Rename" Any`
+    t =    73.19s     Find the "Rename" Any
+    t =    73.31s     Checking existence of `"Rename" Button`
+    t =    73.41s     Find the "Rename" Button
+    t =    73.51s     Tap "Rename" Button
+    t =    73.51s         Wait for com.rgk582.blend to idle
+    t =    73.52s         Find the "Rename" Button
+    t =    73.64s         Check for interrupting elements affecting "Rename" Button
+    t =    73.69s         Synthesize event
+    t =    74.00s         Wait for com.rgk582.blend to idle
+    t =    74.10s     Tap "nameField" Any
+    t =    74.10s         Wait for com.rgk582.blend to idle
+    t =    74.74s         Find the "nameField" Any
+    t =    74.98s         Check for interrupting elements affecting "nameField" TextField
+    t =    75.08s         Synthesize event
+    t =    75.37s         Wait for com.rgk582.blend to idle
+    t =    75.88s     Type ' Evergreen' into "nameField" TextField
+    t =    75.88s         Wait for com.rgk582.blend to idle
+    t =    76.19s         Find the "nameField" TextField
+    t =    76.55s         Check for interrupting elements affecting "nameField" TextField
+    t =    76.68s         Synthesize event
+    t =    77.05s         Wait for com.rgk582.blend to idle
+    t =    77.06s Find the Target Application 'com.rgk582.blend'
+    t =    77.29s Added attachment named '019 Rename'
+MARK 1797464120.040 STEP END 019 5209ms OK :: Rename
+MARK 1797464120.040 STEP BEGIN 020 Renamed
+    t =    77.29s 020 Renamed
+    t =    77.29s     Waiting 2.0s for "Save" Any to exist
+    t =    78.30s         Checking `Expect predicate `existsNoRetry == 1` for object "Save" Any`
+    t =    78.30s             Checking existence of `"Save" Any`
+    t =    78.58s     Find the "Save" Any
+    t =    78.85s     Checking existence of `"Save" Other`
+    t =    79.10s     Find the "Save" Other
+    t =    79.38s     Tap "Save" Other
+    t =    79.38s         Wait for com.rgk582.blend to idle
+    t =    79.38s         Find the "Save" Other
+    t =    79.59s         Check for interrupting elements affecting "Save" Other
+    t =    79.67s         Synthesize event
+    t =    80.09s         Wait for com.rgk582.blend to idle
+    t =    80.77s     Waiting 8.0s for "Sam Evergreen" StaticText to exist
+    t =    81.83s         Checking `Expect predicate `existsNoRetry == 1` for object "Sam Evergreen" StaticText`
+    t =    81.83s             Checking existence of `"Sam Evergreen" StaticText`
+    t =    81.97s Find the Target Application 'com.rgk582.blend'
+    t =    82.15s Added attachment named '020 Renamed'
+MARK 1797464124.905 STEP END 020 4864ms OK :: Renamed
+MARK 1797464124.905 STEP BEGIN 021 Forget
+    t =    82.16s 021 Forget
+    t =    82.16s     Waiting 2.0s for "Forget This Person" Any to exist
+    t =    83.17s         Checking `Expect predicate `existsNoRetry == 1` for object "Forget This Person" Any`
+    t =    83.17s             Checking existence of `"Forget This Person" Any`
+    t =    83.29s     Find the "Forget This Person" Any
+    t =    83.42s     Checking existence of `"Forget This Person" Button`
+    t =    83.53s     Find the "Forget This Person" Button
+    t =    83.73s     Tap "Forget This Person" Button
+    t =    83.73s         Wait for com.rgk582.blend to idle
+    t =    83.73s         Find the "Forget This Person" Button
+    t =    83.87s         Check for interrupting elements affecting "Forget This Person" Button
+    t =    83.95s         Synthesize event
+    t =    84.25s         Wait for com.rgk582.blend to idle
+    t =    84.65s     Waiting 5.0s for "confirmRemoval" Any to exist
+    t =    85.68s         Checking `Expect predicate `existsNoRetry == 1` for object "confirmRemoval" Any`
+    t =    85.68s             Checking existence of `"confirmRemoval" Any`
+    t =    85.79s Find the Target Application 'com.rgk582.blend'
+    t =    85.96s Added attachment named '021 Forget'
+MARK 1797464128.706 STEP END 021 3802ms OK :: Forget
+MARK 1797464128.706 STEP BEGIN 022 Forgotten
+    t =    85.96s 022 Forgotten
+    t =    85.96s     Waiting 2.0s for "confirmRemoval" Any to exist
+    t =    86.97s         Checking `Expect predicate `existsNoRetry == 1` for object "confirmRemoval" Any`
+    t =    86.97s             Checking existence of `"confirmRemoval" Any`
+    t =    87.05s     Find the "confirmRemoval" Any
+    t =    87.14s     Checking existence of `"confirmRemoval" Button`
+    t =    87.25s     Find the "confirmRemoval" Button
+    t =    87.35s     Tap "confirmRemoval" Button
+    t =    87.35s         Wait for com.rgk582.blend to idle
+    t =    87.36s         Find the "confirmRemoval" Button
+    t =    87.52s         Check for interrupting elements affecting "confirmRemoval" Button
+    t =    87.61s         Synthesize event
+    t =    87.92s         Wait for com.rgk582.blend to idle
+    t =    88.63s     Waiting 8.0s for "Removed from this phone." StaticText to exist
+    t =    89.63s         Checking `Expect predicate `existsNoRetry == 1` for object "Removed from this phone." StaticText`
+    t =    89.63s             Checking existence of `"Removed from this phone." StaticText`
+    t =    89.67s Find the Target Application 'com.rgk582.blend'
+    t =    89.83s Added attachment named '022 Forgotten'
+MARK 1797464132.583 STEP END 022 3877ms OK :: Forgotten
+    t =    89.84s Tear Down
+Test Case '-[BlendUITests.BlendTests testAccounts]' passed (90.258 seconds).
+Test Case '-[BlendUITests.BlendTests testAdd]' started.
+    t =     0.00s Start Test at 2026-12-16 23:35:33.010
+    t =     0.14s Set Up
+    t =     0.14s Open com.rgk582.blend
+    t =     0.15s     Launch com.rgk582.blend
+    t =     0.15s         Terminate com.rgk582.blend:9612
+    t =     2.77s         Setting up automation session
+    t =     6.42s         Wait for com.rgk582.blend to idle
+    t =     8.64s Waiting 30.0s for "Add Person" Button to exist
+    t =     9.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     9.69s         Checking existence of `"Add Person" Button`
+MARK 1797464142.835 LAUNCHED -[BlendTests testAdd] ok=true
+    t =     9.83s Checking existence of `"Add Person" Button`
+MARK 1797464142.862 STEP BEGIN 023 First run
+    t =     9.85s 023 First run
+    t =     9.86s     Waiting 8.0s for "Who’s Watching?" StaticText to exist
+    t =    10.89s         Checking `Expect predicate `existsNoRetry == 1` for object "Who’s Watching?" StaticText`
+    t =    10.90s             Checking existence of `"Who’s Watching?" StaticText`
+    t =    10.93s Find the Target Application 'com.rgk582.blend'
+    t =    11.12s Added attachment named '023 First run'
+MARK 1797464144.130 STEP END 023 1268ms OK :: First run
+MARK 1797464144.130 STEP BEGIN 024 Name
+    t =    11.12s 024 Name
+    t =    11.12s     Waiting 2.0s for "Add Person" Any to exist
+    t =    12.16s         Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Any`
+    t =    12.16s             Checking existence of `"Add Person" Any`
+    t =    12.21s     Find the "Add Person" Any
+    t =    12.27s     Checking existence of `"Add Person" Button`
+    t =    12.31s     Find the "Add Person" Button
+    t =    12.35s     Tap "Add Person" Button
+    t =    12.35s         Wait for com.rgk582.blend to idle
+    t =    12.35s         Find the "Add Person" Button
+    t =    12.39s         Check for interrupting elements affecting "Add Person" Button
+    t =    12.43s         Synthesize event
+    t =    12.73s         Wait for com.rgk582.blend to idle
+    t =    13.12s     Tap "nameField" Any
+    t =    13.12s         Wait for com.rgk582.blend to idle
+    t =    13.73s         Find the "nameField" Any
+    t =    13.91s         Check for interrupting elements affecting "nameField" TextField
+    t =    13.98s         Synthesize event
+    t =    14.28s         Wait for com.rgk582.blend to idle
+    t =    14.80s     Type 'Ari' into "nameField" TextField
+    t =    14.80s         Wait for com.rgk582.blend to idle
+    t =    15.17s         Find the "nameField" TextField
+    t =    15.54s         Check for interrupting elements affecting "nameField" TextField
+    t =    15.66s         Synthesize event
+    t =    15.92s         Wait for com.rgk582.blend to idle
+    t =    15.93s Find the Target Application 'com.rgk582.blend'
+    t =    16.17s Added attachment named '024 Name'
+MARK 1797464149.181 STEP END 024 5051ms OK :: Name
+MARK 1797464149.181 STEP BEGIN 025 Consent
+    t =    16.17s 025 Consent
+    t =    16.17s     Waiting 2.0s for "Continue" Any to exist
+    t =    17.21s         Checking `Expect predicate `existsNoRetry == 1` for object "Continue" Any`
+    t =    17.21s             Checking existence of `"Continue" Any`
+    t =    17.47s     Find the "Continue" Any
+    t =    17.72s     Checking existence of `"Continue" Button`
+    t =    17.98s     Find the "Continue" Button
+    t =    18.34s     Tap "Continue" Button
+    t =    18.35s         Wait for com.rgk582.blend to idle
+    t =    18.35s         Find the "Continue" Button
+    t =    18.74s         Check for interrupting elements affecting "Continue" Button
+    t =    18.87s         Synthesize event
+    t =    19.18s         Wait for com.rgk582.blend to idle
+    t =    20.29s     Waiting 8.0s for "Ari, before you sign in" StaticText to exist
+    t =    21.29s         Checking `Expect predicate `existsNoRetry == 1` for object "Ari, before you sign in" StaticText`
+    t =    21.29s             Checking existence of `"Ari, before you sign in" StaticText`
+    t =    21.48s Find the Target Application 'com.rgk582.blend'
+    t =    21.71s Added attachment named '025 Consent'
+MARK 1797464154.719 STEP END 025 5537ms OK :: Consent
+MARK 1797464154.719 STEP BEGIN 026 Consent end
+    t =    21.71s 026 Consent end
+    t =    21.71s     Checking existence of `"Agree and Continue" Button`
+    t =    21.83s     Find the "Agree and Continue" Button
+    t =    21.99s     Swipe up Target Application 'com.rgk582.blend'
+    t =    21.99s         Wait for com.rgk582.blend to idle
+    t =    22.00s         Find the Target Application 'com.rgk582.blend'
+    t =    22.07s         Check for interrupting elements affecting "Blend" Application
+    t =    22.17s         Synthesize event
+    t =    22.67s         Wait for com.rgk582.blend to idle
+    t =    24.69s     Checking existence of `"Agree and Continue" Button`
+    t =    24.81s     Find the "Agree and Continue" Button
+    t =    24.96s     Checking existence of `"Agree and Continue" Button`
+    t =    25.09s     Find the "Agree and Continue" Button
+    t =    25.22s     Swipe up Target Application 'com.rgk582.blend'
+    t =    25.22s         Wait for com.rgk582.blend to idle
+    t =    25.22s         Find the Target Application 'com.rgk582.blend'
+    t =    25.26s         Check for interrupting elements affecting "Blend" Application
+    t =    25.31s         Synthesize event
+    t =    25.70s         Wait for com.rgk582.blend to idle
+    t =    26.68s     Find the "Agree and Continue" Button
+    t =    26.84s Find the Target Application 'com.rgk582.blend'
+    t =    27.11s Added attachment named '026 Consent end'
+MARK 1797464160.118 STEP END 026 5399ms OK :: Consent end
+    t =    27.11s Waiting 2.0s for "Agree and Continue" Any to exist
+    t =    28.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Agree and Continue" Any`
+    t =    28.16s         Checking existence of `"Agree and Continue" Any`
+    t =    28.34s Find the "Agree and Continue" Any
+    t =    28.54s Checking existence of `"Agree and Continue" Button`
+    t =    28.71s Find the "Agree and Continue" Button
+    t =    28.92s Tap "Agree and Continue" Button
+    t =    28.92s     Wait for com.rgk582.blend to idle
+    t =    28.92s     Find the "Agree and Continue" Button
+    t =    29.12s     Check for interrupting elements affecting "Agree and Continue" Button
+    t =    29.20s     Synthesize event
+    t =    29.52s     Wait for com.rgk582.blend to idle
+MARK 1797464162.694 STEP BEGIN 027 Ready
+    t =    29.69s 027 Ready
+    t =    29.69s     Waiting 8.0s for "Ari is ready." StaticText to exist
+    t =    30.69s         Checking `Expect predicate `existsNoRetry == 1` for object "Ari is ready." StaticText`
+    t =    30.69s             Checking existence of `"Ari is ready." StaticText`
+    t =    30.80s Find the Target Application 'com.rgk582.blend'
+    t =    30.98s Added attachment named '027 Ready'
+MARK 1797464163.993 STEP END 027 1299ms OK :: Ready
+MARK 1797464163.993 STEP BEGIN 028 One ready
+    t =    30.99s 028 One ready
+    t =    30.99s     Waiting 2.0s for "Done" Any to exist
+    t =    32.02s         Checking `Expect predicate `existsNoRetry == 1` for object "Done" Any`
+    t =    32.02s             Checking existence of `"Done" Any`
+    t =    32.15s     Find the "Done" Any
+    t =    32.27s     Checking existence of `"Done" Button`
+    t =    32.40s     Find the "Done" Button
+    t =    32.50s     Tap "Done" Button
+    t =    32.50s         Wait for com.rgk582.blend to idle
+    t =    32.50s         Find the "Done" Button
+    t =    32.60s         Check for interrupting elements affecting "Done" Button
+    t =    32.67s         Synthesize event
+    t =    32.97s         Wait for com.rgk582.blend to idle
+    t =    33.39s     Waiting 8.0s for "One more person needs to be ready." StaticText to exist
+    t =    34.42s         Checking `Expect predicate `existsNoRetry == 1` for object "One more person needs to be ready." StaticText`
+    t =    34.42s             Checking existence of `"One more person needs to be ready." StaticText`
+    t =    34.44s     Find the "Blend" Button
+    t =    34.46s Find the Target Application 'com.rgk582.blend'
+    t =    34.59s Added attachment named '028 One ready'
+MARK 1797464167.602 STEP END 028 3609ms OK :: One ready
+    t =    34.60s Tear Down
+Test Case '-[BlendUITests.BlendTests testAdd]' passed (34.917 seconds).
+Test Case '-[BlendUITests.BlendTests testBuildFailures]' started.
+    t =     0.00s Start Test at 2026-12-16 23:36:07.925
+    t =     0.03s Set Up
+    t =     0.04s Open com.rgk582.blend
+    t =     0.04s     Launch com.rgk582.blend
+    t =     0.04s         Terminate com.rgk582.blend:13987
+    t =     1.70s         Setting up automation session
+    t =     3.33s         Wait for com.rgk582.blend to idle
+    t =     5.03s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.04s         Checking existence of `"Add Person" Button`
+MARK 1797464174.026 LAUNCHED -[BlendTests testBuildFailures] ok=true
+    t =     6.10s Checking existence of `"Add Person" Button`
+MARK 1797464174.050 STEP BEGIN 029 empty
+    t =     6.12s 029 empty
+    t =     6.12s     Waiting 2.0s for "Blend" Button to exist
+    t =     7.17s         Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =     7.17s             Checking existence of `"Blend" Button`
+    t =     7.19s     Find the "Blend" Button
+    t =     7.23s     Checking existence of `"Blend" Button`
+    t =     7.25s     Find the "Blend" Button
+    t =     7.28s     Tap "Blend" Button
+    t =     7.28s         Wait for com.rgk582.blend to idle
+    t =     7.28s         Find the "Blend" Button
+    t =     7.30s         Check for interrupting elements affecting "Blend" Button
+    t =     7.32s         Synthesize event
+    t =     7.62s         Wait for com.rgk582.blend to idle
+    t =     8.21s     Waiting 8.0s for "No Videos Found" StaticText to exist
+    t =     9.24s         Checking `Expect predicate `existsNoRetry == 1` for object "No Videos Found" StaticText`
+    t =     9.24s             Checking existence of `"No Videos Found" StaticText`
+    t =     9.28s Find the Target Application 'com.rgk582.blend'
+    t =     9.43s Added attachment named '029 empty'
+MARK 1797464177.357 STEP END 029 3307ms OK :: empty
+    t =     9.43s Open com.rgk582.blend
+    t =     9.43s     Launch com.rgk582.blend
+    t =     9.43s         Terminate com.rgk582.blend:15565
+    t =    10.88s         Setting up automation session
+    t =    12.66s         Wait for com.rgk582.blend to idle
+    t =    14.25s Waiting 30.0s for "Add Person" Button to exist
+    t =    15.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =    15.26s         Checking existence of `"Add Person" Button`
+MARK 1797464183.243 LAUNCHED -[BlendTests testBuildFailures] ok=true
+    t =    15.32s Checking existence of `"Add Person" Button`
+MARK 1797464183.267 STEP BEGIN 030 network
+    t =    15.34s 030 network
+    t =    15.34s     Waiting 2.0s for "Blend" Button to exist
+    t =    16.37s         Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =    16.37s             Checking existence of `"Blend" Button`
+    t =    16.39s     Find the "Blend" Button
+    t =    16.42s     Checking existence of `"Blend" Button`
+    t =    16.44s     Find the "Blend" Button
+    t =    16.47s     Tap "Blend" Button
+    t =    16.47s         Wait for com.rgk582.blend to idle
+    t =    16.47s         Find the "Blend" Button
+    t =    16.49s         Check for interrupting elements affecting "Blend" Button
+    t =    16.52s         Synthesize event
+    t =    16.82s         Wait for com.rgk582.blend to idle
+    t =    17.38s     Waiting 8.0s for "You’re Offline" StaticText to exist
+    t =    18.39s         Checking `Expect predicate `existsNoRetry == 1` for object "You’re Offline" StaticText`
+    t =    18.39s             Checking existence of `"You’re Offline" StaticText`
+    t =    18.45s Find the Target Application 'com.rgk582.blend'
+    t =    18.60s Added attachment named '030 network'
+MARK 1797464186.521 STEP END 030 3254ms OK :: network
+    t =    18.60s Open com.rgk582.blend
+    t =    18.60s     Launch com.rgk582.blend
+    t =    18.60s         Terminate com.rgk582.blend:16257
+    t =    20.11s         Setting up automation session
+    t =    21.93s         Wait for com.rgk582.blend to idle
+    t =    23.50s Waiting 30.0s for "Add Person" Button to exist
+    t =    24.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =    24.54s         Checking existence of `"Add Person" Button`
+MARK 1797464192.541 LAUNCHED -[BlendTests testBuildFailures] ok=true
+    t =    24.62s Checking existence of `"Add Person" Button`
+MARK 1797464192.587 STEP BEGIN 031 quota
+    t =    24.66s 031 quota
+    t =    24.66s     Waiting 2.0s for "Blend" Button to exist
+    t =    25.75s         Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =    25.76s             Checking existence of `"Blend" Button`
+    t =    25.77s     Find the "Blend" Button
+    t =    25.81s     Checking existence of `"Blend" Button`
+    t =    25.83s     Find the "Blend" Button
+    t =    25.86s     Tap "Blend" Button
+    t =    25.86s         Wait for com.rgk582.blend to idle
+    t =    25.86s         Find the "Blend" Button
+    t =    25.89s         Check for interrupting elements affecting "Blend" Button
+    t =    25.95s         Synthesize event
+    t =    26.26s         Wait for com.rgk582.blend to idle
+    t =    26.94s     Waiting 8.0s for "Daily Limit Reached" StaticText to exist
+    t =    27.94s         Checking `Expect predicate `existsNoRetry == 1` for object "Daily Limit Reached" StaticText`
+    t =    27.94s             Checking existence of `"Daily Limit Reached" StaticText`
+    t =    28.04s Find the Target Application 'com.rgk582.blend'
+    t =    28.23s Added attachment named '031 quota'
+MARK 1797464196.159 STEP END 031 3572ms OK :: quota
+    t =    28.24s Tear Down
+Test Case '-[BlendUITests.BlendTests testBuildFailures]' passed (28.512 seconds).
+Test Case '-[BlendUITests.BlendTests testCancelBuild]' started.
+    t =     0.00s Start Test at 2026-12-16 23:36:36.438
+    t =     0.03s Set Up
+    t =     0.03s Open com.rgk582.blend
+    t =     0.03s     Launch com.rgk582.blend
+    t =     0.03s         Terminate com.rgk582.blend:17264
+    t =     1.32s         Setting up automation session
+    t =     2.84s         Wait for com.rgk582.blend to idle
+    t =     4.41s Waiting 30.0s for "Add Person" Button to exist
+    t =     5.46s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     5.46s         Checking existence of `"Add Person" Button`
+MARK 1797464201.974 LAUNCHED -[BlendTests testCancelBuild] ok=true
+    t =     5.54s Checking existence of `"Add Person" Button`
+MARK 1797464202.001 STEP BEGIN 032 Cancel build
+    t =     5.56s 032 Cancel build
+    t =     5.56s     Waiting 2.0s for "Blend" Button to exist
+    t =     6.59s         Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =     6.59s             Checking existence of `"Blend" Button`
+    t =     6.61s     Find the "Blend" Button
+    t =     6.64s     Checking existence of `"Blend" Button`
+    t =     6.65s     Find the "Blend" Button
+    t =     6.67s     Tap "Blend" Button
+    t =     6.67s         Wait for com.rgk582.blend to idle
+    t =     6.67s         Find the "Blend" Button
+    t =     6.69s         Check for interrupting elements affecting "Blend" Button
+    t =     6.71s         Synthesize event
+    t =     7.00s         Wait for com.rgk582.blend to idle
+    t =     7.56s     Waiting 8.0s for "Finding recent videos…" StaticText to exist
+    t =     8.61s         Checking `Expect predicate `existsNoRetry == 1` for object "Finding recent videos…" StaticText`
+    t =     8.61s             Checking existence of `"Finding recent videos…" StaticText`
+    t =     8.68s     Tap Button (First Match)
+    t =     8.68s         Wait for com.rgk582.blend to idle
+    t =     8.69s         Find the Button (First Match)
+    t =     8.73s         Check for interrupting elements affecting "BackButton" Button
+    t =     8.79s         Synthesize event
+    t =     9.20s         Wait for com.rgk582.blend to idle
+    t =     9.97s     Waiting 5.0s for "Add Person" Button to exist
+    t =    10.99s         Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =    10.99s             Checking existence of `"Add Person" Button`
+    t =    11.03s Find the Target Application 'com.rgk582.blend'
+    t =    11.16s Added attachment named '032 Cancel build'
+MARK 1797464207.598 STEP END 032 5596ms OK :: Cancel build
+    t =    11.16s Tear Down
+Test Case '-[BlendUITests.BlendTests testCancelBuild]' passed (11.392 seconds).
+Test Case '-[BlendUITests.BlendTests testDark]' started.
+    t =     0.00s Start Test at 2026-12-16 23:36:47.831
+    t =     0.03s Set Up
+    t =     0.03s Open com.rgk582.blend
+    t =     0.03s     Launch com.rgk582.blend
+    t =     0.03s         Terminate com.rgk582.blend:17703
+    t =     1.39s         Setting up automation session
+    t =     2.99s         Wait for com.rgk582.blend to idle
+    t =     4.56s Waiting 30.0s for "Add Person" Button to exist
+    t =     5.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     5.60s         Checking existence of `"Add Person" Button`
+MARK 1797464213.496 LAUNCHED -[BlendTests testDark] ok=true
+    t =     5.67s Checking existence of `"Add Person" Button`
+MARK 1797464213.525 STEP BEGIN 033 Group
+    t =     5.70s 033 Group
+    t =     6.50s Find the Target Application 'com.rgk582.blend'
+    t =     6.67s Added attachment named '033 Group'
+MARK 1797464214.500 STEP END 033 974ms OK :: Group
+MARK 1797464214.500 STEP BEGIN 034 Building
+    t =     6.67s 034 Building
+    t =     6.67s     Tap "Blend" Button
+    t =     6.67s         Wait for com.rgk582.blend to idle
+    t =     6.67s         Find the "Blend" Button
+    t =     6.70s         Check for interrupting elements affecting "Blend" Button
+    t =     6.74s         Synthesize event
+    t =     7.05s         Wait for com.rgk582.blend to idle
+    t =     7.65s     Waiting 8.0s for "Finding recent videos…" StaticText to exist
+    t =     8.70s         Checking `Expect predicate `existsNoRetry == 1` for object "Finding recent videos…" StaticText`
+    t =     8.70s             Checking existence of `"Finding recent videos…" StaticText`
+    t =     9.28s Find the Target Application 'com.rgk582.blend'
+    t =     9.50s Added attachment named '034 Building'
+MARK 1797464217.332 STEP END 034 2833ms OK :: Building
+MARK 1797464217.332 STEP BEGIN 035 Picks
+    t =     9.50s 035 Picks
+    t =     9.50s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    10.55s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    10.55s             Checking existence of `"voteToolbar" Any`
+    t =    10.64s             Capturing element debug description
+    t =    11.51s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    11.51s             Checking existence of `"voteToolbar" Any`
+    t =    11.60s             Capturing element debug description
+    t =    12.53s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    12.54s             Checking existence of `"voteToolbar" Any`
+    t =    12.63s             Capturing element debug description
+    t =    13.59s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    13.59s             Checking existence of `"voteToolbar" Any`
+    t =    14.32s Find the Target Application 'com.rgk582.blend'
+    t =    14.51s Added attachment named '035 Picks'
+MARK 1797464222.342 STEP END 035 5010ms OK :: Picks
+MARK 1797464222.342 STEP BEGIN 036 Opened
+    t =    14.51s 036 Opened
+    t =    14.51s     Tap Button (First Match)
+    t =    14.51s         Wait for com.rgk582.blend to idle
+    t =    14.52s         Find the Button (First Match)
+    t =    14.57s         Check for interrupting elements affecting "openPick" Button
+    t =    14.66s         Synthesize event
+    t =    14.97s         Wait for com.rgk582.blend to idle
+    t =    14.98s     Waiting 2.0s for "Play All in YouTube" Any to exist
+    t =    16.07s         Checking `Expect predicate `existsNoRetry == 1` for object "Play All in YouTube" Any`
+    t =    16.07s             Checking existence of `"Play All in YouTube" Any`
+    t =    16.15s     Find the "Play All in YouTube" Any
+    t =    16.24s     Checking existence of `"Play All in YouTube" Button`
+    t =    16.30s     Find the "Play All in YouTube" Button
+    t =    16.37s     Tap "Play All in YouTube" Button
+    t =    16.37s         Wait for com.rgk582.blend to idle
+    t =    16.37s         Find the "Play All in YouTube" Button
+    t =    16.42s         Check for interrupting elements affecting "Play All in YouTube" Button
+    t =    16.51s         Synthesize event
+    t =    16.81s         Wait for com.rgk582.blend to idle
+    t =    16.81s     Waiting 8.0s for "You’ve opened every pick." StaticText to exist
+    t =    17.83s         Checking `Expect predicate `existsNoRetry == 1` for object "You’ve opened every pick." StaticText`
+    t =    17.84s             Checking existence of `"You’ve opened every pick." StaticText`
+    t =    17.89s Find the Target Application 'com.rgk582.blend'
+    t =    18.12s Added attachment named '036 Opened'
+MARK 1797464225.948 STEP END 036 3605ms OK :: Opened
+MARK 1797464225.948 STEP BEGIN 037 Scrolled picks
+    t =    18.12s 037 Scrolled picks
+    t =    18.12s     Swipe up Target Application 'com.rgk582.blend'
+    t =    18.12s         Wait for com.rgk582.blend to idle
+    t =    18.12s         Find the Target Application 'com.rgk582.blend'
+    t =    18.19s         Check for interrupting elements affecting "Blend" Application
+    t =    18.26s         Synthesize event
+    t =    18.66s         Wait for com.rgk582.blend to idle
+    t =    21.56s     Swipe up Target Application 'com.rgk582.blend'
+    t =    21.56s         Wait for com.rgk582.blend to idle
+    t =    21.57s         Find the Target Application 'com.rgk582.blend'
+    t =    21.62s         Check for interrupting elements affecting "Blend" Application
+    t =    21.66s         Synthesize event
+    t =    22.06s         Wait for com.rgk582.blend to idle
+    t =    24.74s     Swipe up Target Application 'com.rgk582.blend'
+    t =    24.74s         Wait for com.rgk582.blend to idle
+    t =    24.75s         Find the Target Application 'com.rgk582.blend'
+    t =    24.81s         Check for interrupting elements affecting "Blend" Application
+    t =    24.85s         Synthesize event
+    t =    25.24s         Wait for com.rgk582.blend to idle
+    t =    27.93s     Swipe up Target Application 'com.rgk582.blend'
+    t =    27.93s         Wait for com.rgk582.blend to idle
+    t =    27.94s         Find the Target Application 'com.rgk582.blend'
+    t =    28.02s         Check for interrupting elements affecting "Blend" Application
+    t =    28.09s         Synthesize event
+    t =    28.49s         Wait for com.rgk582.blend to idle
+    t =    31.29s     Swipe up Target Application 'com.rgk582.blend'
+    t =    31.30s         Wait for com.rgk582.blend to idle
+    t =    31.30s         Find the Target Application 'com.rgk582.blend'
+    t =    31.37s         Check for interrupting elements affecting "Blend" Application
+    t =    31.42s         Synthesize event
+    t =    31.83s         Wait for com.rgk582.blend to idle
+    t =    34.46s     Swipe up Target Application 'com.rgk582.blend'
+    t =    34.46s         Wait for com.rgk582.blend to idle
+    t =    34.46s         Find the Target Application 'com.rgk582.blend'
+    t =    34.53s         Check for interrupting elements affecting "Blend" Application
+    t =    34.61s         Synthesize event
+    t =    35.01s         Wait for com.rgk582.blend to idle
+    t =    37.87s     Swipe up Target Application 'com.rgk582.blend'
+    t =    37.87s         Wait for com.rgk582.blend to idle
+    t =    37.88s         Find the Target Application 'com.rgk582.blend'
+    t =    37.97s         Check for interrupting elements affecting "Blend" Application
+    t =    38.03s         Synthesize event
+    t =    38.43s         Wait for com.rgk582.blend to idle
+    t =    41.46s     Swipe up Target Application 'com.rgk582.blend'
+    t =    41.46s         Wait for com.rgk582.blend to idle
+    t =    41.47s         Find the Target Application 'com.rgk582.blend'
+    t =    41.52s         Check for interrupting elements affecting "Blend" Application
+    t =    41.58s         Synthesize event
+    t =    41.97s         Wait for com.rgk582.blend to idle
+    t =    45.00s     Find the "voteToolbar" Any
+    t =    45.16s Find the Target Application 'com.rgk582.blend'
+    t =    45.39s Added attachment named '037 Scrolled picks'
+MARK 1797464253.223 STEP END 037 27275ms OK :: Scrolled picks
+MARK 1797464253.223 STEP BEGIN 038 Disclosure
+    t =    45.39s 038 Disclosure
+    t =    45.39s     Waiting 2.0s for "voteToolbar" Any to exist
+    t =    46.40s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    46.40s             Checking existence of `"voteToolbar" Any`
+    t =    46.47s     Find the "voteToolbar" Any
+    t =    46.56s     Checking existence of `"voteToolbar" Other`
+    t =    46.60s     Find the "voteToolbar" Other
+    t =    46.68s     Tap "voteToolbar" Other
+    t =    46.68s         Wait for com.rgk582.blend to idle
+    t =    46.68s         Find the "voteToolbar" Other
+    t =    46.72s         Check for interrupting elements affecting "voteToolbar" Other
+    t =    46.83s         Synthesize event
+    t =    47.19s         Wait for com.rgk582.blend to idle
+    t =    47.94s     Waiting 5.0s for "sendVote" Any to exist
+    t =    48.95s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    48.95s             Checking existence of `"sendVote" Any`
+    t =    49.31s Find the Target Application 'com.rgk582.blend'
+    t =    49.53s Added attachment named '038 Disclosure'
+MARK 1797464257.361 STEP END 038 4138ms OK :: Disclosure
+MARK 1797464257.361 STEP BEGIN 039 Invitation
+    t =    49.53s 039 Invitation
+    t =    49.53s     Waiting 2.0s for "sendVote" Any to exist
+    t =    50.53s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    50.53s             Checking existence of `"sendVote" Any`
+    t =    50.87s     Find the "sendVote" Any
+    t =    51.78s     Checking existence of `"sendVote" Button`
+    t =    52.69s     Find the "sendVote" Button
+    t =    53.55s     Tap "sendVote" Button
+    t =    53.55s         Wait for com.rgk582.blend to idle
+    t =    53.55s         Find the "sendVote" Button
+    t =    54.16s         Check for interrupting elements affecting "sendVote" Button
+    t =    54.31s         Synthesize event
+    t =    54.98s         Wait for com.rgk582.blend to idle
+    t =    55.97s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    57.00s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    57.00s             Checking existence of `"Swipe Round" StaticText`
+    t =    57.27s     Waiting 6.0s for "Share Link" Button to exist
+    t =    58.28s         Checking `Expect predicate `existsNoRetry == 1` for object "Share Link" Button`
+    t =    58.29s             Checking existence of `"Share Link" Button`
+    t =    58.92s Find the Target Application 'com.rgk582.blend'
+    t =    59.07s Added attachment named '039 Invitation'
+MARK 1797464266.904 STEP END 039 9543ms OK :: Invitation
+MARK 1797464266.904 STEP BEGIN 040 Joined
+    t =    59.07s 040 Joined
+    t =    59.07s     Waiting 15.0s for "2 of 2 finished" StaticText to exist
+    t =    60.08s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    60.09s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    60.25s Find the Target Application 'com.rgk582.blend'
+    t =    60.46s Added attachment named '040 Joined'
+MARK 1797464268.288 STEP END 040 1384ms OK :: Joined
+    t =    60.46s Waiting 2.0s for "Close Swipe Round" Any to exist
+    t =    61.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Close Swipe Round" Any`
+    t =    61.49s         Checking existence of `"Close Swipe Round" Any`
+    t =    61.55s Find the "Close Swipe Round" Any
+    t =    61.62s Checking existence of `"Close Swipe Round" Button`
+    t =    61.66s Find the "Close Swipe Round" Button
+    t =    61.70s Tap "Close Swipe Round" Button
+    t =    61.70s     Wait for com.rgk582.blend to idle
+    t =    61.71s     Find the "Close Swipe Round" Button
+    t =    61.76s     Check for interrupting elements affecting "Close Swipe Round" Button
+    t =    61.84s     Synthesize event
+    t =    62.14s     Wait for com.rgk582.blend to idle
+MARK 1797464269.972 STEP BEGIN 041 Rating
+    t =    62.14s 041 Rating
+    t =    62.14s     Waiting 8.0s for "Rating Round" StaticText to exist
+    t =    63.15s         Checking `Expect predicate `existsNoRetry == 1` for object "Rating Round" StaticText`
+    t =    63.15s             Checking existence of `"Rating Round" StaticText`
+    t =    63.23s     Waiting 15.0s for "2 of 2 finished" StaticText to exist
+    t =    64.27s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    64.27s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    64.35s             Capturing element debug description
+    t =    65.27s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    65.27s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    65.38s             Capturing element debug description
+    t =    66.27s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    66.27s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    66.44s Find the Target Application 'com.rgk582.blend'
+    t =    66.59s Added attachment named '041 Rating'
+MARK 1797464274.420 STEP END 041 4448ms OK :: Rating
+MARK 1797464274.420 STEP BEGIN 042 Draw
+    t =    66.59s 042 Draw
+    t =    66.59s     Waiting 2.0s for "Close Rating Round" Any to exist
+    t =    67.60s         Checking `Expect predicate `existsNoRetry == 1` for object "Close Rating Round" Any`
+    t =    67.60s             Checking existence of `"Close Rating Round" Any`
+    t =    67.65s     Find the "Close Rating Round" Any
+    t =    67.70s     Checking existence of `"Close Rating Round" Button`
+    t =    67.73s     Find the "Close Rating Round" Button
+    t =    67.79s     Tap "Close Rating Round" Button
+    t =    67.79s         Wait for com.rgk582.blend to idle
+    t =    67.79s         Find the "Close Rating Round" Button
+    t =    67.84s         Check for interrupting elements affecting "Close Rating Round" Button
+    t =    67.90s         Synthesize event
+    t =    68.20s         Wait for com.rgk582.blend to idle
+    t =    68.57s Find the Target Application 'com.rgk582.blend'
+    t =    68.76s Added attachment named '042 Draw'
+MARK 1797464276.594 STEP END 042 2174ms OK :: Draw
+MARK 1797464276.594 STEP BEGIN 043 Winner
+    t =    68.76s 043 Winner
+    t =    68.76s     Waiting 8.0s for "Winner" StaticText to exist
+    t =    69.77s         Checking `Expect predicate `existsNoRetry == 1` for object "Winner" StaticText`
+    t =    69.77s             Checking existence of `"Winner" StaticText`
+    t =    69.86s     Waiting 8.0s for "The coin landed on tails." StaticText to exist
+    t =    70.87s         Checking `Expect predicate `existsNoRetry == 1` for object "The coin landed on tails." StaticText`
+    t =    70.87s             Checking existence of `"The coin landed on tails." StaticText`
+    t =    71.36s Find the Target Application 'com.rgk582.blend'
+    t =    71.51s Added attachment named '043 Winner'
+MARK 1797464279.344 STEP END 043 2750ms OK :: Winner
+MARK 1797464279.344 STEP BEGIN 044 Scores
+    t =    71.51s 044 Scores
+    t =    71.51s     Checking existence of `"End Voting" Button`
+    t =    71.59s     Find the "End Voting" Button
+    t =    71.69s     Checking existence of `"End Voting" Button`
+    t =    71.78s     Find the "End Voting" Button
+    t =    71.89s     Waiting 8.0s for "Final Scores" StaticText to exist
+    t =    72.93s         Checking `Expect predicate `existsNoRetry == 1` for object "Final Scores" StaticText`
+    t =    72.94s             Checking existence of `"Final Scores" StaticText`
+    t =    73.01s Find the Target Application 'com.rgk582.blend'
+    t =    73.16s Added attachment named '044 Scores'
+MARK 1797464280.992 STEP END 044 1648ms OK :: Scores
+MARK 1797464280.992 STEP BEGIN 045 End alert
+    t =    73.16s 045 End alert
+    t =    73.16s     Waiting 2.0s for "End Voting" Any to exist
+    t =    74.20s         Checking `Expect predicate `existsNoRetry == 1` for object "End Voting" Any`
+    t =    74.20s             Checking existence of `"End Voting" Any`
+    t =    74.35s     Find the "End Voting" Any
+    t =    74.51s     Checking existence of `"End Voting" Button`
+    t =    74.65s     Find the "End Voting" Button
+    t =    74.79s     Tap "End Voting" Button
+    t =    74.80s         Wait for com.rgk582.blend to idle
+    t =    74.80s         Find the "End Voting" Button
+    t =    74.94s         Check for interrupting elements affecting "End Voting" Button
+    t =    75.01s         Synthesize event
+    t =    75.30s         Wait for com.rgk582.blend to idle
+    t =    75.43s     Waiting 5.0s for Alert (First Match) to exist
+    t =    76.47s         Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    76.47s             Checking existence of `Alert (First Match)`
+    t =    76.49s Find the Target Application 'com.rgk582.blend'
+    t =    76.66s Added attachment named '045 End alert'
+MARK 1797464284.491 STEP END 045 3499ms OK :: End alert
+MARK 1797464284.491 STEP BEGIN 046 Ended
+    t =    76.66s 046 Ended
+    t =    76.66s     Tap "End Voting" Button
+    t =    76.66s         Wait for com.rgk582.blend to idle
+    t =    76.66s         Find the "End Voting" Button
+    t =    76.72s         Check for interrupting elements affecting "End Voting" Button
+    t =    76.79s         Synthesize event
+    t =    77.08s         Wait for com.rgk582.blend to idle
+    t =    77.43s     Waiting 8.0s for "Voting has ended" StaticText to exist
+    t =    78.45s         Checking `Expect predicate `existsNoRetry == 1` for object "Voting has ended" StaticText`
+    t =    78.45s             Checking existence of `"Voting has ended" StaticText`
+    t =    78.50s Find the Target Application 'com.rgk582.blend'
+    t =    78.62s Added attachment named '046 Ended'
+MARK 1797464286.453 STEP END 046 1962ms OK :: Ended
+MARK 1797464286.453 STEP BEGIN 047 Back to Picks
+    t =    78.62s 047 Back to Picks
+    t =    78.62s     Waiting 2.0s for "Back to Picks" Any to exist
+    t =    79.68s         Checking `Expect predicate `existsNoRetry == 1` for object "Back to Picks" Any`
+    t =    79.68s             Checking existence of `"Back to Picks" Any`
+    t =    79.85s     Find the "Back to Picks" Any
+    t =    80.01s     Checking existence of `"Back to Picks" Button`
+    t =    80.12s     Find the "Back to Picks" Button
+    t =    80.27s     Tap "Back to Picks" Button
+    t =    80.27s         Wait for com.rgk582.blend to idle
+    t =    80.27s         Find the "Back to Picks" Button
+    t =    80.37s         Check for interrupting elements affecting "Back to Picks" Button
+    t =    80.44s         Synthesize event
+    t =    81.03s         Wait for com.rgk582.blend to idle
+    t =    81.23s     Waiting 5.0s for "voteToolbar" Any to exist
+    t =    82.27s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    82.27s             Checking existence of `"voteToolbar" Any`
+    t =    82.31s Find the Target Application 'com.rgk582.blend'
+    t =    82.54s Added attachment named '047 Back to Picks'
+MARK 1797464290.371 STEP END 047 3918ms OK :: Back to Picks
+    t =    82.57s Tear Down
+Test Case '-[BlendUITests.BlendTests testDark]' passed (83.145 seconds).
+Test Case '-[BlendUITests.BlendTests testDirectWinner]' started.
+    t =     0.00s Start Test at 2026-12-16 23:38:10.977
+    t =     0.07s Set Up
+    t =     0.07s Open com.rgk582.blend
+    t =     0.07s     Launch com.rgk582.blend
+    t =     0.07s         Terminate com.rgk582.blend:18425
+    t =     4.58s         Setting up automation session
+    t =     7.40s         Wait for com.rgk582.blend to idle
+    t =     9.20s Waiting 30.0s for "Add Person" Button to exist
+    t =    10.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =    10.26s         Checking existence of `"Add Person" Button`
+MARK 1797464301.333 LAUNCHED -[BlendTests testDirectWinner] ok=true
+    t =    10.36s Checking existence of `"Add Person" Button`
+    t =    10.38s Waiting 2.0s for "Blend" Button to exist
+    t =    11.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =    11.39s         Checking existence of `"Blend" Button`
+    t =    11.41s Find the "Blend" Button
+    t =    11.47s Checking existence of `"Blend" Button`
+    t =    11.49s Find the "Blend" Button
+    t =    11.54s Tap "Blend" Button
+    t =    11.54s     Wait for com.rgk582.blend to idle
+    t =    11.55s     Find the "Blend" Button
+    t =    11.57s     Check for interrupting elements affecting "Blend" Button
+    t =    11.63s     Synthesize event
+    t =    11.95s     Wait for com.rgk582.blend to idle
+MARK 1797464303.607 STEP BEGIN 048 Picks
+    t =    12.63s 048 Picks
+    t =    12.63s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    13.71s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    13.71s             Checking existence of `"voteToolbar" Any`
+    t =    14.43s Find the Target Application 'com.rgk582.blend'
+    t =    14.61s Added attachment named '048 Picks'
+MARK 1797464305.591 STEP END 048 1984ms OK :: Picks
+MARK 1797464305.591 STEP BEGIN 049 Disclosure
+    t =    14.61s 049 Disclosure
+    t =    14.61s     Waiting 2.0s for "voteToolbar" Any to exist
+    t =    15.63s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    15.63s             Checking existence of `"voteToolbar" Any`
+    t =    15.69s     Find the "voteToolbar" Any
+    t =    15.77s     Checking existence of `"voteToolbar" Other`
+    t =    15.81s     Find the "voteToolbar" Other
+    t =    15.88s     Tap "voteToolbar" Other
+    t =    15.88s         Wait for com.rgk582.blend to idle
+    t =    15.88s         Find the "voteToolbar" Other
+    t =    15.94s         Check for interrupting elements affecting "voteToolbar" Other
+    t =    16.00s         Synthesize event
+    t =    16.60s         Wait for com.rgk582.blend to idle
+    t =    17.03s     Waiting 5.0s for "sendVote" Any to exist
+    t =    18.07s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    18.07s             Checking existence of `"sendVote" Any`
+    t =    18.43s Find the Target Application 'com.rgk582.blend'
+    t =    18.62s Added attachment named '049 Disclosure'
+MARK 1797464309.602 STEP END 049 4011ms OK :: Disclosure
+MARK 1797464309.602 STEP BEGIN 050 Invitation
+    t =    18.63s 050 Invitation
+    t =    18.63s     Waiting 2.0s for "sendVote" Any to exist
+    t =    19.66s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    19.66s             Checking existence of `"sendVote" Any`
+    t =    20.07s     Find the "sendVote" Any
+    t =    20.49s     Checking existence of `"sendVote" Button`
+    t =    20.83s     Find the "sendVote" Button
+    t =    21.03s     Tap "sendVote" Button
+    t =    21.03s         Wait for com.rgk582.blend to idle
+    t =    21.03s         Find the "sendVote" Button
+    t =    21.20s         Check for interrupting elements affecting "sendVote" Button
+    t =    21.29s         Synthesize event
+    t =    21.59s         Wait for com.rgk582.blend to idle
+    t =    22.81s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    23.85s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    23.86s             Checking existence of `"Swipe Round" StaticText`
+    t =    23.96s     Waiting 6.0s for "Share Link" Button to exist
+    t =    25.01s         Checking `Expect predicate `existsNoRetry == 1` for object "Share Link" Button`
+    t =    25.01s             Checking existence of `"Share Link" Button`
+    t =    25.61s Find the Target Application 'com.rgk582.blend'
+    t =    25.86s Added attachment named '050 Invitation'
+MARK 1797464316.841 STEP END 050 7239ms OK :: Invitation
+MARK 1797464316.841 STEP BEGIN 051 Joined
+    t =    25.86s 051 Joined
+    t =    25.86s     Waiting 15.0s for "2 of 2 finished" StaticText to exist
+    t =    26.92s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    26.92s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    27.07s Find the Target Application 'com.rgk582.blend'
+    t =    27.24s Added attachment named '051 Joined'
+MARK 1797464318.217 STEP END 051 1376ms OK :: Joined
+    t =    27.24s Waiting 2.0s for "Close Swipe Round" Any to exist
+    t =    28.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Close Swipe Round" Any`
+    t =    28.25s         Checking existence of `"Close Swipe Round" Any`
+    t =    28.31s Find the "Close Swipe Round" Any
+    t =    28.39s Checking existence of `"Close Swipe Round" Button`
+    t =    28.45s Find the "Close Swipe Round" Button
+    t =    28.50s Tap "Close Swipe Round" Button
+    t =    28.50s     Wait for com.rgk582.blend to idle
+    t =    28.50s     Find the "Close Swipe Round" Button
+    t =    28.54s     Check for interrupting elements affecting "Close Swipe Round" Button
+    t =    28.61s     Synthesize event
+    t =    28.90s     Wait for com.rgk582.blend to idle
+MARK 1797464319.878 STEP BEGIN 052 Outright
+    t =    28.90s 052 Outright
+    t =    28.90s     Waiting 8.0s for "Winner" StaticText to exist
+    t =    29.92s         Checking `Expect predicate `existsNoRetry == 1` for object "Winner" StaticText`
+    t =    29.92s             Checking existence of `"Winner" StaticText`
+    t =    29.98s     Checking existence of `"Final Scores" StaticText`
+    t =    30.01s Find the Target Application 'com.rgk582.blend'
+    t =    30.15s Added attachment named '052 Outright'
+MARK 1797464321.128 STEP END 052 1251ms OK :: Outright
+    t =    30.15s Tear Down
+Test Case '-[BlendUITests.BlendTests testDirectWinner]' passed (30.468 seconds).
+Test Case '-[BlendUITests.BlendTests testDuplicateNames]' started.
+    t =     0.00s Start Test at 2026-12-16 23:38:41.447
+    t =     0.06s Set Up
+    t =     0.06s Open com.rgk582.blend
+    t =     0.06s     Launch com.rgk582.blend
+    t =     0.06s         Terminate com.rgk582.blend:23507
+    t =     1.84s         Setting up automation session
+    t =     4.27s         Wait for com.rgk582.blend to idle
+    t =     5.80s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.80s         Checking existence of `"Add Person" Button`
+MARK 1797464328.351 LAUNCHED -[BlendTests testDuplicateNames] ok=true
+    t =     6.91s Checking existence of `"Add Person" Button`
+    t =     6.94s Waiting 2.0s for "person0" Any to exist
+    t =     7.99s     Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =     7.99s         Checking existence of `"person0" Any`
+    t =     8.02s Find the "person0" Any
+    t =     8.08s Checking existence of `"person0" Button`
+    t =     8.11s Find the "person0" Button
+    t =     8.14s Tap "person0" Button
+    t =     8.14s     Wait for com.rgk582.blend to idle
+    t =     8.15s     Find the "person0" Button
+    t =     8.18s     Check for interrupting elements affecting "person0" Button
+    t =     8.22s     Synthesize event
+    t =     8.52s     Wait for com.rgk582.blend to idle
+    t =     9.23s Waiting 2.0s for "Rename" Any to exist
+    t =    10.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Rename" Any`
+    t =    10.26s         Checking existence of `"Rename" Any`
+    t =    10.37s Find the "Rename" Any
+    t =    10.47s Checking existence of `"Rename" Button`
+    t =    10.56s Find the "Rename" Button
+    t =    10.68s Tap "Rename" Button
+    t =    10.68s     Wait for com.rgk582.blend to idle
+    t =    10.68s     Find the "Rename" Button
+    t =    10.79s     Check for interrupting elements affecting "Rename" Button
+    t =    10.85s     Synthesize event
+    t =    11.14s     Wait for com.rgk582.blend to idle
+    t =    11.20s Tap "nameField" Any
+    t =    11.20s     Wait for com.rgk582.blend to idle
+    t =    11.84s     Find the "nameField" Any
+    t =    12.16s     Check for interrupting elements affecting "nameField" TextField
+    t =    12.26s     Synthesize event
+    t =    12.56s     Wait for com.rgk582.blend to idle
+    t =    13.35s Type '' into "nameField" TextField
+    t =    13.35s     Wait for com.rgk582.blend to idle
+    t =    13.67s     Find the "nameField" TextField
+    t =    14.63s     Check for interrupting elements affecting "nameField" TextField
+    t =    14.74s     Synthesize event
+    t =    14.99s     Wait for com.rgk582.blend to idle
+    t =    15.12s Type 'Evergreen Mountain' into "nameField" TextField
+    t =    15.12s     Wait for com.rgk582.blend to idle
+    t =    15.12s     Find the "nameField" TextField
+    t =    15.65s     Check for interrupting elements affecting "nameField" TextField
+    t =    15.88s     Synthesize event
+    t =    16.38s     Wait for com.rgk582.blend to idle
+    t =    16.39s Waiting 2.0s for "Save" Any to exist
+    t =    17.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Any`
+    t =    17.40s         Checking existence of `"Save" Any`
+    t =    17.56s Find the "Save" Any
+    t =    17.73s Checking existence of `"Save" Other`
+    t =    17.90s Find the "Save" Other
+    t =    18.08s Tap "Save" Other
+    t =    18.08s     Wait for com.rgk582.blend to idle
+    t =    18.09s     Find the "Save" Other
+    t =    18.29s     Check for interrupting elements affecting "Save" Other
+    t =    18.36s     Synthesize event
+    t =    18.80s     Wait for com.rgk582.blend to idle
+    t =    19.44s Waiting 5.0s for "nameToggle" Any to exist
+    t =    20.45s     Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =    20.45s         Checking existence of `"nameToggle" Any`
+    t =    20.54s Tap Button (First Match)
+    t =    20.54s     Wait for com.rgk582.blend to idle
+    t =    20.55s     Find the Button (First Match)
+    t =    20.57s     Check for interrupting elements affecting "BackButton" Button
+    t =    20.60s     Synthesize event
+    t =    20.90s     Wait for com.rgk582.blend to idle
+    t =    21.78s Waiting 2.0s for "person1" Any to exist
+    t =    22.79s     Checking `Expect predicate `existsNoRetry == 1` for object "person1" Any`
+    t =    22.79s         Checking existence of `"person1" Any`
+    t =    22.83s Find the "person1" Any
+    t =    22.88s Checking existence of `"person1" Button`
+    t =    22.91s Find the "person1" Button
+    t =    22.96s Tap "person1" Button
+    t =    22.96s     Wait for com.rgk582.blend to idle
+    t =    22.96s     Find the "person1" Button
+    t =    23.00s     Check for interrupting elements affecting "person1" Button
+    t =    23.03s     Synthesize event
+    t =    23.37s     Wait for com.rgk582.blend to idle
+    t =    23.77s Waiting 2.0s for "Rename" Any to exist
+    t =    24.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Rename" Any`
+    t =    24.79s         Checking existence of `"Rename" Any`
+    t =    24.92s Find the "Rename" Any
+    t =    25.03s Checking existence of `"Rename" Button`
+    t =    25.11s Find the "Rename" Button
+    t =    25.21s Tap "Rename" Button
+    t =    25.21s     Wait for com.rgk582.blend to idle
+    t =    25.21s     Find the "Rename" Button
+    t =    25.30s     Check for interrupting elements affecting "Rename" Button
+    t =    25.36s     Synthesize event
+    t =    25.67s     Wait for com.rgk582.blend to idle
+    t =    26.26s Tap "nameField" Any
+    t =    26.26s     Wait for com.rgk582.blend to idle
+    t =    26.26s     Find the "nameField" Any
+    t =    26.47s     Check for interrupting elements affecting "nameField" TextField
+    t =    26.54s     Synthesize event
+    t =    26.84s     Wait for com.rgk582.blend to idle
+    t =    27.21s Type '' into "nameField" TextField
+    t =    27.21s     Wait for com.rgk582.blend to idle
+    t =    27.21s     Find the "nameField" TextField
+    t =    27.90s     Check for interrupting elements affecting "nameField" TextField
+    t =    28.02s     Synthesize event
+    t =    28.26s     Wait for com.rgk582.blend to idle
+    t =    28.26s Type 'Evergreen Mountain' into "nameField" TextField
+    t =    28.26s     Wait for com.rgk582.blend to idle
+    t =    28.27s     Find the "nameField" TextField
+    t =    29.23s     Check for interrupting elements affecting "nameField" TextField
+    t =    29.33s     Synthesize event
+    t =    29.82s     Wait for com.rgk582.blend to idle
+    t =    29.83s Waiting 2.0s for "Save" Any to exist
+    t =    30.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Save" Any`
+    t =    30.87s         Checking existence of `"Save" Any`
+    t =    31.17s Find the "Save" Any
+    t =    31.57s Checking existence of `"Save" Other`
+    t =    31.86s Find the "Save" Other
+    t =    32.26s Tap "Save" Other
+    t =    32.26s     Wait for com.rgk582.blend to idle
+    t =    32.26s     Find the "Save" Other
+    t =    32.49s     Check for interrupting elements affecting "Save" Other
+    t =    32.58s     Synthesize event
+    t =    32.94s     Wait for com.rgk582.blend to idle
+    t =    33.68s Waiting 5.0s for "nameToggle" Any to exist
+    t =    34.72s     Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =    34.72s         Checking existence of `"nameToggle" Any`
+    t =    34.83s Tap Button (First Match)
+    t =    34.83s     Wait for com.rgk582.blend to idle
+    t =    34.83s     Find the Button (First Match)
+    t =    34.87s     Check for interrupting elements affecting "BackButton" Button
+    t =    34.92s     Synthesize event
+    t =    35.23s     Wait for com.rgk582.blend to idle
+MARK 1797464357.540 STEP BEGIN 053 Long duplicate names
+    t =    36.09s 053 Long duplicate names
+    t =    36.10s     Find the "person1" Any
+    t =    36.14s Find the Target Application 'com.rgk582.blend'
+    t =    36.29s Added attachment named '053 Long duplicate names'
+MARK 1797464357.741 STEP END 053 201ms OK :: Long duplicate names
+    t =    36.30s Tear Down
+Test Case '-[BlendUITests.BlendTests testDuplicateNames]' passed (36.646 seconds).
+Test Case '-[BlendUITests.BlendTests testGemini]' started.
+    t =     0.00s Start Test at 2026-12-16 23:39:18.093
+    t =     0.07s Set Up
+    t =     0.07s Open com.rgk582.blend
+    t =     0.08s     Launch com.rgk582.blend
+    t =     0.08s         Terminate com.rgk582.blend:25183
+    t =     1.62s         Setting up automation session
+    t =     3.31s         Wait for com.rgk582.blend to idle
+    t =     4.96s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.01s         Checking existence of `"Add Person" Button`
+MARK 1797464364.157 LAUNCHED -[BlendTests testGemini] ok=true
+    t =     6.06s Checking existence of `"Add Person" Button`
+    t =     6.09s Waiting 2.0s for "Blend" Button to exist
+    t =     7.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =     7.14s         Checking existence of `"Blend" Button`
+    t =     7.16s Find the "Blend" Button
+    t =     7.20s Checking existence of `"Blend" Button`
+    t =     7.21s Find the "Blend" Button
+    t =     7.23s Tap "Blend" Button
+    t =     7.24s     Wait for com.rgk582.blend to idle
+    t =     7.24s     Find the "Blend" Button
+    t =     7.25s     Check for interrupting elements affecting "Blend" Button
+    t =     7.29s     Synthesize event
+    t =     7.61s     Wait for com.rgk582.blend to idle
+MARK 1797464366.294 STEP BEGIN 054 Picks
+    t =     8.20s 054 Picks
+    t =     8.20s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =     9.22s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =     9.23s             Checking existence of `"voteToolbar" Any`
+    t =     9.89s Find the Target Application 'com.rgk582.blend'
+    t =    10.11s Added attachment named '054 Picks'
+MARK 1797464368.201 STEP END 054 1907ms OK :: Picks
+MARK 1797464368.201 STEP BEGIN 055 Gemini
+    t =    10.11s 055 Gemini
+    t =    10.11s     Waiting 2.0s for "gemini" Any to exist
+    t =    11.14s         Checking `Expect predicate `existsNoRetry == 1` for object "gemini" Any`
+    t =    11.14s             Checking existence of `"gemini" Any`
+    t =    11.26s     Find the "gemini" Any
+    t =    11.36s     Checking existence of `"gemini" Button`
+    t =    11.44s     Find the "gemini" Button
+    t =    11.53s     Tap "gemini" Button
+    t =    11.53s         Wait for com.rgk582.blend to idle
+    t =    11.53s         Find the "gemini" Button
+    t =    11.59s         Check for interrupting elements affecting "gemini" Button
+    t =    11.65s         Synthesize event
+    t =    11.95s         Wait for com.rgk582.blend to idle
+    t =    15.08s     Waiting 5.0s for "copyGemini" Any to exist
+    t =    16.14s         Checking `Expect predicate `existsNoRetry == 1` for object "copyGemini" Any`
+    t =    16.14s             Checking existence of `"copyGemini" Any`
+    t =    16.38s Find the Target Application 'com.rgk582.blend'
+    t =    16.55s Added attachment named '055 Gemini'
+MARK 1797464374.648 STEP END 055 6447ms OK :: Gemini
+MARK 1797464374.648 STEP BEGIN 056 Prompt
+    t =    16.56s 056 Prompt
+    t =    16.56s     Tap "Preview prompt" Button
+    t =    16.56s         Wait for com.rgk582.blend to idle
+    t =    16.56s         Find the "Preview prompt" Button
+    t =    16.65s         Check for interrupting elements affecting "Preview prompt" Button
+    t =    16.73s         Synthesize event
+    t =    17.03s         Wait for com.rgk582.blend to idle
+    t =    17.44s Find the Target Application 'com.rgk582.blend'
+    t =    17.63s Added attachment named '056 Prompt'
+MARK 1797464375.727 STEP END 056 1079ms OK :: Prompt
+MARK 1797464375.727 STEP BEGIN 057 Copy
+    t =    17.63s 057 Copy
+    t =    17.63s     Tap "Preview prompt" Button
+    t =    17.63s         Wait for com.rgk582.blend to idle
+    t =    17.64s         Find the "Preview prompt" Button
+    t =    17.77s         Check for interrupting elements affecting "Preview prompt" Button
+    t =    17.83s         Synthesize event
+    t =    18.14s         Wait for com.rgk582.blend to idle
+    t =    18.15s     Waiting 2.0s for "copyGemini" Any to exist
+    t =    19.17s         Checking `Expect predicate `existsNoRetry == 1` for object "copyGemini" Any`
+    t =    19.17s             Checking existence of `"copyGemini" Any`
+    t =    19.35s     Find the "copyGemini" Any
+    t =    19.53s     Checking existence of `"copyGemini" Button`
+    t =    19.70s     Find the "copyGemini" Button
+    t =    19.85s     Tap "copyGemini" Button
+    t =    19.85s         Wait for com.rgk582.blend to idle
+    t =    19.86s         Find the "copyGemini" Button
+    t =    20.00s         Check for interrupting elements affecting "copyGemini" Button
+    t =    20.08s         Synthesize event
+    t =    20.37s         Wait for com.rgk582.blend to idle
+    t =    20.38s     Checking existence of `"Copy Again" Button`
+    t =    20.49s     Tap "Cancel" Button
+    t =    20.49s         Wait for com.rgk582.blend to idle
+    t =    20.49s         Find the "Cancel" Button
+    t =    20.55s         Check for interrupting elements affecting "Cancel" Button
+    t =    20.61s         Synthesize event
+    t =    20.92s         Wait for com.rgk582.blend to idle
+    t =    21.66s     Waiting 5.0s for "voteToolbar" Any to exist
+    t =    22.67s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    22.67s             Checking existence of `"voteToolbar" Any`
+    t =    22.74s Find the Target Application 'com.rgk582.blend'
+    t =    23.02s Added attachment named '057 Copy'
+MARK 1797464381.118 STEP END 057 5391ms OK :: Copy
+    t =    23.03s Tear Down
+Test Case '-[BlendUITests.BlendTests testGemini]' passed (23.326 seconds).
+Test Case '-[BlendUITests.BlendTests testGroupChange]' started.
+    t =     0.00s Start Test at 2026-12-16 23:39:41.419
+    t =     0.03s Set Up
+    t =     0.03s Open com.rgk582.blend
+    t =     0.03s     Launch com.rgk582.blend
+    t =     0.03s         Terminate com.rgk582.blend:27483
+    t =     1.61s         Setting up automation session
+    t =     3.09s         Wait for com.rgk582.blend to idle
+    t =     4.59s Waiting 30.0s for "Add Person" Button to exist
+    t =     5.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     5.63s         Checking existence of `"Add Person" Button`
+MARK 1797464387.154 LAUNCHED -[BlendTests testGroupChange] ok=true
+    t =     5.74s Checking existence of `"Add Person" Button`
+    t =     5.77s Waiting 2.0s for "Blend" Button to exist
+    t =     6.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =     6.81s         Checking existence of `"Blend" Button`
+    t =     6.85s Find the "Blend" Button
+    t =     6.92s Checking existence of `"Blend" Button`
+    t =     6.94s Find the "Blend" Button
+    t =     6.97s Tap "Blend" Button
+    t =     6.97s     Wait for com.rgk582.blend to idle
+    t =     6.97s     Find the "Blend" Button
+    t =     6.99s     Check for interrupting elements affecting "Blend" Button
+    t =     7.02s     Synthesize event
+    t =     7.33s     Wait for com.rgk582.blend to idle
+MARK 1797464389.550 STEP BEGIN 058 Picks
+    t =     8.13s 058 Picks
+    t =     8.13s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =     9.18s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =     9.18s             Checking existence of `"voteToolbar" Any`
+    t =     9.90s Find the Target Application 'com.rgk582.blend'
+    t =    10.19s Added attachment named '058 Picks'
+MARK 1797464391.607 STEP END 058 2057ms OK :: Picks
+MARK 1797464391.607 STEP BEGIN 059 Disclosure
+    t =    10.19s 059 Disclosure
+    t =    10.19s     Waiting 2.0s for "voteToolbar" Any to exist
+    t =    11.21s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    11.21s             Checking existence of `"voteToolbar" Any`
+    t =    11.28s     Find the "voteToolbar" Any
+    t =    11.35s     Checking existence of `"voteToolbar" Other`
+    t =    11.39s     Find the "voteToolbar" Other
+    t =    11.46s     Tap "voteToolbar" Other
+    t =    11.46s         Wait for com.rgk582.blend to idle
+    t =    11.47s         Find the "voteToolbar" Other
+    t =    11.51s         Check for interrupting elements affecting "voteToolbar" Other
+    t =    11.59s         Synthesize event
+    t =    11.92s         Wait for com.rgk582.blend to idle
+    t =    12.67s     Waiting 5.0s for "sendVote" Any to exist
+    t =    13.73s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    13.73s             Checking existence of `"sendVote" Any`
+    t =    14.09s Find the Target Application 'com.rgk582.blend'
+    t =    14.36s Added attachment named '059 Disclosure'
+MARK 1797464395.782 STEP END 059 4174ms OK :: Disclosure
+MARK 1797464395.782 STEP BEGIN 060 Invitation
+    t =    14.36s 060 Invitation
+    t =    14.36s     Waiting 2.0s for "sendVote" Any to exist
+    t =    15.38s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    15.38s             Checking existence of `"sendVote" Any`
+    t =    15.68s     Find the "sendVote" Any
+    t =    16.05s     Checking existence of `"sendVote" Button`
+    t =    16.36s     Find the "sendVote" Button
+    t =    16.69s     Tap "sendVote" Button
+    t =    16.69s         Wait for com.rgk582.blend to idle
+    t =    16.69s         Find the "sendVote" Button
+    t =    16.98s         Check for interrupting elements affecting "sendVote" Button
+    t =    17.06s         Synthesize event
+    t =    17.65s         Wait for com.rgk582.blend to idle
+    t =    18.86s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    19.88s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    19.88s             Checking existence of `"Swipe Round" StaticText`
+    t =    19.97s     Waiting 6.0s for "Share Link" Button to exist
+    t =    21.01s         Checking `Expect predicate `existsNoRetry == 1` for object "Share Link" Button`
+    t =    21.01s             Checking existence of `"Share Link" Button`
+    t =    21.58s Find the Target Application 'com.rgk582.blend'
+    t =    21.79s Added attachment named '060 Invitation'
+MARK 1797464403.210 STEP END 060 7428ms OK :: Invitation
+MARK 1797464403.210 STEP BEGIN 061 Return to Picks
+    t =    21.79s 061 Return to Picks
+    t =    21.79s     Tap Button (First Match)
+    t =    21.79s         Wait for com.rgk582.blend to idle
+    t =    21.79s         Find the Button (First Match)
+    t =    21.83s         Check for interrupting elements affecting "BackButton" Button
+    t =    21.90s         Synthesize event
+    t =    22.23s         Wait for com.rgk582.blend to idle
+    t =    22.98s     Waiting 5.0s for "voteToolbar" Any to exist
+    t =    24.01s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    24.01s             Checking existence of `"voteToolbar" Any`
+    t =    24.06s     Find the "voteToolbar" Any
+    t =    24.10s Find the Target Application 'com.rgk582.blend'
+    t =    24.35s Added attachment named '061 Return to Picks'
+MARK 1797464405.766 STEP END 061 2556ms OK :: Return to Picks
+MARK 1797464405.766 STEP BEGIN 062 Return to Group
+    t =    24.35s 062 Return to Group
+    t =    24.35s     Tap Button (First Match)
+    t =    24.35s         Wait for com.rgk582.blend to idle
+    t =    24.35s         Find the Button (First Match)
+    t =    24.40s         Check for interrupting elements affecting "BackButton" Button
+    t =    24.46s         Synthesize event
+    t =    24.77s         Wait for com.rgk582.blend to idle
+    t =    25.64s     Waiting 5.0s for "View Voting" Button to exist
+    t =    26.68s         Checking `Expect predicate `existsNoRetry == 1` for object "View Voting" Button`
+    t =    26.68s             Checking existence of `"View Voting" Button`
+    t =    26.71s Find the Target Application 'com.rgk582.blend'
+    t =    26.92s Added attachment named '062 Return to Group'
+MARK 1797464408.343 STEP END 062 2577ms OK :: Return to Group
+MARK 1797464408.343 STEP BEGIN 063 Person
+    t =    26.92s 063 Person
+    t =    26.92s     Waiting 2.0s for "person0" Any to exist
+    t =    27.95s         Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =    27.95s             Checking existence of `"person0" Any`
+    t =    28.02s     Find the "person0" Any
+    t =    28.14s     Checking existence of `"person0" Button`
+    t =    28.23s     Find the "person0" Button
+    t =    28.33s     Tap "person0" Button
+    t =    28.33s         Wait for com.rgk582.blend to idle
+    t =    28.33s         Find the "person0" Button
+    t =    28.48s         Check for interrupting elements affecting "person0" Button
+    t =    28.53s         Synthesize event
+    t =    28.84s         Wait for com.rgk582.blend to idle
+    t =    29.57s     Waiting 5.0s for "nameToggle" Any to exist
+    t =    30.58s         Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =    30.58s             Checking existence of `"nameToggle" Any`
+    t =    30.73s Find the Target Application 'com.rgk582.blend'
+    t =    30.90s Added attachment named '063 Person'
+MARK 1797464412.320 STEP END 063 3977ms OK :: Person
+MARK 1797464412.320 STEP BEGIN 064 Limit name disclosure
+    t =    30.90s 064 Limit name disclosure
+    t =    30.90s     Tap "nameToggle" Switch[0.93, 0.50]
+    t =    30.90s         Wait for com.rgk582.blend to idle
+    t =    30.90s         Find the "nameToggle" Switch
+    t =    30.97s         Check for interrupting elements affecting "nameToggle" Switch
+    t =    31.02s         Synthesize event
+    t =    31.02s             Find the "nameToggle" Switch
+    t =    31.10s             Find the "nameToggle" Switch
+    t =    31.17s             Find the "nameToggle" Switch
+    t =    31.55s         Wait for com.rgk582.blend to idle
+    t =    32.85s Find the Target Application 'com.rgk582.blend'
+    t =    33.07s Added attachment named '064 Limit name disclosure'
+MARK 1797464414.487 STEP END 064 2167ms OK :: Limit name disclosure
+    t =    33.07s Tap Button (First Match)
+    t =    33.07s     Wait for com.rgk582.blend to idle
+    t =    33.07s     Find the Button (First Match)
+    t =    33.13s     Check for interrupting elements affecting "BackButton" Button
+    t =    33.18s     Synthesize event
+    t =    33.50s     Wait for com.rgk582.blend to idle
+MARK 1797464415.807 STEP BEGIN 065 Resume Voting
+    t =    34.39s 065 Resume Voting
+    t =    34.39s     Waiting 2.0s for "View Voting" Any to exist
+    t =    35.41s         Checking `Expect predicate `existsNoRetry == 1` for object "View Voting" Any`
+    t =    35.41s             Checking existence of `"View Voting" Any`
+    t =    35.47s     Find the "View Voting" Any
+    t =    35.52s     Checking existence of `"View Voting" Button`
+    t =    35.56s     Find the "View Voting" Button
+    t =    35.61s     Tap "View Voting" Button
+    t =    35.61s         Wait for com.rgk582.blend to idle
+    t =    35.62s         Find the "View Voting" Button
+    t =    35.65s         Check for interrupting elements affecting "View Voting" Button
+    t =    35.70s         Synthesize event
+    t =    36.00s         Wait for com.rgk582.blend to idle
+    t =    36.57s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    37.58s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    37.58s             Checking existence of `"Swipe Round" StaticText`
+    t =    37.82s Find the Target Application 'com.rgk582.blend'
+    t =    37.98s Added attachment named '065 Resume Voting'
+MARK 1797464419.404 STEP END 065 3597ms OK :: Resume Voting
+    t =    37.99s Tap Button (First Match)
+    t =    37.99s     Wait for com.rgk582.blend to idle
+    t =    37.99s     Find the Button (First Match)
+    t =    38.01s     Check for interrupting elements affecting "BackButton" Button
+    t =    38.06s     Synthesize event
+    t =    38.39s     Wait for com.rgk582.blend to idle
+MARK 1797464420.659 STEP BEGIN 066 Person
+    t =    39.24s 066 Person
+    t =    39.24s     Waiting 2.0s for "person0" Any to exist
+    t =    40.28s         Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =    40.28s             Checking existence of `"person0" Any`
+    t =    40.33s     Find the "person0" Any
+    t =    40.39s     Checking existence of `"person0" Button`
+    t =    40.43s     Find the "person0" Button
+    t =    40.48s     Tap "person0" Button
+    t =    40.48s         Wait for com.rgk582.blend to idle
+    t =    40.48s         Find the "person0" Button
+    t =    40.53s         Check for interrupting elements affecting "person0" Button
+    t =    40.57s         Synthesize event
+    t =    40.92s         Wait for com.rgk582.blend to idle
+    t =    41.39s     Waiting 5.0s for "nameToggle" Any to exist
+    t =    42.42s         Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =    42.42s             Checking existence of `"nameToggle" Any`
+    t =    42.74s Find the Target Application 'com.rgk582.blend'
+    t =    42.90s Added attachment named '066 Person'
+MARK 1797464424.318 STEP END 066 3659ms OK :: Person
+MARK 1797464424.318 STEP BEGIN 067 Group changed
+    t =    42.90s 067 Group changed
+    t =    42.90s     Waiting 2.0s for "Forget This Person" Any to exist
+    t =    43.95s         Checking `Expect predicate `existsNoRetry == 1` for object "Forget This Person" Any`
+    t =    43.95s             Checking existence of `"Forget This Person" Any`
+    t =    44.10s     Find the "Forget This Person" Any
+    t =    44.23s     Checking existence of `"Forget This Person" Button`
+    t =    44.54s     Find the "Forget This Person" Button
+    t =    44.70s     Tap "Forget This Person" Button
+    t =    44.70s         Wait for com.rgk582.blend to idle
+    t =    44.71s         Find the "Forget This Person" Button
+    t =    44.80s         Check for interrupting elements affecting "Forget This Person" Button
+    t =    44.86s         Synthesize event
+    t =    45.16s         Wait for com.rgk582.blend to idle
+    t =    45.21s     Waiting 2.0s for "confirmRemoval" Any to exist
+    t =    46.26s         Checking `Expect predicate `existsNoRetry == 1` for object "confirmRemoval" Any`
+    t =    46.26s             Checking existence of `"confirmRemoval" Any`
+    t =    46.39s     Find the "confirmRemoval" Any
+    t =    46.49s     Checking existence of `"confirmRemoval" Button`
+    t =    46.60s     Find the "confirmRemoval" Button
+    t =    46.73s     Tap "confirmRemoval" Button
+    t =    46.73s         Wait for com.rgk582.blend to idle
+    t =    46.74s         Find the "confirmRemoval" Button
+    t =    46.83s         Check for interrupting elements affecting "confirmRemoval" Button
+    t =    46.92s         Synthesize event
+    t =    47.29s         Wait for com.rgk582.blend to idle
+    t =    47.95s     Waiting 8.0s for "Voting ended because the group changed" StaticText to exist
+    t =    48.98s         Checking `Expect predicate `existsNoRetry == 1` for object "Voting ended because the group changed" StaticText`
+    t =    48.98s             Checking existence of `"Voting ended because the group changed" StaticText`
+    t =    49.01s     Checking existence of `"View Voting" Button`
+    t =    49.07s Find the Target Application 'com.rgk582.blend'
+    t =    49.21s Added attachment named '067 Group changed'
+MARK 1797464430.632 STEP END 067 6314ms OK :: Group changed
+    t =    49.23s Tear Down
+Test Case '-[BlendUITests.BlendTests testGroupChange]' passed (49.608 seconds).
+Test Case '-[BlendUITests.BlendTests testLight]' started.
+    t =     0.00s Start Test at 2026-12-16 23:40:31.027
+    t =     0.11s Set Up
+    t =     0.11s Open com.rgk582.blend
+    t =     0.11s     Launch com.rgk582.blend
+    t =     0.11s         Terminate com.rgk582.blend:28709
+    t =     2.43s         Setting up automation session
+    t =     5.67s         Wait for com.rgk582.blend to idle
+    t =     7.69s Waiting 30.0s for "Add Person" Button to exist
+    t =     8.74s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     8.74s         Checking existence of `"Add Person" Button`
+MARK 1797464439.881 LAUNCHED -[BlendTests testLight] ok=true
+    t =     8.85s Checking existence of `"Add Person" Button`
+MARK 1797464439.948 STEP BEGIN 068 Light group
+    t =     8.92s 068 Light group
+    t =     9.83s Find the Target Application 'com.rgk582.blend'
+    t =     9.98s Added attachment named '068 Light group'
+MARK 1797464441.010 STEP END 068 1062ms OK :: Light group
+MARK 1797464441.010 STEP BEGIN 069 Building
+    t =     9.98s 069 Building
+    t =     9.98s     Tap "Blend" Button
+    t =     9.98s         Wait for com.rgk582.blend to idle
+    t =     9.99s         Find the "Blend" Button
+    t =    10.10s         Check for interrupting elements affecting "Blend" Button
+    t =    10.14s         Synthesize event
+    t =    10.48s         Wait for com.rgk582.blend to idle
+    t =    11.19s     Waiting 8.0s for "Finding recent videos…" StaticText to exist
+    t =    12.23s         Checking `Expect predicate `existsNoRetry == 1` for object "Finding recent videos…" StaticText`
+    t =    12.23s             Checking existence of `"Finding recent videos…" StaticText`
+    t =    12.84s Find the Target Application 'com.rgk582.blend'
+    t =    13.13s Added attachment named '069 Building'
+MARK 1797464444.163 STEP END 069 3152ms OK :: Building
+MARK 1797464444.163 STEP BEGIN 070 Picks
+    t =    13.14s 070 Picks
+    t =    13.14s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    14.22s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    14.31s             Checking existence of `"voteToolbar" Any`
+    t =    14.70s             Capturing element debug description
+    t =    15.21s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    15.21s             Checking existence of `"voteToolbar" Any`
+    t =    15.39s             Capturing element debug description
+    t =    16.22s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    16.22s             Checking existence of `"voteToolbar" Any`
+    t =    16.39s             Capturing element debug description
+    t =    17.24s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    17.24s             Checking existence of `"voteToolbar" Any`
+    t =    17.94s Find the Target Application 'com.rgk582.blend'
+    t =    18.15s Added attachment named '070 Picks'
+MARK 1797464449.173 STEP END 070 5010ms OK :: Picks
+    t =    18.15s Tear Down
+Test Case '-[BlendUITests.BlendTests testLight]' passed (18.472 seconds).
+Test Case '-[BlendUITests.BlendTests testMismatch]' started.
+    t =     0.00s Start Test at 2026-12-16 23:40:49.499
+    t =     0.12s Set Up
+    t =     0.12s Open com.rgk582.blend
+    t =     0.12s     Launch com.rgk582.blend
+    t =     0.12s         Terminate com.rgk582.blend:31766
+    t =     1.79s         Setting up automation session
+    t =     3.47s         Wait for com.rgk582.blend to idle
+    t =     5.12s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.14s         Checking existence of `"Add Person" Button`
+MARK 1797464455.703 LAUNCHED -[BlendTests testMismatch] ok=true
+    t =     6.20s Checking existence of `"Add Person" Button`
+MARK 1797464455.731 STEP BEGIN 071 Person
+    t =     6.23s 071 Person
+    t =     6.23s     Waiting 2.0s for "person0" Any to exist
+    t =     7.27s         Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =     7.27s             Checking existence of `"person0" Any`
+    t =     7.31s     Find the "person0" Any
+    t =     7.37s     Checking existence of `"person0" Button`
+    t =     7.40s     Find the "person0" Button
+    t =     7.45s     Tap "person0" Button
+    t =     7.45s         Wait for com.rgk582.blend to idle
+    t =     7.45s         Find the "person0" Button
+    t =     7.48s         Check for interrupting elements affecting "person0" Button
+    t =     7.53s         Synthesize event
+    t =     7.83s         Wait for com.rgk582.blend to idle
+    t =     8.55s     Waiting 5.0s for "nameToggle" Any to exist
+    t =     9.56s         Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =     9.56s             Checking existence of `"nameToggle" Any`
+    t =     9.73s Find the Target Application 'com.rgk582.blend'
+    t =     9.94s Added attachment named '071 Person'
+MARK 1797464459.438 STEP END 071 3706ms OK :: Person
+    t =     9.94s Waiting 2.0s for "Reconnect" Any to exist
+    t =    10.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Reconnect" Any`
+    t =    10.99s         Checking existence of `"Reconnect" Any`
+    t =    11.10s Find the "Reconnect" Any
+    t =    11.23s Checking existence of `"Reconnect" Button`
+    t =    11.39s Find the "Reconnect" Button
+    t =    11.53s Tap "Reconnect" Button
+    t =    11.53s     Wait for com.rgk582.blend to idle
+    t =    11.53s     Find the "Reconnect" Button
+    t =    11.62s     Check for interrupting elements affecting "Reconnect" Button
+    t =    11.71s     Synthesize event
+    t =    12.03s     Wait for com.rgk582.blend to idle
+MARK 1797464461.812 STEP BEGIN 072 Consent end
+    t =    12.31s 072 Consent end
+    t =    12.31s     Checking existence of `"Agree and Continue" Button`
+    t =    12.67s     Find the "Agree and Continue" Button
+    t =    12.98s     Swipe up Target Application 'com.rgk582.blend'
+    t =    12.98s         Wait for com.rgk582.blend to idle
+    t =    12.99s         Find the Target Application 'com.rgk582.blend'
+    t =    13.09s         Check for interrupting elements affecting "Blend" Application
+    t =    13.17s         Synthesize event
+    t =    13.67s         Wait for com.rgk582.blend to idle
+    t =    15.73s     Checking existence of `"Agree and Continue" Button`
+    t =    15.96s     Find the "Agree and Continue" Button
+    t =    16.29s     Checking existence of `"Agree and Continue" Button`
+    t =    16.42s     Find the "Agree and Continue" Button
+    t =    16.59s     Swipe up Target Application 'com.rgk582.blend'
+    t =    16.59s         Wait for com.rgk582.blend to idle
+    t =    16.60s         Find the Target Application 'com.rgk582.blend'
+    t =    16.66s         Check for interrupting elements affecting "Blend" Application
+    t =    16.72s         Synthesize event
+    t =    17.17s         Wait for com.rgk582.blend to idle
+    t =    18.14s     Find the "Agree and Continue" Button
+    t =    18.28s Find the Target Application 'com.rgk582.blend'
+    t =    18.49s Added attachment named '072 Consent end'
+MARK 1797464467.986 STEP END 072 6174ms OK :: Consent end
+    t =    18.49s Waiting 2.0s for "Agree and Continue" Any to exist
+    t =    19.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Agree and Continue" Any`
+    t =    19.54s         Checking existence of `"Agree and Continue" Any`
+    t =    19.73s Find the "Agree and Continue" Any
+    t =    19.89s Checking existence of `"Agree and Continue" Button`
+    t =    20.06s Find the "Agree and Continue" Button
+    t =    20.25s Tap "Agree and Continue" Button
+    t =    20.25s     Wait for com.rgk582.blend to idle
+    t =    20.25s     Find the "Agree and Continue" Button
+    t =    20.40s     Check for interrupting elements affecting "Agree and Continue" Button
+    t =    20.49s     Synthesize event
+    t =    20.78s     Wait for com.rgk582.blend to idle
+MARK 1797464470.957 STEP BEGIN 073 Wrong channel
+    t =    21.46s 073 Wrong channel
+    t =    21.46s     Waiting 8.0s for "Different Channel" StaticText to exist
+    t =    22.49s         Checking `Expect predicate `existsNoRetry == 1` for object "Different Channel" StaticText`
+    t =    22.49s             Checking existence of `"Different Channel" StaticText`
+    t =    22.72s Find the Target Application 'com.rgk582.blend'
+    t =    23.13s Added attachment named '073 Wrong channel'
+MARK 1797464472.643 STEP END 073 1685ms OK :: Wrong channel
+    t =    23.15s Tear Down
+Test Case '-[BlendUITests.BlendTests testMismatch]' passed (23.573 seconds).
+Test Case '-[BlendUITests.BlendTests testNobody]' started.
+    t =     0.00s Start Test at 2026-12-16 23:41:13.074
+    t =     0.17s Set Up
+    t =     0.17s Open com.rgk582.blend
+    t =     0.17s     Launch com.rgk582.blend
+    t =     0.17s         Terminate com.rgk582.blend:32513
+    t =     2.00s         Setting up automation session
+    t =     4.14s         Wait for com.rgk582.blend to idle
+    t =     5.71s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.73s         Checking existence of `"Add Person" Button`
+MARK 1797464480.013 LAUNCHED -[BlendTests testNobody] ok=true
+    t =     6.94s Checking existence of `"Add Person" Button`
+    t =     6.98s Waiting 2.0s for "Blend" Button to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =     8.02s         Checking existence of `"Blend" Button`
+    t =     8.07s Find the "Blend" Button
+    t =     8.13s Checking existence of `"Blend" Button`
+    t =     8.18s Find the "Blend" Button
+    t =     8.33s Tap "Blend" Button
+    t =     8.33s     Wait for com.rgk582.blend to idle
+    t =     8.34s     Find the "Blend" Button
+    t =     8.39s     Check for interrupting elements affecting "Blend" Button
+    t =     8.47s     Synthesize event
+    t =     8.85s     Wait for com.rgk582.blend to idle
+MARK 1797464482.515 STEP BEGIN 074 Picks
+    t =     9.44s 074 Picks
+    t =     9.45s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    10.46s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    10.48s             Checking existence of `"voteToolbar" Any`
+    t =    11.22s Find the Target Application 'com.rgk582.blend'
+    t =    11.40s Added attachment named '074 Picks'
+MARK 1797464484.475 STEP END 074 1960ms OK :: Picks
+MARK 1797464484.475 STEP BEGIN 075 Disclosure
+    t =    11.40s 075 Disclosure
+    t =    11.40s     Waiting 2.0s for "voteToolbar" Any to exist
+    t =    12.44s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    12.44s             Checking existence of `"voteToolbar" Any`
+    t =    12.49s     Find the "voteToolbar" Any
+    t =    12.55s     Checking existence of `"voteToolbar" Other`
+    t =    12.59s     Find the "voteToolbar" Other
+    t =    12.65s     Tap "voteToolbar" Other
+    t =    12.65s         Wait for com.rgk582.blend to idle
+    t =    12.65s         Find the "voteToolbar" Other
+    t =    12.68s         Check for interrupting elements affecting "voteToolbar" Other
+    t =    12.74s         Synthesize event
+    t =    13.37s         Wait for com.rgk582.blend to idle
+    t =    13.80s     Waiting 5.0s for "sendVote" Any to exist
+    t =    14.84s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    14.84s             Checking existence of `"sendVote" Any`
+    t =    15.21s Find the Target Application 'com.rgk582.blend'
+    t =    15.50s Added attachment named '075 Disclosure'
+MARK 1797464488.572 STEP END 075 4096ms OK :: Disclosure
+MARK 1797464488.572 STEP BEGIN 076 Invitation
+    t =    15.50s 076 Invitation
+    t =    15.50s     Waiting 2.0s for "sendVote" Any to exist
+    t =    16.55s         Checking `Expect predicate `existsNoRetry == 1` for object "sendVote" Any`
+    t =    16.55s             Checking existence of `"sendVote" Any`
+    t =    16.76s     Find the "sendVote" Any
+    t =    17.00s     Checking existence of `"sendVote" Button`
+    t =    17.19s     Find the "sendVote" Button
+    t =    17.37s     Tap "sendVote" Button
+    t =    17.37s         Wait for com.rgk582.blend to idle
+    t =    17.37s         Find the "sendVote" Button
+    t =    17.59s         Check for interrupting elements affecting "sendVote" Button
+    t =    17.79s         Synthesize event
+    t =    18.10s         Wait for com.rgk582.blend to idle
+    t =    19.39s     Waiting 8.0s for "Swipe Round" StaticText to exist
+    t =    20.49s         Checking `Expect predicate `existsNoRetry == 1` for object "Swipe Round" StaticText`
+    t =    20.49s             Checking existence of `"Swipe Round" StaticText`
+    t =    20.62s     Waiting 6.0s for "Share Link" Button to exist
+    t =    21.62s         Checking `Expect predicate `existsNoRetry == 1` for object "Share Link" Button`
+    t =    21.63s             Checking existence of `"Share Link" Button`
+    t =    22.20s Find the Target Application 'com.rgk582.blend'
+    t =    22.36s Added attachment named '076 Invitation'
+MARK 1797464495.431 STEP END 076 6859ms OK :: Invitation
+MARK 1797464495.431 STEP BEGIN 077 Joined
+    t =    22.36s 077 Joined
+    t =    22.36s     Waiting 15.0s for "2 of 2 finished" StaticText to exist
+    t =    23.36s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    23.36s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    23.45s Find the Target Application 'com.rgk582.blend'
+    t =    23.59s Added attachment named '077 Joined'
+MARK 1797464496.663 STEP END 077 1232ms OK :: Joined
+    t =    23.59s Waiting 2.0s for "Close Swipe Round" Any to exist
+    t =    24.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Close Swipe Round" Any`
+    t =    24.62s         Checking existence of `"Close Swipe Round" Any`
+    t =    24.68s Find the "Close Swipe Round" Any
+    t =    24.77s Checking existence of `"Close Swipe Round" Button`
+    t =    24.83s Find the "Close Swipe Round" Button
+    t =    24.89s Tap "Close Swipe Round" Button
+    t =    24.89s     Wait for com.rgk582.blend to idle
+    t =    24.89s     Find the "Close Swipe Round" Button
+    t =    24.93s     Check for interrupting elements affecting "Close Swipe Round" Button
+    t =    24.99s     Synthesize event
+    t =    25.30s     Wait for com.rgk582.blend to idle
+MARK 1797464498.377 STEP BEGIN 078 Fresh picks
+    t =    25.30s 078 Fresh picks
+    t =    25.30s     Waiting 10.0s for StaticText (First Match) to exist
+    t =    26.36s         Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    26.36s             Checking existence of `StaticText (First Match)`
+    t =    26.42s Find the Target Application 'com.rgk582.blend'
+    t =    26.56s Added attachment named '078 Fresh picks'
+MARK 1797464499.634 STEP END 078 1256ms OK :: Fresh picks
+MARK 1797464499.634 STEP BEGIN 079 Joined
+    t =    26.56s 079 Joined
+    t =    26.56s     Waiting 15.0s for "2 of 2 finished" StaticText to exist
+    t =    27.57s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    27.58s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    27.67s             Capturing element debug description
+    t =    28.61s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    28.61s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    28.81s             Capturing element debug description
+    t =    29.62s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    29.62s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    30.19s             Capturing element debug description
+    t =    30.57s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    30.57s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    30.71s             Capturing element debug description
+    t =    31.57s         Checking `Expect predicate `existsNoRetry == 1` for object "2 of 2 finished" StaticText`
+    t =    31.57s             Checking existence of `"2 of 2 finished" StaticText`
+    t =    31.74s Find the Target Application 'com.rgk582.blend'
+    t =    31.93s Added attachment named '079 Joined'
+MARK 1797464505.006 STEP END 079 5372ms OK :: Joined
+    t =    31.93s Waiting 2.0s for "Close Swipe Round" Any to exist
+    t =    32.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Close Swipe Round" Any`
+    t =    32.99s         Checking existence of `"Close Swipe Round" Any`
+    t =    33.03s Find the "Close Swipe Round" Any
+    t =    33.10s Checking existence of `"Close Swipe Round" Button`
+    t =    33.13s Find the "Close Swipe Round" Button
+    t =    33.18s Tap "Close Swipe Round" Button
+    t =    33.19s     Wait for com.rgk582.blend to idle
+    t =    33.19s     Find the "Close Swipe Round" Button
+    t =    33.24s     Check for interrupting elements affecting "Close Swipe Round" Button
+    t =    33.30s     Synthesize event
+    t =    33.60s     Wait for com.rgk582.blend to idle
+MARK 1797464506.679 STEP BEGIN 080 No pick
+    t =    33.61s 080 No pick
+    t =    33.61s     Waiting 8.0s for "No pick this time" StaticText to exist
+    t =    34.66s         Checking `Expect predicate `existsNoRetry == 1` for object "No pick this time" StaticText`
+    t =    34.66s             Checking existence of `"No pick this time" StaticText`
+    t =    34.86s Find the Target Application 'com.rgk582.blend'
+    t =    34.99s Added attachment named '080 No pick'
+MARK 1797464508.065 STEP END 080 1386ms OK :: No pick
+    t =    34.99s Tear Down
+Test Case '-[BlendUITests.BlendTests testNobody]' passed (35.310 seconds).
+Test Case '-[BlendUITests.BlendTests testPrivacy]' started.
+    t =     0.00s Start Test at 2026-12-16 23:41:48.385
+    t =     0.12s Set Up
+    t =     0.12s Open com.rgk582.blend
+    t =     0.12s     Launch com.rgk582.blend
+    t =     0.12s         Terminate com.rgk582.blend:33409
+    t =     1.94s         Setting up automation session
+    t =     3.63s         Wait for com.rgk582.blend to idle
+    t =     5.31s Waiting 30.0s for "Add Person" Button to exist
+    t =     6.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     6.31s         Checking existence of `"Add Person" Button`
+MARK 1797464514.783 LAUNCHED -[BlendTests testPrivacy] ok=true
+    t =     6.40s Checking existence of `"Add Person" Button`
+MARK 1797464514.806 STEP BEGIN 081 Person
+    t =     6.42s 081 Person
+    t =     6.42s     Waiting 2.0s for "person0" Any to exist
+    t =     7.45s         Checking `Expect predicate `existsNoRetry == 1` for object "person0" Any`
+    t =     7.45s             Checking existence of `"person0" Any`
+    t =     7.48s     Find the "person0" Any
+    t =     7.53s     Checking existence of `"person0" Button`
+    t =     7.56s     Find the "person0" Button
+    t =     7.60s     Tap "person0" Button
+    t =     7.60s         Wait for com.rgk582.blend to idle
+    t =     7.60s         Find the "person0" Button
+    t =     7.64s         Check for interrupting elements affecting "person0" Button
+    t =     7.67s         Synthesize event
+    t =     7.97s         Wait for com.rgk582.blend to idle
+    t =     8.68s     Waiting 5.0s for "nameToggle" Any to exist
+    t =     9.71s         Checking `Expect predicate `existsNoRetry == 1` for object "nameToggle" Any`
+    t =     9.71s             Checking existence of `"nameToggle" Any`
+    t =     9.86s Find the Target Application 'com.rgk582.blend'
+    t =    10.04s Added attachment named '081 Person'
+MARK 1797464518.426 STEP END 081 3620ms OK :: Person
+MARK 1797464518.426 STEP BEGIN 082 Private
+    t =    10.04s 082 Private
+    t =    10.04s     Tap "nameToggle" Switch[0.93, 0.50]
+    t =    10.04s         Wait for com.rgk582.blend to idle
+    t =    10.05s         Find the "nameToggle" Switch
+    t =    10.14s         Check for interrupting elements affecting "nameToggle" Switch
+    t =    10.18s         Synthesize event
+    t =    10.18s             Find the "nameToggle" Switch
+    t =    10.23s             Find the "nameToggle" Switch
+    t =    10.29s             Find the "nameToggle" Switch
+    t =    10.63s         Wait for com.rgk582.blend to idle
+    t =    12.45s Find the Target Application 'com.rgk582.blend'
+    t =    12.63s Added attachment named '082 Private'
+MARK 1797464521.015 STEP END 082 2589ms OK :: Private
+    t =    12.63s Tap Button (First Match)
+    t =    12.63s     Wait for com.rgk582.blend to idle
+    t =    12.63s     Find the Button (First Match)
+    t =    12.69s     Check for interrupting elements affecting "BackButton" Button
+    t =    12.73s     Synthesize event
+    t =    13.08s     Wait for com.rgk582.blend to idle
+    t =    13.99s Waiting 2.0s for "Blend" Button to exist
+    t =    15.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Blend" Button`
+    t =    15.01s         Checking existence of `"Blend" Button`
+    t =    15.04s Find the "Blend" Button
+    t =    15.08s Checking existence of `"Blend" Button`
+    t =    15.09s Find the "Blend" Button
+    t =    15.13s Tap "Blend" Button
+    t =    15.13s     Wait for com.rgk582.blend to idle
+    t =    15.13s     Find the "Blend" Button
+    t =    15.15s     Check for interrupting elements affecting "Blend" Button
+    t =    15.19s     Synthesize event
+    t =    15.52s     Wait for com.rgk582.blend to idle
+MARK 1797464524.377 STEP BEGIN 083 Picks
+    t =    15.99s 083 Picks
+    t =    15.99s     Waiting 20.0s for "voteToolbar" Any to exist
+    t =    17.06s         Checking `Expect predicate `existsNoRetry == 1` for object "voteToolbar" Any`
+    t =    17.06s             Checking existence of `"voteToolbar" Any`
+    t =    17.73s Find the Target Application 'com.rgk582.blend'
+    t =    17.90s Added attachment named '083 Picks'
+MARK 1797464526.284 STEP END 083 1907ms OK :: Picks
+    t =    17.90s Find the Any (First Match)
+    t =    17.95s Find the Any (First Match)
+MARK 1797464526.372 STEP BEGIN 084 Private queue end
+    t =    17.99s 084 Private queue end
+    t =    17.99s     Checking existence of `"lastPick" Button`
+    t =    18.13s     Swipe up Target Application 'com.rgk582.blend'
+    t =    18.13s         Wait for com.rgk582.blend to idle
+    t =    18.14s         Find the Target Application 'com.rgk582.blend'
+    t =    18.20s         Check for interrupting elements affecting "Blend" Application
+    t =    18.24s         Synthesize event
+    t =    18.63s         Wait for com.rgk582.blend to idle
+    t =    21.52s     Checking existence of `"lastPick" Button`
+    t =    21.66s     Swipe up Target Application 'com.rgk582.blend'
+    t =    21.66s         Wait for com.rgk582.blend to idle
+    t =    21.66s         Find the Target Application 'com.rgk582.blend'
+    t =    21.70s         Check for interrupting elements affecting "Blend" Application
+    t =    21.75s         Synthesize event
+    t =    22.14s         Wait for com.rgk582.blend to idle
+    t =    24.89s     Checking existence of `"lastPick" Button`
+    t =    25.04s     Swipe up Target Application 'com.rgk582.blend'
+    t =    25.04s         Wait for com.rgk582.blend to idle
+    t =    25.05s         Find the Target Application 'com.rgk582.blend'
+    t =    25.09s         Check for interrupting elements affecting "Blend" Application
+    t =    25.14s         Synthesize event
+    t =    25.64s         Wait for com.rgk582.blend to idle
+    t =    27.79s     Checking existence of `"lastPick" Button`
+    t =    27.87s     Swipe up Target Application 'com.rgk582.blend'
+    t =    27.87s         Wait for com.rgk582.blend to idle
+    t =    27.87s         Find the Target Application 'com.rgk582.blend'
+    t =    27.91s         Check for interrupting elements affecting "Blend" Application
+    t =    27.95s         Synthesize event
+    t =    28.34s         Wait for com.rgk582.blend to idle
+    t =    30.57s     Checking existence of `"lastPick" Button`
+    t =    30.67s     Swipe up Target Application 'com.rgk582.blend'
+    t =    30.67s         Wait for com.rgk582.blend to idle
+    t =    30.67s         Find the Target Application 'com.rgk582.blend'
+    t =    30.71s         Check for interrupting elements affecting "Blend" Application
+    t =    30.75s         Synthesize event
+    t =    31.14s         Wait for com.rgk582.blend to idle
+    t =    34.04s     Checking existence of `"lastPick" Button`
+    t =    34.13s     Swipe up Target Application 'com.rgk582.blend'
+    t =    34.13s         Wait for com.rgk582.blend to idle
+    t =    34.13s         Find the Target Application 'com.rgk582.blend'
+    t =    34.17s         Check for interrupting elements affecting "Blend" Application
+    t =    34.20s         Synthesize event
+    t =    34.59s         Wait for com.rgk582.blend to idle
+    t =    36.83s     Checking existence of `"lastPick" Button`
+    t =    36.97s     Swipe up Target Application 'com.rgk582.blend'
+    t =    36.97s         Wait for com.rgk582.blend to idle
+    t =    37.57s         Find the Target Application 'com.rgk582.blend'
+    t =    37.63s         Check for interrupting elements affecting "Blend" Application
+    t =    37.67s         Synthesize event
+    t =    38.06s         Wait for com.rgk582.blend to idle
+    t =    40.48s     Checking existence of `"lastPick" Button`
+    t =    40.58s     Swipe up Target Application 'com.rgk582.blend'
+    t =    40.58s         Wait for com.rgk582.blend to idle
+    t =    40.58s         Find the Target Application 'com.rgk582.blend'
+    t =    40.62s         Check for interrupting elements affecting "Blend" Application
+    t =    40.66s         Synthesize event
+    t =    41.05s         Wait for com.rgk582.blend to idle
+    t =    43.28s     Checking existence of `"lastPick" Button`
+    t =    43.38s     Swipe up Target Application 'com.rgk582.blend'
+    t =    43.38s         Wait for com.rgk582.blend to idle
+    t =    43.38s         Find the Target Application 'com.rgk582.blend'
+    t =    43.42s         Check for interrupting elements affecting "Blend" Application
+    t =    43.47s         Synthesize event
+    t =    43.87s         Wait for com.rgk582.blend to idle
+    t =    46.41s     Checking existence of `"lastPick" Button`
+    t =    46.54s     Swipe up Target Application 'com.rgk582.blend'
+    t =    46.54s         Wait for com.rgk582.blend to idle
+    t =    46.55s         Find the Target Application 'com.rgk582.blend'
+    t =    46.59s         Check for interrupting elements affecting "Blend" Application
+    t =    46.65s         Synthesize event
+    t =    47.03s         Wait for com.rgk582.blend to idle
+    t =    49.81s     Checking existence of `"lastPick" Button`
+    t =    49.89s     Swipe up Target Application 'com.rgk582.blend'
+    t =    49.89s         Wait for com.rgk582.blend to idle
+    t =    49.90s         Find the Target Application 'com.rgk582.blend'
+    t =    49.93s         Check for interrupting elements affecting "Blend" Application
+    t =    49.96s         Synthesize event
+    t =    50.35s         Wait for com.rgk582.blend to idle
+    t =    52.58s     Checking existence of `"lastPick" Button`
+    t =    52.78s     Swipe up Target Application 'com.rgk582.blend'
+    t =    52.78s         Wait for com.rgk582.blend to idle
+    t =    53.01s         Find the Target Application 'com.rgk582.blend'
+    t =    53.06s         Check for interrupting elements affecting "Blend" Application
+    t =    53.11s         Synthesize event
+    t =    53.52s         Wait for com.rgk582.blend to idle
+    t =    56.49s     Checking existence of `"lastPick" Button`
+    t =    56.64s     Swipe up Target Application 'com.rgk582.blend'
+    t =    56.64s         Wait for com.rgk582.blend to idle
+    t =    56.65s         Find the Target Application 'com.rgk582.blend'
+    t =    56.70s         Check for interrupting elements affecting "Blend" Application
+    t =    56.74s         Synthesize event
+    t =    57.17s         Wait for com.rgk582.blend to idle
+    t =    59.54s     Checking existence of `"lastPick" Button`
+    t =    59.69s     Swipe up Target Application 'com.rgk582.blend'
+    t =    59.70s         Wait for com.rgk582.blend to idle
+    t =    59.70s         Find the Target Application 'com.rgk582.blend'
+    t =    59.75s         Check for interrupting elements affecting "Blend" Application
+    t =    59.80s         Synthesize event
+    t =    60.18s         Wait for com.rgk582.blend to idle
+    t =    63.04s     Checking existence of `"lastPick" Button`
+    t =    63.13s     Swipe up Target Application 'com.rgk582.blend'
+    t =    63.13s         Wait for com.rgk582.blend to idle
+    t =    63.13s         Find the Target Application 'com.rgk582.blend'
+    t =    63.18s         Check for interrupting elements affecting "Blend" Application
+    t =    63.22s         Synthesize event
+    t =    63.62s         Wait for com.rgk582.blend to idle
+    t =    66.14s     Checking existence of `"lastPick" Button`
+    t =    66.22s     Find the "lastPick" Button
+    t =    66.28s     Find the "lastPick" Button
+    t =    66.34s     Find the "voteToolbar" Button
+MARK 1797464574.765 Cache: picks=30 renders=1
+    t =    66.38s Find the Target Application 'com.rgk582.blend'
+    t =    66.59s Added attachment named '084 Private queue end'
+MARK 1797464574.971 STEP END 084 48599ms OK :: Private queue end
+    t =    66.59s Tear Down
+Test Case '-[BlendUITests.BlendTests testPrivacy]' passed (67.244 seconds).
+Test Case '-[BlendUITests.BlendTests testSettings]' started.
+    t =     0.00s Start Test at 2026-12-16 23:42:55.630
+    t =     0.09s Set Up
+    t =     0.09s Open com.rgk582.blend
+    t =     0.09s     Launch com.rgk582.blend
+    t =     0.09s         Terminate com.rgk582.blend:35896
+    t =     2.22s         Setting up automation session
+    t =     4.66s         Wait for com.rgk582.blend to idle
+    t =     6.67s Waiting 30.0s for "Add Person" Button to exist
+    t =     7.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Add Person" Button`
+    t =     7.72s         Checking existence of `"Add Person" Button`
+MARK 1797464583.419 LAUNCHED -[BlendTests testSettings] ok=true
+    t =     7.79s Checking existence of `"Add Person" Button`
+MARK 1797464583.454 STEP BEGIN 085 Settings
+    t =     7.82s 085 Settings
+    t =     7.82s     Waiting 2.0s for "Settings" Any to exist
+    t =     8.84s         Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Any`
+    t =     8.84s             Checking existence of `"Settings" Any`
+    t =     8.88s     Find the "Settings" Any
+    t =     8.95s     Checking existence of `"gearshape" Button`
+    t =     9.02s     Find the "gearshape" Button
+    t =     9.07s     Tap "gearshape" Button
+    t =     9.07s         Wait for com.rgk582.blend to idle
+    t =     9.07s         Find the "gearshape" Button
+    t =     9.10s         Check for interrupting elements affecting "gearshape" Button
+    t =     9.15s         Synthesize event
+    t =     9.44s         Wait for com.rgk582.blend to idle
+    t =    10.29s     Waiting 8.0s for "To cast to a TV, use the YouTube app." StaticText to exist
+    t =    11.34s         Checking `Expect predicate `existsNoRetry == 1` for object "To cast to a TV, use the YouTube app." StaticText`
+    t =    11.34s             Checking existence of `"To cast to a TV, use the YouTube app." StaticText`
+    t =    11.42s Find the Target Application 'com.rgk582.blend'
+    t =    11.60s Added attachment named '085 Settings'
+MARK 1797464587.228 STEP END 085 3774ms OK :: Settings
+MARK 1797464587.228 STEP BEGIN 086 Terms and removal
+    t =    11.60s 086 Terms and removal
+    t =    11.60s     Checking existence of `"Delete All Data" Button`
+    t =    11.73s     Swipe up Target Application 'com.rgk582.blend'
+    t =    11.73s         Wait for com.rgk582.blend to idle
+    t =    11.73s         Find the Target Application 'com.rgk582.blend'
+    t =    11.77s         Check for interrupting elements affecting "Blend" Application
+    t =    11.81s         Synthesize event
+    t =    12.31s         Wait for com.rgk582.blend to idle
+    t =    14.24s     Checking existence of `"Delete All Data" Button`
+    t =    14.47s     Swipe up Target Application 'com.rgk582.blend'
+    t =    14.47s         Wait for com.rgk582.blend to idle
+    t =    14.74s         Find the Target Application 'com.rgk582.blend'
+    t =    14.78s         Check for interrupting elements affecting "Blend" Application
+    t =    14.81s         Synthesize event
+    t =    15.29s         Wait for com.rgk582.blend to idle
+    t =    16.24s     Checking existence of `"Delete All Data" Button`
+    t =    16.35s     Find the "Delete All Data" Button
+    t =    16.45s     Checking existence of `"Delete All Data" Button`
+    t =    16.56s     Find the "Delete All Data" Button
+    t =    16.66s Find the Target Application 'com.rgk582.blend'
+    t =    16.80s Added attachment named '086 Terms and removal'
+MARK 1797464592.433 STEP END 086 5205ms OK :: Terms and removal
+MARK 1797464592.433 STEP BEGIN 087 Delete all
+    t =    16.80s 087 Delete all
+    t =    16.80s     Waiting 2.0s for "Delete All Data" Any to exist
+    t =    17.82s         Checking `Expect predicate `existsNoRetry == 1` for object "Delete All Data" Any`
+    t =    17.82s             Checking existence of `"Delete All Data" Any`
+    t =    18.01s     Find the "Delete All Data" Any
+    t =    18.25s     Checking existence of `"Delete All Data" Button`
+    t =    18.48s     Find the "Delete All Data" Button
+    t =    18.68s     Tap "Delete All Data" Button
+    t =    18.68s         Wait for com.rgk582.blend to idle
+    t =    18.68s         Find the "Delete All Data" Button
+    t =    18.87s         Check for interrupting elements affecting "Delete All Data" Button
+    t =    18.93s         Synthesize event
+    t =    19.23s         Wait for com.rgk582.blend to idle
+    t =    19.67s     Waiting 5.0s for "confirmRemoval" Any to exist
+    t =    20.67s         Checking `Expect predicate `existsNoRetry == 1` for object "confirmRemoval" Any`
+    t =    20.67s             Checking existence of `"confirmRemoval" Any`
+    t =    20.80s Find the Target Application 'com.rgk582.blend'
+    t =    20.95s Added attachment named '087 Delete all'
+MARK 1797464596.577 STEP END 087 4144ms OK :: Delete all
+MARK 1797464596.577 STEP BEGIN 088 Cleared
+    t =    20.95s 088 Cleared
+    t =    20.95s     Waiting 2.0s for "confirmRemoval" Any to exist
+    t =    22.00s         Checking `Expect predicate `existsNoRetry == 1` for object "confirmRemoval" Any`
+    t =    22.00s             Checking existence of `"confirmRemoval" Any`
+    t =    22.11s     Find the "confirmRemoval" Any
+    t =    22.24s     Checking existence of `"confirmRemoval" Button`
+    t =    22.34s     Find the "confirmRemoval" Button
+    t =    22.46s     Tap "confirmRemoval" Button
+    t =    22.46s         Wait for com.rgk582.blend to idle
+    t =    22.47s         Find the "confirmRemoval" Button
+    t =    22.59s         Check for interrupting elements affecting "confirmRemoval" Button
+    t =    22.66s         Synthesize event
+    t =    23.00s         Wait for com.rgk582.blend to idle
+    t =    23.68s     Waiting 8.0s for "Who’s Watching?" StaticText to exist
+    t =    24.69s         Checking `Expect predicate `existsNoRetry == 1` for object "Who’s Watching?" StaticText`
+    t =    24.69s             Checking existence of `"Who’s Watching?" StaticText`
+    t =    24.75s     Waiting 8.0s for "Removed from this phone." StaticText to exist
+    t =    25.81s         Checking `Expect predicate `existsNoRetry == 1` for object "Removed from this phone." StaticText`
+    t =    25.81s             Checking existence of `"Removed from this phone." StaticText`
+    t =    25.84s Find the Target Application 'com.rgk582.blend'
+    t =    25.95s Added attachment named '088 Cleared'
+MARK 1797464601.578 STEP END 088 5002ms OK :: Cleared
+    t =    25.95s Tear Down
+Test Case '-[BlendUITests.BlendTests testSettings]' passed (26.200 seconds).
+Test Suite 'BlendTests' passed at 2026-12-16 23:43:21.836.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.129) seconds
+Test Suite 'BlendUITests.xctest' passed at 2026-12-16 23:43:21.839.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.133) seconds
+Test Suite 'All tests' passed at 2026-12-16 23:43:21.841.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 606.112 (606.135) seconds
+2026-12-16 23:43:23.687 xcodebuild[5656:21081] [MT] IDETestOperationsObserverDebug: 627.181 elapsed -- Testing started completed.
+2026-12-16 23:43:23.687 xcodebuild[5656:21081] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-16 23:43:23.687 xcodebuild[5656:21081] [MT] IDETestOperationsObserverDebug: 627.181 sec, +627.181 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/youtube-blend/youtube-blend/out/result.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
