@@ -87,6 +87,31 @@ final class PlannerTests: XCTestCase {
             make("blocked") { $0.blockedRegions = ["us"] },
             make("notAllowed") { $0.allowedRegions = ["GB"] },
         ]
-        XCTAssertEqual(CandidatePlanner.playable(videos, region: "US").map(\.id), ["ok", "allowed", "exactly60"])
+        XCTAssertEqual(CandidatePlanner.playable(videos, region: "US").map(\.id), ["ok", "allowed", "exactly60", "embed", "age"])
+    }
+
+    func testOpenInAppVideosReachTheQueue() {
+        func make(_ id: String, _ change: (inout Video) -> Void) -> Video {
+            var video = F.video(id, channel: "together"); change(&video); return video
+        }
+        let members = F.overlappingFour().members
+        let special = [
+            make("embed") { $0.embeddable = false },
+            make("age") { $0.ageRestricted = true },
+            make("private") { $0.isPublic = false },
+            make("unprocessed") { $0.isProcessed = false },
+            make("live") { $0.isLiveOrUpcoming = true },
+            make("short") { $0.durationSeconds = 30 },
+            make("blocked") { $0.blockedRegions = ["US"] },
+        ]
+        let playable = CandidatePlanner.playable(special, region: "US")
+        XCTAssertEqual(playable.map(\.id), ["embed", "age"])
+        guard let queue = F.queue(Blender.blend(members: members, candidates: playable, now: F.now)) else {
+            return XCTFail("expected a queue")
+        }
+        XCTAssertEqual(Set(queue.items.map(\.id)), ["embed", "age"])
+        // The blender's own check also keeps both and drops the rest, region aside.
+        let direct = F.queue(Blender.blend(members: members, candidates: special, now: F.now))?.items.map(\.id)
+        XCTAssertEqual(Set(direct ?? []), ["embed", "age", "blocked"])
     }
 }

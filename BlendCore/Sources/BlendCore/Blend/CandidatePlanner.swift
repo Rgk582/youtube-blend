@@ -42,8 +42,8 @@ public enum CandidatePlanner {
             .prefix(coLikedCap).map { $0 }
     }
 
-    /// Drops unplayable videos before queueing: not embeddable, private, unprocessed, region blocked,
-    /// age restricted, live or upcoming, under 60 seconds. Never relaxed (B8).
+    /// Drops unplayable videos before queueing: private, unprocessed, region blocked, live or upcoming,
+    /// under 60 seconds. Not embeddable and age restricted stay, the YouTube app plays them (A5). Never relaxed (B8).
     public static func playable(_ videos: [Video], region: String) -> [Video] {
         let region = region.uppercased()
         return videos.filter { video in
@@ -53,8 +53,7 @@ public enum CandidatePlanner {
     }
 
     static func isPlayableAnywhere(_ video: Video) -> Bool {
-        video.embeddable && video.isPublic && video.isProcessed && !video.ageRestricted && !video.isLiveOrUpcoming
-            && video.durationSeconds >= 60
+        video.isPublic && video.isProcessed && !video.isLiveOrUpcoming && video.durationSeconds >= 60
     }
 
     private static func ranked(_ a: Double, _ b: Double, _ x: String, _ y: String, _ profile: TasteProfile) -> Bool {
