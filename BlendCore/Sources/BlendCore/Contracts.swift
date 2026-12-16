@@ -82,6 +82,8 @@ public enum PeopleError: Error, Sendable, Equatable {
     /// Re-sign-in returned a different channel (I3).
     case channelMismatch
     case noChannel
+    /// The person chose not to update the record that already holds this channel.
+    case duplicateDeclined
     case auth(AuthError)
     case api(APIError)
 }
@@ -102,7 +104,8 @@ public protocol PeopleStoring: Actor {
     /// Replays unfinished deletions, purges expired data, then refreshes what is due (R2, D6).
     func maintain() async
     /// Signs in and adds a person, or updates the existing record with the same channel (I2, I6).
-    func add(typedName: String, consent: Consent) async throws -> AccountRecord
+    /// `confirmUpdate` gets that existing record before anything is written. False throws `duplicateDeclined`.
+    func add(typedName: String, consent: Consent, confirmUpdate: @Sendable (AccountRecord) async -> Bool) async throws -> AccountRecord
     /// Re-sign-in for an existing record. Full consent reset when it has no channel ID (I3, I7).
     func reconnect(_ id: PersonID, consent: Consent) async throws -> AccountRecord
     /// Turning the name on needs a fresh matching sign-in (C3). Turning it off never does.
@@ -113,5 +116,6 @@ public protocol PeopleStoring: Actor {
     /// A valid access token for API calls on behalf of a ready member, refreshed if needed.
     func accessToken(for id: PersonID) async throws -> String
     /// Fires after any change that affects the queue: expiry, authorization loss, name switch, deletion (R6).
-    var changes: AsyncStream<Void> { get }
+    /// Each call returns its own stream, and every stream gets every event.
+    func changes() -> AsyncStream<Void>
 }

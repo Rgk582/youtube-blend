@@ -15,8 +15,9 @@ public struct Consent: Codable, Sendable, Equatable {
 }
 
 public struct Preferences: Codable, Sendable, Equatable {
+    /// On for a new person, off after a consent reset (I5, I7).
     public var showName: Bool
-    public init(showName: Bool = false) { self.showName = showName }
+    public init(showName: Bool = true) { self.showName = showName }
 }
 
 /// YouTube API data inside an account record. Deleted at `expiresAt` unless refreshed (I5).
