@@ -55,7 +55,7 @@ final class MemorySecrets: SecretStore {
 
 /// Google as the store sees it: revoking any token cancels every token of that account's grant.
 actor FakeGoogle: AuthService, YouTubeAPI {
-    enum Point: Hashable { case signIn, refresh, snapshot, revoke }
+    enum Point: Hashable { case signIn, refresh, snapshot, revoke, uploads }
     enum RevokeMode { case normal, rejected, losesResponse }
 
     private(set) var calls: [Point] = []
@@ -69,6 +69,12 @@ actor FakeGoogle: AuthService, YouTubeAPI {
     var channel: String? = "sam"
     var signInError: AuthError?
     var snapshotError: APIError?
+    var uploadsError: APIError?
+    /// Accounts whose access token YouTube turns down when it reads uploads.
+    var refusedAccount: String?
+    var hasUploads = true
+    /// Everyone also follows `sub-shared`, so reasons name people.
+    var sharesChannel = false
     var omitRefreshToken = false
     var rotates = false
     var revokeMode = RevokeMode.normal
@@ -145,11 +151,20 @@ actor FakeGoogle: AuthService, YouTubeAPI {
         if account == "none" { throw APIError.noChannel }
         return Snapshot(channelID: "UC-\(account)", channelTitle: account.capitalized,
                         likedVideos: Fixture.uploads("liked-\(account)", 3, topics: ["Music"], tags: ["tag"]),
-                        subscribedChannelIDs: ["sub-\(account)"], playlistVideos: [])
+                        subscribedChannelIDs: ["sub-\(account)"] + (sharesChannel ? ["sub-shared"] : []), playlistVideos: [])
     }
 
-    func latestUploads(channelIDs: [String], perChannel: Int, accessToken: String) async throws -> [String] { [] }
-    func videos(ids: [String], accessToken: String) async throws -> [Video] { [] }
+    func latestUploads(channelIDs: [String], perChannel: Int, accessToken: String) async throws -> [String] {
+        calls.append(.uploads)
+        await pass(.uploads)
+        if let uploadsError { throw uploadsError }
+        if let refusedAccount, channels[accessToken] == refusedAccount { throw APIError.unauthorized }
+        return hasUploads ? channelIDs.flatMap { Fixture.uploads($0, 5).map(\.id) } : []
+    }
+
+    func videos(ids: [String], accessToken: String) async throws -> [Video] {
+        ids.map { Fixture.video($0, channel: $0.components(separatedBy: "-v")[0]) }
+    }
 }
 
 extension PeopleStore {

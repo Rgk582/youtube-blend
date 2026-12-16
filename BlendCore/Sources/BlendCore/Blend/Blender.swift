@@ -71,6 +71,18 @@ public enum Blender {
         return .queue(items, relaxation: step)
     }
 
+    /// New "why this pick" lines for an unchanged queue after a rename or a name switch (R6).
+    /// `members` are the people the queue was built for.
+    public static func rewriteReasons(_ items: [QueueItem], members: [Member]) -> [QueueItem] {
+        items.map { item in
+            let scored = Scored(video: item.video, raw: [], shrunk: members.map { item.affinities[$0.id] ?? 0 },
+                                group: item.groupScore, coLiked: false, topicKeys: ProfileBuilder.topicKeys(of: item.video))
+            var item = item
+            item.explanation = Explanation.line(for: scored, members: members)
+            return item
+        }
+    }
+
     static func score(_ video: Video, members: [Member], confidence: [Double], likedSets: [Set<String>],
                       coLiked: Bool, now: Date) -> Scored {
         let keys = ProfileBuilder.topicKeys(of: video)

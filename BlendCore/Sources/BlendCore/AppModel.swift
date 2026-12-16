@@ -1,0 +1,386 @@
+import Foundation
+import Observation
+
+/// Joins the people store, YouTube, the blender and voting into the one state the screens read.
+/// Every read of the store goes through `sync()`, so picks never outlive the group they were made for (R6, A9).
+@MainActor @Observable
+public final class AppModel {
+    public enum BuildStep: Sendable { case updatingSummaries, findingVideos, choosing }
+    public enum BuildFailure: Sendable { case network, quota, other }
+    public enum BuildState: Sendable, Equatable {
+        case idle, running(BuildStep), needsMembers, empty, failed(BuildFailure)
+    }
+    public enum RemovalNotice: Sendable { case removed, pending, removeManually }
+    public enum SignInStep: Sendable { case waitingForGoogle, makingSummary }
+
+    /// The version of the consent text on screen (C2).
+    public static let consentVersion = 1
+    static let playlistLimit = 50
+
+    /// False until unfinished deletions were replayed, so a removed person is never shown.
+    public private(set) var isLoaded = false
+    public private(set) var people: [AccountRecord] = []
+    /// The people a blend would use, in saved order.
+    public private(set) var members: [Member] = []
+    public private(set) var picks: [QueueItem] = []
+    public private(set) var buildState = BuildState.idle
+    /// The picks on screen replaced earlier ones because someone left the group.
+    public private(set) var picksFollowGroupChange = false
+    /// Picks YouTube accepted since the last `build()`.
+    public private(set) var opened: Set<String> = []
+    public private(set) var failedToOpen: String?
+    /// The playlist link failed, so `playAll()` opens one pick per call.
+    public private(set) var playsOneAtATime = false
+    public private(set) var removalNotice: RemovalNotice?
+    public var signInStep: SignInStep? { signInProgress.step }
+    public var nextPick: QueueItem? { picks.first { !opened.contains($0.id) } }
+
+    @ObservationIgnored public let store: PeopleStore
+    @ObservationIgnored public private(set) lazy var vote = makeVote()
+
+    /// Goes up whenever someone leaves the group. Picks and votes from an older generation are invalid (VC4).
+    @ObservationIgnored private(set) var generation = 0
+    /// Each member's channel, which tells a reconnected person from a different one.
+    @ObservationIgnored private var group: [PersonID: String] = [:]
+    @ObservationIgnored private var syncing: Task<Void, Never>?
+    @ObservationIgnored private var maintaining: Task<Void, Never>?
+    @ObservationIgnored private var building: Task<Void, Never>?
+    @ObservationIgnored private var hasStarted = false
+    @ObservationIgnored private var isActive = true
+
+    private let signInProgress: SignInProgress
+    @ObservationIgnored private let api: any YouTubeAPI
+    @ObservationIgnored private let voteService: any VoteService
+    @ObservationIgnored private let clock: any Clock
+    @ObservationIgnored private let region: String
+    @ObservationIgnored private let sleep: @Sendable (Duration) async -> Void
+    @ObservationIgnored private let openURL: @MainActor (URL) async -> Bool
+
+    public init(auth: any AuthService, api: any YouTubeAPI, secrets: any SecretStore, voteService: any VoteService,
+                directory: URL, region: String, clock: any Clock = SystemClock(),
+                sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
+                openURL: @escaping @MainActor (URL) async -> Bool) {
+        let progress = SignInProgress()
+        signInProgress = progress
+        store = PeopleStore(auth: ReportingAuth(base: auth, progress: progress), api: api, secrets: secrets, clock: clock,
+                            directory: directory, requiredConsentVersion: Self.consentVersion)
+        self.api = api; self.voteService = voteService; self.clock = clock; self.region = region
+        self.sleep = sleep; self.openURL = openURL
+    }
+
+    private func makeVote() -> VoteSessionController {
+        VoteSessionController(
+            service: voteService, clock: clock, sleep: sleep,
+            maintain: { [weak self] in await self?.maintain() },
+            changes: { [store] in await store.changes() },
+            currentGeneration: { [weak self] in self?.generation ?? -1 },
+            readyMemberCount: { [weak self] in
+                // The controller reads the generation right after this, so it must be current.
+                await self?.sync()
+                return self?.members.count ?? 0
+            },
+            openURL: { [weak self] url in
+                guard let self, await openURL(url) else { return false }
+                if let winner = vote.result?.winner.id { opened.insert(winner) }
+                return true
+            })
+    }
+
+    // MARK: Lifecycle
+
+    /// Call once when the first screen appears.
+    public func start() async {
+        guard !hasStarted else { return }
+        hasStarted = true
+        let changes = await store.changes()
+        Task { [weak self] in
+            for await _ in changes { await self?.sync() }
+        }
+        await sync()
+        isLoaded = true
+        await maintain()
+    }
+
+    /// Call when the app enters and leaves the foreground.
+    public func setActive(_ active: Bool) {
+        guard active != isActive else { return }
+        isActive = active
+        vote.setActive(active)
+        if active { Task { await maintain() } }
+    }
+
+    /// Callers share one run, because the vote controller also asks for one on returning to the foreground.
+    public func maintain() async {
+        if let maintaining { return await maintaining.value }
+        let task = Task {
+            await store.maintain()
+            if await store.takeNotice() != nil { removalNotice = .removeManually }
+            await sync()
+            maintaining = nil
+        }
+        maintaining = task
+        await task.value
+    }
+
+    /// Reads the store and drops or rewrites whatever no longer fits. Runs one at a time, so an older read never wins.
+    private func sync() async {
+        let previous = syncing
+        let task = Task {
+            await previous?.value
+            let members = await store.members()
+            apply(await store.accounts(), members)
+        }
+        syncing = task
+        await task.value
+    }
+
+    private func apply(_ accounts: [AccountRecord], _ candidates: [Member]) {
+        // Someone can leave between the two reads.
+        let ready = Dictionary(uniqueKeysWithValues: accounts.filter { $0.state == .ready }.map { ($0.id, $0) })
+        people = accounts
+        members = candidates.filter { ready[$0.id] != nil }
+        let previous = group
+        group = Dictionary(uniqueKeysWithValues: members.map { ($0.id, ready[$0.id]?.channel?.id ?? "") })
+        if previous.contains(where: { group[$0.key] != $0.value }) {
+            generation += 1
+            guard !picks.isEmpty else { return }
+            picks = []
+            // A build that is already running sees the new generation and starts over by itself.
+            if case .running = buildState { return }
+            run(afterGroupChange: true)
+        } else {
+            let current = withCurrentNames(picks)
+            if current != picks { picks = current }
+        }
+    }
+
+    private func withCurrentNames(_ items: [QueueItem]) -> [QueueItem] {
+        guard let first = items.first else { return [] }
+        return Blender.rewriteReasons(items, members: members.filter { first.affinities[$0.id] != nil })
+    }
+
+    // MARK: People
+
+    public func add(name: String, confirmUpdate: @Sendable (AccountRecord) async -> Bool) async throws -> AccountRecord {
+        try await signingIn { try await store.add(typedName: name, consent: consent, confirmUpdate: confirmUpdate) }
+    }
+
+    public func reconnect(_ id: PersonID) async throws -> AccountRecord {
+        try await signingIn { try await store.reconnect(id, consent: consent) }
+    }
+
+    /// Turning the name on opens Google. Turning it off has rewritten every reason when this returns.
+    public func setShowName(_ on: Bool, for id: PersonID) async throws {
+        if on { return try await signingIn { try await store.setShowName(true, for: id) } }
+        // The switch holds even if saving it failed, so the reasons must follow before the error is shown.
+        let result: (any Error)?
+        do { try await store.setShowName(false, for: id); result = nil } catch { result = error }
+        await sync()
+        if let result { throw result }
+    }
+
+    public func rename(_ id: PersonID, to name: String) async {
+        await store.rename(id, to: name)
+        await sync()
+    }
+
+    /// Returns once the person is gone from this phone. Google's answer updates `removalNotice` later.
+    public func forget(_ id: PersonID) async {
+        await remove({ [store] in await store.forget(id) }, isDone: { !self.people.contains { $0.id == id } })
+    }
+
+    public func deleteAll() async {
+        await remove({ [store] in await store.deleteAll() }, isDone: { self.people.isEmpty })
+    }
+
+    public func dismissRemovalNotice() { removalNotice = nil }
+
+    private func remove(_ work: @escaping @Sendable () async -> RevocationNotice?, isDone: () -> Bool) async {
+        var hasAnswer = false
+        Task {
+            removalNotice = switch await work()?.kind {
+            case nil: .removed
+            case .pending: .pending
+            case .removeManually: .removeManually
+            }
+            hasAnswer = true
+        }
+        // The store deletes before it contacts Google, so this takes a read or two.
+        repeat { await sync() } while !isDone() && !hasAnswer
+        if !hasAnswer { removalNotice = .removed }
+    }
+
+    private var consent: Consent { Consent(textVersion: Self.consentVersion, date: clock.now) }
+
+    private func signingIn<T: Sendable>(_ body: () async throws -> T) async throws -> T {
+        signInProgress.step = .waitingForGoogle
+        defer { signInProgress.step = nil }
+        do {
+            let value = try await body()
+            await sync()
+            return value
+        } catch {
+            // A failed reconnect can still have reset the old permission (I7).
+            await sync()
+            throw error
+        }
+    }
+
+    // MARK: Picks
+
+    /// Builds new picks. The ones on screen stay until it succeeds.
+    @discardableResult
+    public func build() -> Task<Void, Never> { run(afterGroupChange: false) }
+
+    /// For Back on the build screen. A late result is ignored.
+    public func cancelBuild() {
+        building?.cancel()
+        buildState = .idle
+    }
+
+    @discardableResult
+    private func run(afterGroupChange: Bool) -> Task<Void, Never> {
+        building?.cancel()
+        buildState = .running(afterGroupChange ? .findingVideos : .updatingSummaries)
+        picksFollowGroupChange = false
+        let task = Task {
+            // Maintenance after a change event could cause the next one and never stop.
+            if !afterGroupChange { await maintain() }
+            while !Task.isCancelled {
+                let generation = generation, members = members
+                guard members.count >= 2 else {
+                    picks = []
+                    buildState = .needsMembers
+                    return
+                }
+                buildState = .running(.findingVideos)
+                let result: Result<BlendOutcome, any Error>
+                do {
+                    let candidates = try await candidates(for: members)
+                    try Task.checkCancellation()
+                    buildState = .running(.choosing)
+                    result = .success(await Self.blend(members, candidates, now: clock.now))
+                } catch {
+                    result = .failure(error)
+                }
+                await sync()
+                guard !Task.isCancelled else { return }
+                guard generation == self.generation else { continue }
+                finish(result, afterGroupChange: afterGroupChange)
+                return
+            }
+        }
+        building = task
+        return task
+    }
+
+    private func finish(_ result: Result<BlendOutcome, any Error>, afterGroupChange: Bool) {
+        switch result {
+        case let .success(.queue(items, _)):
+            if !afterGroupChange {
+                opened = []
+                playsOneAtATime = false
+            }
+            failedToOpen = nil
+            picks = withCurrentNames(items)
+            picksFollowGroupChange = afterGroupChange
+            buildState = .idle
+        case .success(.empty):
+            picks = []
+            buildState = .empty
+        case .success(.needsMoreMembers):
+            picks = []
+            buildState = .needsMembers
+        case let .failure(error):
+            let failure: BuildFailure = switch error {
+            case PeopleError.auth(.network), APIError.network: .network
+            case APIError.quotaExceeded: .quota
+            default: .other
+            }
+            buildState = .failed(failure)
+        }
+    }
+
+    /// Uploads are public, so any member's sign-in can read them. The next one is tried when it is rejected.
+    private func candidates(for members: [Member]) async throws -> [Video] {
+        var rejection: any Error = PeopleError.auth(.invalidGrant)
+        for member in members {
+            do {
+                let token = try await store.accessToken(for: member.id)
+                let uploads = try await api.latestUploads(channelIDs: CandidatePlanner.channels(for: members),
+                                                          perChannel: CandidatePlanner.uploadsPerChannel, accessToken: token)
+                let ids = (CandidatePlanner.coLikedVideoIDs(for: members) + uploads).prefix(CandidatePlanner.totalCap)
+                return CandidatePlanner.playable(try await api.videos(ids: Array(ids), accessToken: token), region: region)
+            } catch let error as PeopleError {
+                rejection = error
+            } catch APIError.unauthorized {
+                rejection = APIError.unauthorized
+            }
+            try Task.checkCancellation()
+        }
+        throw rejection
+    }
+
+    /// Off the main actor: it scores up to 700 videos for each of 30 places.
+    private nonisolated static func blend(_ members: [Member], _ candidates: [Video], now: Date) async -> BlendOutcome {
+        Blender.blend(members: members, candidates: candidates, now: now)
+    }
+
+    // MARK: Opening in YouTube
+
+    public func open(_ id: String) async {
+        await sync()
+        guard picks.contains(where: { $0.id == id }) else { return }
+        let didOpen = await openLink("https://www.youtube.com/watch?v=\(id)")
+        failedToOpen = didOpen ? nil : id
+        if didOpen { opened.insert(id) }
+    }
+
+    /// Opens every pick from the first unopened one as a playlist, or only that one once `playsOneAtATime` is set.
+    public func playAll() async {
+        await sync()
+        guard let first = picks.firstIndex(where: { !opened.contains($0.id) }) else { return }
+        let ids = picks[first...].prefix(Self.playlistLimit).map(\.id)
+        if !playsOneAtATime {
+            if await openLink("https://www.youtube.com/watch_videos?video_ids=" + ids.joined(separator: ",")) {
+                opened.formUnion(ids)
+                failedToOpen = nil
+                return
+            }
+            playsOneAtATime = true
+        }
+        await open(ids[0])
+    }
+
+    private func openLink(_ link: String) async -> Bool {
+        guard let url = URL(string: link) else { return false }
+        return await openURL(url)
+    }
+
+    // MARK: Voting
+
+    public func startVoting() async {
+        await sync()
+        vote.start(queue: picks, generation: generation)
+    }
+}
+
+@MainActor @Observable
+private final class SignInProgress {
+    var step: AppModel.SignInStep?
+    nonisolated init() {}
+}
+
+/// The store's sign-in is one long call. This tells the screen when Google is done and YouTube is next.
+private struct ReportingAuth: AuthService {
+    let base: any AuthService
+    let progress: SignInProgress
+
+    func signIn() async throws -> Grant {
+        let grant = try await base.signIn()
+        await MainActor.run { progress.step = .makingSummary }
+        return grant
+    }
+    func refresh(refreshToken: String) async throws -> Grant { try await base.refresh(refreshToken: refreshToken) }
+    func revoke(token: String) async throws -> RevokeOutcome { try await base.revoke(token: token) }
+}

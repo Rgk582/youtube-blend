@@ -259,11 +259,14 @@ final class VoteClock: Clock, @unchecked Sendable {
     }
 
     /// Waits for a state change made by a task the test has no handle on.
-    func until(_ condition: @MainActor () -> Bool) async {
-        while !condition() {
-            await withCheckedContinuation { continuation in
-                withObservationTracking { _ = condition() } onChange: { continuation.resume() }
-            }
+    func until(_ condition: @MainActor () -> Bool) async { await observed(condition) }
+}
+
+/// Waits until `condition`, which reads observable state, is true.
+@MainActor func observed(_ condition: @MainActor () -> Bool) async {
+    while !condition() {
+        await withCheckedContinuation { continuation in
+            withObservationTracking { _ = condition() } onChange: { continuation.resume() }
         }
     }
 }
