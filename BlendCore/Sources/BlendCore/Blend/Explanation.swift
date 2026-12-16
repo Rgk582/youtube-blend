@@ -1,0 +1,64 @@
+import Foundation
+
+/// "Why this pick" lines (C4). They name only a channel title or a broad topic, never a score.
+enum Explanation {
+    static let fallback = "Matches this group's taste"
+    static let categoryNames = [
+        "1": "film and animation", "2": "cars", "10": "music", "15": "pets and animals", "17": "sports",
+        "19": "travel", "20": "gaming", "22": "vlogs", "23": "comedy", "24": "entertainment", "25": "news",
+        "26": "how-to and style", "27": "education", "28": "science and tech", "29": "activism",
+    ]
+
+    static func line(for item: Blender.Scored, members: [Member]) -> String {
+        let video = item.video
+        let channel = video.channelTitle
+        let contributors = members.indices.filter { item.shrunk[$0] > Blender.servedThreshold }
+        guard !contributors.isEmpty else { return fallback }
+        let followers = contributors.filter { members[$0].profile.subscribedChannels.contains(video.channelID) }
+        let topicFans = contributors.filter { Scoring.topicCosine(item.topicKeys, members[$0].profile.topics) > 0 }
+        let topic = label(item.topicKeys, fans: topicFans.map { members[$0] })
+
+        if contributors.contains(where: { !members[$0].showName }) {
+            // Hidden members are never named, and in small groups a count would single them out.
+            guard members.count > 3 else { return fallback }
+            if followers.count >= 2 { return "\(followers.count) of you follow \(channel)" }
+            if let topic, topicFans.count >= 2 { return "\(topicFans.count) of you are into \(topic)" }
+            return fallback
+        }
+
+        let name = { (i: Int) in members[i].displayName }
+        if followers.count >= 2 {
+            let names = followers.map(name)
+            return followers.count == 2 ? "\(names[0]) and \(names[1]) both follow \(channel)"
+                : "\(names.dropLast().joined(separator: ", ")) and \(names.last!) follow \(channel)"
+        }
+        if let follower = followers.first {
+            if let topic, let other = topicFans.first(where: { $0 != follower }) {
+                return "From \(name(follower))'s subscriptions, matches \(name(other))'s \(topic) likes"
+            }
+            return "\(name(follower)) follows \(channel)"
+        }
+        if let topic, let first = topicFans.first {
+            return topicFans.count == 1 ? "Matches \(name(first))'s \(topic) likes"
+                : "Matches \(name(first)) and \(name(topicFans[1]))'s \(topic) likes"
+        }
+        return fallback
+    }
+
+    /// The video topic the topic fans weight most, as a readable label.
+    static func label(_ keys: Set<String>, fans: [Member]) -> String? {
+        let named = keys.compactMap { key in readable(key).map { (key, $0) } }
+        let best = named.max { a, b in
+            let (wa, wb) = (fans.reduce(0) { $0 + ($1.profile.topics[a.0] ?? 0) }, fans.reduce(0) { $0 + ($1.profile.topics[b.0] ?? 0) })
+            return wa != wb ? wa < wb : a.0 > b.0
+        }
+        return best?.1
+    }
+
+    static func readable(_ key: String) -> String? {
+        if key.hasPrefix("category:") { return categoryNames[String(key.dropFirst(9))] }
+        guard let last = key.split(separator: "/").last, key.contains("wikipedia.org") else { return nil }
+        let text = (String(last).removingPercentEncoding ?? String(last)).replacingOccurrences(of: "_", with: " ").lowercased()
+        return text.contains(where: \.isNumber) ? nil : text
+    }
+}
