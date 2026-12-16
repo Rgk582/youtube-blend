@@ -16,3 +16,6 @@ PLAN.md
 PLAN-REVIEW-LOG.md
 SESSION.md
 research/
+
+# Swift build output
+.build/
