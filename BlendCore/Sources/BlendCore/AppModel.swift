@@ -22,6 +22,7 @@ public final class AppModel {
     public private(set) var people: [AccountRecord] = []
     /// The people a blend would use, in saved order.
     public private(set) var members: [Member] = []
+    private var previousSuggestions: Set<String> = []
     public private(set) var picks: [QueueItem] = []
     public private(set) var buildState = BuildState.idle
     /// The picks on screen replaced earlier ones because someone left the group.
@@ -143,6 +144,7 @@ public final class AppModel {
         group = Dictionary(uniqueKeysWithValues: members.map { ($0.id, ready[$0.id]?.channel?.id ?? "") })
         if previous.contains(where: { group[$0.key] != $0.value }) {
             generation += 1
+            previousSuggestions = []
             guard !picks.isEmpty else { return }
             picks = []
             // A build that is already running sees the new generation and starts over by itself.
@@ -284,6 +286,7 @@ public final class AppModel {
                 playsOneAtATime = false
             }
             failedToOpen = nil
+            previousSuggestions = []
             picks = withCurrentNames(items)
             picksFollowGroupChange = afterGroupChange
             buildState = .idle
@@ -305,10 +308,18 @@ public final class AppModel {
 
     /// Uploads are public, so any member's sign-in can read them. The next one is tried when it is rejected.
     private func candidates(for members: [Member]) async throws -> [Video] {
+        try await fetchVideos(for: members, ids: nil)
+    }
+
+    private func fetchVideos(for members: [Member], ids requested: [String]?) async throws -> [Video] {
         var rejection: any Error = PeopleError.auth(.invalidGrant)
         for member in members {
             do {
                 let token = try await store.accessToken(for: member.id)
+                if let requested {
+                    let videos = try await api.videos(ids: requested, accessToken: token)
+                    return CandidatePlanner.playable(videos, region: region)
+                }
                 let uploads = try await api.latestUploads(channelIDs: CandidatePlanner.channels(for: members),
                                                           perChannel: CandidatePlanner.uploadsPerChannel, accessToken: token)
                 let ids = (CandidatePlanner.coLikedVideoIDs(for: members) + uploads).prefix(CandidatePlanner.totalCap)
@@ -385,4 +396,57 @@ private struct ReportingAuth: AuthService {
     }
     func refresh(refreshToken: String) async throws -> Grant { try await base.refresh(refreshToken: refreshToken) }
     func revoke(token: String) async throws -> RevokeOutcome { try await base.revoke(token: token) }
+}
+
+extension AppModel {
+    private var blendMembers: [Member] {
+        members.filter { picks.first?.affinities[$0.id] != nil }
+    }
+
+    public var geminiPrompt: String? {
+        let roster = blendMembers
+        guard (2...Gemini.labels.count).contains(roster.count), buildState == .idle,
+              vote.phase == .idle || vote.phase == .ended,
+              vote.failedRequest != .endVoting, vote.pendingRequest == nil else { return nil }
+        return Gemini.prompt(roster, picks: picks, excluding: previousSuggestions.union(picks.map(\.id)))
+    }
+
+    public enum ImportError: Error { case changed, invalid, noNewVideos }
+
+    public func importGemini(_ reply: String, prompt: String) async throws -> Int {
+        await maintain()
+        guard prompt == geminiPrompt else { throw ImportError.changed }
+        let roster = blendMembers
+        let matches = Gemini.parse(reply, count: roster.count)
+        guard !matches.isEmpty else { throw ImportError.invalid }
+        let excluded = previousSuggestions.union(picks.map(\.id)).union(opened)
+            .union(roster.flatMap { $0.profile.liked.map(\.id) })
+        let ids = matches.keys.filter { !excluded.contains($0) }.sorted()
+        guard !ids.isEmpty else { throw ImportError.noNewVideos }
+        let videos = try await fetchVideos(for: roster, ids: ids)
+        await sync()
+        try Task.checkCancellation()
+        guard roster == blendMembers, prompt == geminiPrompt else { throw ImportError.changed }
+        guard case let .queue(ranked, _) = Blender.blend(members: roster, candidates: videos.filter { ids.contains($0.id) }, now: clock.now)
+        else { throw ImportError.noNewVideos }
+
+        var channels = Set<String>()
+        var fresh = ranked.filter { channels.insert($0.video.channelID).inserted }
+        for i in fresh.indices {
+            fresh[i].geminiMatches = matches[fresh[i].id]?.map { roster[$0].id }
+        }
+        previousSuggestions.formUnion(picks.map(\.id))
+        previousSuggestions.formUnion(fresh.map(\.id))
+        // Alternate with the original ranking, retaining older discoveries in unused places.
+        let originals = picks.filter { $0.geminiMatches == nil }
+        let discoveries = fresh + picks.filter { $0.geminiMatches != nil }.prefix(15 - fresh.count)
+        var queue = [QueueItem]()
+        for i in 0..<max(originals.count, discoveries.count) {
+            if discoveries.indices.contains(i) { queue.append(discoveries[i]) }
+            if originals.indices.contains(i) { queue.append(originals[i]) }
+        }
+        picks = withCurrentNames(Array(queue.prefix(Blender.targetLength)))
+        if !picks.contains(where: { $0.id == failedToOpen }) { failedToOpen = nil }
+        return fresh.count
+    }
 }

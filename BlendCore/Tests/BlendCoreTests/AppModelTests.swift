@@ -293,3 +293,45 @@ import XCTest
         XCTAssertEqual(seed.vote, .tie)
     }
 }
+
+extension AppModelTests {
+    func testGeminiParserLimitsAndHosts() {
+        let reply = """
+        ```
+        https://www.youtube.com/watch?v=Ab_12345-67&t=3 | A, B | ignored
+        https://youtu.be/12345678901 | b | ignored
+        https://youtube.com.evil/watch?v=abcdefghijk | AB | bad host
+        https://youtu.be/abcdefghijk | C | bad member
+        https://youtu.be/short | A | bad id
+        ```
+        """
+        XCTAssertEqual(Gemini.parse(reply, count: 2), ["Ab_12345-67": [0, 1], "12345678901": [1]])
+        XCTAssertTrue(Gemini.parse(String(repeating: reply, count: 200), count: 2).isEmpty)
+        let many = (10000000000...10000000030).map { "https://youtu.be/\($0) | AB" }.joined(separator: "\n")
+        XCTAssertEqual(Gemini.parse(many, count: 2).count, 15)
+    }
+
+    func testGeminiImportPrivacyAndRepeats() async throws {
+        let (h, ids) = try await AppHarness.withPicks("Alice", "Bob")
+        let model = try XCTUnwrap(h.model)
+        let prompt = try XCTUnwrap(model.geminiPrompt)
+        XCTAssertFalse(prompt.contains("Alice"))
+        XCTAssertTrue(prompt.contains("last 12 months"))
+        let reply = "https://youtu.be/abcdefghijk | AB | untrusted text"
+        let count = try await model.importGemini(reply, prompt: prompt)
+        XCTAssertEqual(count, 1)
+        XCTAssertEqual(model.picks.first?.id, "abcdefghijk")
+        XCTAssertEqual(model.picks.first?.named, ids)
+        XCTAssertFalse(h.reasons.contains("untrusted"))
+        try await model.setShowName(false, for: ids[1])
+        XCTAssertTrue(model.picks.allSatisfy { $0.named.isEmpty })
+        let next = try XCTUnwrap(model.geminiPrompt)
+        XCTAssertTrue(next.contains("abcdefghijk"))
+        do {
+            _ = try await model.importGemini(reply, prompt: next)
+            XCTFail("Duplicate accepted")
+        } catch AppModel.ImportError.noNewVideos {}
+        await model.startVoting()
+        XCTAssertNil(model.geminiPrompt)
+    }
+}
