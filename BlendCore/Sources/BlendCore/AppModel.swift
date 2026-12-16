@@ -241,12 +241,14 @@ public final class AppModel {
     @discardableResult
     private func run(afterGroupChange: Bool) -> Task<Void, Never> {
         building?.cancel()
-        buildState = .running(afterGroupChange ? .findingVideos : .updatingSummaries)
+        buildState = .running(.updatingSummaries)
         picksFollowGroupChange = false
         let task = Task {
-            // Maintenance after a change event could cause the next one and never stop.
-            if !afterGroupChange { await maintain() }
             while !Task.isCancelled {
+                // Expired people are missing only until their refresh is done. This can't loop on the store's
+                // change events, because only someone leaving the group starts another round.
+                await maintain()
+                guard !Task.isCancelled else { return }
                 let generation = generation, members = members
                 guard members.count >= 2 else {
                     picks = []
