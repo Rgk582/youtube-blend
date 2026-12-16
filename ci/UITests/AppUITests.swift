@@ -239,7 +239,11 @@ final class BlendTests: AppUITestCase {
             button("Preview prompt").tap()
             tap("copyGemini")
             check(button("Copy Again").exists || find("copyGemini").label == "Copy Again", "Copied")
-            button("Cancel").tap()
+        }
+        step("Paste suggestions") {
+            UIPasteboard.general.setItems([["public.utf8-plain-text": "https://youtu.be/seed-05-155 | AB | ignore"]], options: [.localOnly: true])
+            tap("Paste")
+            see("Added 1 video.")
             waitFor(find("voteToolbar"), 5, "Back to picks")
         }
     }

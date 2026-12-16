@@ -1,10 +1,11 @@
 # YouTube Blend
 
 Find YouTube videos that everyone in a group of friends in the same room will enjoy, from their YouTube likes, subscriptions and optional watch history, and play them as a shared queue.
-Runs on: iPhone app (SwiftUI), built on GitHub Actions Macs.
+Runs on: iPhone app (SwiftUI), tested locally with Xcode and released through GitHub Actions.
 
 ## Commands
-No Xcode here: every build runs on GitHub Actions. Work on branch `fixes`, then push it to a job branch:
+Work on branch `fixes`. Prefer local Xcode and iPhone simulators. Run `swift test --package-path BlendCore` locally. For UI tests use a temporary project copy, since `python3 ci/add_uitests.py` edits project.yml. Run it before `xcodegen generate`, then use `xcodebuild test` with the Blend scheme and an available iPhone simulator. Keep generated files out of git.
+GitHub Actions job branches are also available:
 - `git push -qf origin fixes:wip` compiles (results on `ci-errors`), `fixes:coretest` runs `swift test` on BlendCore (`ci-core`), `fixes:fulltest` runs UI tests (`ci-fulltest`).
 - Read results: `git fetch -q origin ci-errors && git show origin/ci-errors:status.txt` (0 = pass; check `commit.txt` matches HEAD, see `errors.txt`, `output.txt` or `results.txt`).
 - Pushing `main` builds the unsigned `Blend.ipa` release: `gh api repos/Rgk582/youtube-blend/releases?per_page=1`.
