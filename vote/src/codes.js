@@ -14,7 +14,11 @@ export const randomBase64url = (n = 16) => enc(crypto.getRandomValues(new Uint8A
 export const KEY_RE = /^[A-Za-z0-9_-]{21}[AQgw]$/;
 const CODE_RE = /^[A-Za-z0-9_-]{32}$/;
 
-const hmacKey = secret => crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+function hmacKey(secret) {
+  // Without this a missing secret could sign with an empty key, and anyone could forge codes.
+  if (!secret) throw new Error('CODE_KEY is not set');
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+}
 
 async function tag(secret, body) {
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey(secret), body));

@@ -303,3 +303,8 @@ test('rounds over HTTP: a retried close after a lost response does not close the
   assert.equal(endRes.status, 200);
   assert.ok([404, 409].includes(candRes.status));
 });
+
+test('codes are never signed or accepted without the secret', async () => {
+  await assert.rejects(makeCode(undefined), /CODE_KEY/);
+  await assert.rejects(verifyCode('', await makeCode('k')), /CODE_KEY/);
+});
