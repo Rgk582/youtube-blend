@@ -224,6 +224,26 @@ final class BlendTests: AppUITestCase {
         let control = app.switches["nameToggle"].firstMatch
         control.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
     }
+    func testGemini() {
+        start()
+        build()
+        step("Gemini") {
+            tap("gemini")
+            waitFor(find("copyGemini"), 5, "Copy prompt")
+        }
+        step("Prompt") {
+            button("Preview prompt").tap()
+            usleep(400000)
+        }
+        step("Copy") {
+            button("Preview prompt").tap()
+            tap("copyGemini")
+            check(button("Copy Again").exists || find("copyGemini").label == "Copy Again", "Copied")
+            button("Cancel").tap()
+            waitFor(find("voteToolbar"), 5, "Back to picks")
+        }
+    }
+
     func testAdd() {
         start(0)
         step("First run") { see("Who’s Watching?") }

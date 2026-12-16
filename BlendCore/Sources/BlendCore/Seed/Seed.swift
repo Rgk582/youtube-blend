@@ -110,7 +110,7 @@ private actor SeedGoogle: AuthService, YouTubeAPI {
         if UserDefaults.standard.bool(forKey: "seed-slow-thumbnails") { try await Task.sleep(for: .seconds(5)) }
         return ids.compactMap { id -> Video? in
             let parts = id.split(separator: "-").compactMap { Int($0) }
-            guard parts.count == 2 else { return nil }
+            guard parts.count == 2, Self.channels.indices.contains(parts[0]), (0...999).contains(parts[1]) else { return nil }
             var video = Self.video(parts[0], parts[1])
             video.thumbnailURL = Self.thumbnail(parts[0], parts[1])
             return video
