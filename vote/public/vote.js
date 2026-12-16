@@ -260,10 +260,11 @@ async function save(videoId, value, retry = false) {
     setConn('');
     if (res.status === 200) {
       const round = s.round;
+      // accept() sees the pending edit, so a save answered after a round change shows "This round has closed."
+      accept(res.data, identity);
       s.pending = null;
       s.choice = null;
-      accept(res.data, identity);
-      if (s.round === round) advance();
+      if (s.round === round) advance(); else render();
       return;
     }
     if (res.status === 404) return showGone();
