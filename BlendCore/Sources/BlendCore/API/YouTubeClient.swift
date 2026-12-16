@@ -12,7 +12,8 @@ public actor YouTubeClient: YouTubeAPI {
     /// Every call this client makes costs 1 unit, retries included.
     public private(set) var unitsUsed = 0
 
-    public init(session: URLSession = .shared, retryDelay: Duration = .milliseconds(500)) {
+    /// The default session is ephemeral: a disk cache would keep account data out of reach of Forget and the 30 day expiry.
+    public init(session: URLSession = URLSession(configuration: .ephemeral), retryDelay: Duration = .milliseconds(500)) {
         self.session = session
         self.retryDelay = retryDelay
     }
