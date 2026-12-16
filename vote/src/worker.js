@@ -11,6 +11,7 @@ export const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'self'; img-src https://i.ytimg.com https://*.ytimg.com; frame-ancestors 'none'; base-uri 'none'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
+  'Strict-Transport-Security': 'max-age=31536000',
 };
 
 const json = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), {
@@ -143,6 +144,11 @@ async function api(request, url, env, limiters) {
 
 export async function handle(request, env, limiters = bindingLimiters(env)) {
   const url = new URL(request.url);
+  // Cloudflare also answers on port 80. ALLOW_HTTP is set only in .dev.vars, for wrangler dev.
+  if (url.protocol === 'http:' && !env.ALLOW_HTTP) {
+    url.protocol = 'https:';
+    return new Response(null, { status: 308, headers: { Location: url.href } });
+  }
   const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
   let res;
   if (isApi) {

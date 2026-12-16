@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeCode, verifyCode, randomBase64url, KEY_RE } from '../src/codes.js';
-import { cleanThumb, cleanName } from '../src/worker.js';
+import { cleanThumb, cleanName, handle } from '../src/worker.js';
 import { candidates, vid, makeEnv, client, stubLimiters, joinId, CODE_KEY, T0 } from './helpers.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -307,4 +307,17 @@ test('rounds over HTTP: a retried close after a lost response does not close the
 test('codes are never signed or accepted without the secret', async () => {
   await assert.rejects(makeCode(undefined), /CODE_KEY/);
   await assert.rejects(verifyCode('', await makeCode('k')), /CODE_KEY/);
+});
+
+test('plain HTTP is redirected to HTTPS before anything is served', async () => {
+  const { env, calls } = makeEnv();
+  for (const path of ['/s/abc', '/api/sessions/abc/state?since=1']) {
+    const res = await handle(new Request(`http://vote.ryanhq.me${path}`), env, stubLimiters());
+    assert.equal(res.status, 308);
+    assert.equal(res.headers.get('Location'), `https://vote.ryanhq.me${path}`);
+  }
+  assert.equal(calls.get, 0);
+  const dev = await handle(new Request('http://vote.ryanhq.me/s/abc'), { ...env, ALLOW_HTTP: '1' }, stubLimiters());
+  assert.equal(dev.status, 200);
+  assert.match(dev.headers.get('Strict-Transport-Security'), /max-age=/);
 });
