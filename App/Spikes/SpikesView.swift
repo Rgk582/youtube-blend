@@ -5,15 +5,15 @@ struct SpikesView: View {
     var body: some View {
         NavigationStack {
             List {
-                NavigationLink("Player spike") { PlayerSpike() }
                 NavigationLink("Sign-in spike") { AuthSpike() }
+                NavigationLink("YouTube link test") { LinkSpike() }
             }
             .navigationTitle("Spikes")
         }
     }
 }
 
-/// Plain timestamped log shared by both spikes.
+/// Plain timestamped log shared by the spikes.
 struct SpikeLog: View {
     let lines: [String]
     let id: String

@@ -30,7 +30,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
-        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        LSApplicationQueriesSchemes: [youtube]
         CFBundleURLTypes:
           - CFBundleURLName: google-oauth
             CFBundleURLSchemes: [com.googleusercontent.apps.368907719584-o3i44a37qj71vtr40gq30al496nadovp]

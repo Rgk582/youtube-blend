@@ -103,43 +103,29 @@ final class A_SmokeTests: AppUITestCase {
         launch()
         step("Root shows the spikes list") {
             waitFor(app.navigationBars["Spikes"], 10, "Spikes title")
-            waitFor(button("Player spike"), 5, "Player spike row")
+            waitFor(button("YouTube link test"), 5, "Link test row")
             waitFor(button("Sign-in spike"), 5, "Sign-in spike row")
         }
     }
 
-    /// Checks the player page loads with the bundle-id origin. Playback is only recorded, never asserted:
-    /// the CI simulator may not play video.
-    func test02_PlayerSpike() {
-        launch()
-        let log = app.staticTexts["player-log"]
-        step("Player page loads") {
-            _ = tapIf(button("Player spike"))
-            let origin = NSPredicate(format: "label CONTAINS %@", "origin=https://com.rgk582.blend")
-            let ok = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: origin, object: log)], timeout: 30) == .completed
-            check(ok, "player log shows the page origin line")
-            let f = app.webViews["player"].frame
-            mark("PLAYER FRAME \(f.width)x\(f.height)")
-            check(f.width >= 200 && f.height >= 200, "player at least 200 by 200")
-        }
-        step("Start, then record what happened") {
-            _ = tapIf(button("Start"))
-            sleep(15)
-            mark("PLAYER LOG AFTER START\n\(log.label)")
-        }
-        step("Skip to the end, then record sequencing") {
-            _ = tapIf(button("Skip to last 10 seconds"))
-            sleep(20)
-            mark("PLAYER LOG AFTER SKIP\n\(log.label)")
-        }
-    }
-
-    func test03_AuthSpike() {
+    func test02_AuthSpike() {
         launch()
         step("Sign-in screen renders") {
             _ = tapIf(button("Sign-in spike"))
             waitFor(button("Add account"), 10, "Add account button")
             waitFor(app.staticTexts["auth-log"], 5, "auth log")
+        }
+    }
+
+    /// Only checks the screen renders: tapping an open button would leave the app.
+    func test03_LinkSpike() {
+        launch()
+        step("Link test screen renders") {
+            _ = tapIf(button("YouTube link test"))
+            for b in ["Open one video", "Play 3 as a playlist", "Play 30 as a playlist", "Open one video (youtube:// scheme)"] {
+                waitFor(button(b), 10, "\(b) button")
+            }
+            waitFor(app.staticTexts["link-log"], 5, "link log")
         }
     }
 }
