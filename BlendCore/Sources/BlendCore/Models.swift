@@ -140,18 +140,26 @@ public struct Member: Sendable, Equatable {
     }
 }
 
+/// A piece of a "why this pick" line. `person` is set when the piece is that person's name.
+public struct ReasonPart: Sendable, Equatable {
+    public var text: String
+    public var person: PersonID?
+    public init(_ text: String, person: PersonID? = nil) { self.text = text; self.person = person }
+}
+
 public struct QueueItem: Sendable, Identifiable, Equatable {
     public var video: Video
     /// The "why this pick" line. Names a channel or broad topic only (C4).
-    public var explanation: String
-    /// The people `explanation` names, in the order they appear. Empty when it names nobody.
-    public var named: [PersonID]
+    public var reason: [ReasonPart]
     /// Per-member affinity after the sparse shrink, each in 0...1. Not shown on screen.
     public var affinities: [PersonID: Double]
     public var groupScore: Double
     public var id: String { video.id }
-    public init(video: Video, explanation: String, named: [PersonID] = [], affinities: [PersonID: Double], groupScore: Double) {
-        self.video = video; self.explanation = explanation; self.named = named; self.affinities = affinities; self.groupScore = groupScore
+    public var explanation: String { reason.map(\.text).joined() }
+    /// The people the reason names, in the order they appear. Empty when it names nobody.
+    public var named: [PersonID] { reason.compactMap(\.person) }
+    public init(video: Video, reason: [ReasonPart], affinities: [PersonID: Double], groupScore: Double) {
+        self.video = video; self.reason = reason; self.affinities = affinities; self.groupScore = groupScore
     }
 }
 

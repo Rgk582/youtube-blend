@@ -67,7 +67,7 @@ final class VoteClientTests: XCTestCase {
     private func item(title: String = "Title", channel: String = "Chan", thumb: String? = "https://i.ytimg.com/a.jpg") -> QueueItem {
         QueueItem(video: Video(id: "video000001", channelID: "UCsecret", channelTitle: channel, title: title, thumbnailURL: thumb,
                                tags: ["tag"], durationSeconds: 60, publishedAt: .distantPast),
-                  explanation: "Sam follows this", affinities: [UUID(): 1], groupScore: 1)
+                  reason: [ReasonPart("Sam follows this")], affinities: [UUID(): 1], groupScore: 1)
     }
 
     // MARK: Views

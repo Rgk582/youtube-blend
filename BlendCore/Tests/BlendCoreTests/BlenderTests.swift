@@ -197,6 +197,9 @@ final class BlenderTests: XCTestCase {
             let words = item.explanation.components(separatedBy: CharacterSet.letters.inverted)
             let expected = words.compactMap { word in members.first { $0.displayName == word }?.id }
             XCTAssertEqual(item.named, expected, item.explanation)
+            for part in item.reason {
+                XCTAssertEqual(members.first { $0.id == part.person }?.displayName, part.person == nil ? nil : part.text)
+            }
             counts.insert(item.named.count)
         }
         XCTAssertTrue(counts.isSuperset(of: [2, 4]), "\(counts)")

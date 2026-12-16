@@ -230,7 +230,7 @@ final class VoteClock: Clock, @unchecked Sendable {
 
     static func queue(_ count: Int) -> [QueueItem] {
         (0..<count).map {
-            QueueItem(video: Fixture.video("v\($0 + 1)", channel: "c\($0)"), explanation: "Sam likes this",
+            QueueItem(video: Fixture.video("v\($0 + 1)", channel: "c\($0)"), reason: [ReasonPart("Sam likes this")],
                       affinities: [:], groupScore: 1)
         }
     }
