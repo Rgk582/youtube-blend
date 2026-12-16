@@ -14,13 +14,10 @@ enum Gemini {
                 let name = pick.video.channelTitle.components(separatedBy: .newlines).joined(separator: " ")
                 if !channels.contains(name) { channels.append(name) }
             }
-            let topics = profile.topics.keys.filter { !$0.hasPrefix("category:") }.sorted {
+            let topics = profile.topics.keys.sorted {
                 let a = profile.topics[$0]!, b = profile.topics[$1]!
                 return a == b ? $0 < $1 : a > b
-            }.prefix(6).map { key in
-                let topic = key.components(separatedBy: "/").last ?? key
-                return (topic.removingPercentEncoding ?? topic).replacingOccurrences(of: "_", with: " ")
-            }
+            }.compactMap(Explanation.readable).prefix(6)
             var lines = ["Person \(label)"]
             if !channels.isEmpty { lines.append("Channels: " + channels.prefix(8).joined(separator: ", ")) }
             if !topics.isEmpty { lines.append("Topics: " + topics.joined(separator: ", ")) }

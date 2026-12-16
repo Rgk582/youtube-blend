@@ -20,7 +20,8 @@ jobs:
           set +e
           swift test --package-path BlendCore > test.log 2>&1
           echo $? > status.txt
-          tail -80 test.log > output.txt
+          grep -E "error:|Test Case .* failed" test.log > output.txt || true
+          tail -80 test.log >> output.txt
       - name: Save results to ci-core
         if: always()
         run: |

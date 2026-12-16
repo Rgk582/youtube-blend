@@ -112,6 +112,7 @@ private actor SeedGoogle: AuthService, YouTubeAPI {
             let parts = id.split(separator: "-").compactMap { Int($0) }
             guard parts.count == 2, Self.channels.indices.contains(parts[0]), (0...999).contains(parts[1]) else { return nil }
             var video = Self.video(parts[0], parts[1])
+            video.id = id
             video.thumbnailURL = Self.thumbnail(parts[0], parts[1])
             return video
         }

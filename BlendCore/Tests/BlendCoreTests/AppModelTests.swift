@@ -295,6 +295,29 @@ import XCTest
 }
 
 extension AppModelTests {
+    func testGeminiFullQueueAndVoting() async throws {
+        let model = await seeded(Seed(people: 3))
+        await model.build().value
+        let original = model.picks
+        let prompt = try XCTUnwrap(model.geminiPrompt)
+        XCTAssertTrue(prompt.contains("astronomy"))
+        let reply = """
+        https://youtu.be/seed-05-155 | ABC | discovery
+        https://youtu.be/seed-05-156 | AB | same channel
+        https://youtu.be/seed-99-159 | A | missing
+        """
+        let count = try await model.importGemini(reply, prompt: prompt)
+        XCTAssertEqual(count, 1)
+        XCTAssertEqual(model.picks.count, 30)
+        XCTAssertEqual(Array(model.picks.dropFirst()), Array(original.prefix(29)))
+        let first = try XCTUnwrap(model.picks.first)
+        XCTAssertEqual(first.video.channelID, "UC-5")
+        await model.startVoting()
+        await observed { model.vote.counts.finished == 2 }
+        XCTAssertTrue(model.vote.items.contains { $0.id == first.id })
+        await model.vote.endVoting().value
+    }
+
     func testGeminiParserLimitsAndHosts() {
         let reply = """
         ```
@@ -312,8 +335,9 @@ extension AppModelTests {
     }
 
     func testGeminiImportPrivacyAndRepeats() async throws {
-        let (h, ids) = try await AppHarness.withPicks("Alice", "Bob")
+        let (h, ids) = try await AppHarness.withPicks("account1", "account2")
         let model = try XCTUnwrap(h.model)
+        await model.rename(ids[0], to: "Alice")
         let prompt = try XCTUnwrap(model.geminiPrompt)
         XCTAssertFalse(prompt.contains("Alice"))
         XCTAssertTrue(prompt.contains("last 12 months"))
