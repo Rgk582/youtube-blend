@@ -2,16 +2,17 @@ import BlendCore
 import CoreImage.CIFilterBuiltins
 import SwiftUI
 
-private struct InvitationCode: View {
+struct InvitationCode: View {
     let url: URL
     let joined: Int
+    var purpose = "Scan to vote"
     @Environment(\.displayScale) private var scale
     @State private var code: CGImage?
     @State private var failed = false
     var body: some View {
         Group {
             if failed {
-                Text("Share the link to invite voters.")
+                Text("Use Share Link instead.")
             } else {
                 GeometryReader { g in
                     if let code {
@@ -31,7 +32,7 @@ private struct InvitationCode: View {
                                 .padding(4 * unit).background(Color.white)
                         }.frame(width: g.size.width, height: g.size.height)
                     }
-                }.frame(height: 220).accessibilityElement(children: .ignore).accessibilityLabel("Scan to vote")
+                }.frame(height: 220).accessibilityElement(children: .ignore).accessibilityLabel(Text(purpose))
             }
         }.task(id: url) {
             let filter = CIFilter.qrCodeGenerator()

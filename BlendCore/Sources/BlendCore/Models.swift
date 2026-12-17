@@ -135,6 +135,7 @@ public struct Member: Sendable, Equatable {
     public var displayName: String
     public var showName: Bool
     public var profile: TasteProfile
+    var isVisitor = false
     public init(id: PersonID, displayName: String, showName: Bool, profile: TasteProfile) {
         self.id = id; self.displayName = displayName; self.showName = showName; self.profile = profile
     }

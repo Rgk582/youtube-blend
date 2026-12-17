@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join Blend</title><link rel="stylesheet" href="/invite.css"><script type="module" src="/invite.js"></script></head>
+<body><main>
+<header>Blend<svg viewBox="0 0 120 44" aria-hidden="true"><path stroke="#ff9662" d="M0 6 C60 6 60 38 120 38"/><path stroke="#68dccc" d="M0 38 C60 38 60 6 120 6"/><path stroke="#ffd96d" d="M0 22 H120"/></svg></header>
+<section id="entry" hidden>
+<h1>Join the group</h1>
+<p>Your name and tastes are encrypted for the host for up to 4 hours. When voting starts, this tab joins the ballot with your name. Only the host sees voter names.</p>
+<label for="name">Your name</label><input id="name" maxlength="24" autocomplete="given-name" placeholder="First name">
+<label class="option"><input type="checkbox" id="remember">Remember me here for 7 days</label>
+<p>Saves your name and taste summary in this browser. Use only on a private device.</p>
+<div id="saved" hidden><button id="reuse">Use saved tastes</button><button id="forget" class="plain">Forget me on this device</button></div>
+<div id="google" hidden><p>This browser reads up to 50 likes and 50 subscriptions. The host gets channel IDs and category counts. Your Google sign-in stays here.</p><button id="authorize">Continue with Google</button></div>
+<fieldset><legend>Join as a guest</legend><p>Pick one or more interests.</p><div id="choices"></div></fieldset>
+<button id="guest">Join as Guest</button>
+</section>
+<section id="waiting" hidden><h1>You’re in</h1><p id="hello"></p><p>Keep this tab open. Voting will appear here when the host starts it.</p><button id="return" hidden>Return to voting</button><button class="plain" id="leave">Leave group</button></section>
+<p role="status" id="status">Opening invitation…</p><p>Names stay out of pick explanations. The host should ask before sharing combined topics with Gemini.</p><footer><a href="https://rgk582.github.io/youtube-blend/privacy.html">Privacy</a> · <a href="https://www.youtube.com/t/terms">YouTube Terms</a> · <a href="https://policies.google.com/privacy">Google Privacy</a></footer>
+</main></body></html>

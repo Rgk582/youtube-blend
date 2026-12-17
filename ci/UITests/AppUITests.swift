@@ -224,6 +224,21 @@ final class BlendTests: AppUITestCase {
         let control = app.switches["nameToggle"].firstMatch
         control.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
     }
+    func testInviteFriends() {
+        start(1)
+        step("Invite friends") {
+            tap("Invite Friends")
+            see("Scan to join")
+            waitFor(button("Share Link"), 5, "Share link")
+            usleep(500000)
+        }
+        step("Invitation stays open") {
+            tap("Done")
+            tap("Invite Friends")
+            see("Waiting for friends…")
+        }
+    }
+
     func testGemini() {
         start()
         build()

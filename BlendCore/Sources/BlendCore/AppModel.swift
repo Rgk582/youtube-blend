@@ -22,6 +22,14 @@ public final class AppModel {
     public private(set) var people: [AccountRecord] = []
     /// The people a blend would use, in saved order.
     public private(set) var members: [Member] = []
+    @ObservationIgnored var roomRequest: @Sendable (String, String?, [String:String]) async throws -> Data = FriendRoom.post
+    private var room: FriendRoom?
+    public private(set) var visitors: [Member] = []
+    public private(set) var inviteMessage: String?
+    public private(set) var inviting = false
+    public var inviteURL: URL? { room?.url }
+    public var canInvite: Bool { members.count > visitors.count }
+    private var roomRevision = 0
     private let secrets: any SecretStore
     private static let discoveryKey = "discovery.access"
     public var hasDiscoveryAccess: Bool { (try? secrets.read(Self.discoveryKey)) != nil }
@@ -30,7 +38,7 @@ public final class AppModel {
     private var previousSuggestions: Set<String> = []
     public private(set) var picks: [QueueItem] = []
     public private(set) var buildState = BuildState.idle
-    /// The picks on screen replaced earlier ones because someone left the group.
+    /// The picks on screen replaced earlier ones because the group changed.
     public private(set) var picksFollowGroupChange = false
     /// Picks YouTube accepted since the last `build()`.
     public private(set) var opened: Set<String> = []
@@ -44,7 +52,7 @@ public final class AppModel {
     @ObservationIgnored public let store: PeopleStore
     @ObservationIgnored public private(set) lazy var vote = makeVote()
 
-    /// Goes up whenever someone leaves the group. Picks and votes from an older generation are invalid (VC4).
+    /// Goes up when someone leaves or a visitor joins. Picks and votes from an older generation are invalid (VC4).
     @ObservationIgnored private(set) var generation = 0
     /// Each member's channel, which tells a reconnected person from a different one.
     @ObservationIgnored private var group: [PersonID: String] = [:]
@@ -148,9 +156,17 @@ public final class AppModel {
         let ready = Dictionary(uniqueKeysWithValues: accounts.filter { $0.state == .ready }.map { ($0.id, $0) })
         people = accounts
         members = candidates.filter { ready[$0.id] != nil }
+        if members.isEmpty, let old = room {
+            room = nil
+            visitors = []
+            roomRevision += 1
+            Task { _ = try? await roomRequest("/\(old.code)/end", old.host, [:]) }
+        }
+        members += visitors
         let previous = group
         group = Dictionary(uniqueKeysWithValues: members.map { ($0.id, ready[$0.id]?.channel?.id ?? "") })
-        if previous.contains(where: { group[$0.key] != $0.value }) {
+        let visitorJoined = visitors.contains { previous[$0.id] == nil }
+        if visitorJoined || previous.contains(where: { group[$0.key] != $0.value }) {
             generation += 1
             previousSuggestions = []
             guard !picks.isEmpty else { return }
@@ -200,6 +216,7 @@ public final class AppModel {
     }
 
     public func deleteAll() async {
+        await endInvites()
         try? secrets.delete(Self.discoveryKey)
         await remove({ [store] in await store.deleteAll() }, isDone: { self.people.isEmpty })
     }
@@ -257,7 +274,7 @@ public final class AppModel {
         let task = Task {
             while !Task.isCancelled {
                 // Expired people are missing only until their refresh is done. This can't loop on the store's
-                // change events, because only someone leaving the group starts another round.
+                // change events, because refreshing a saved account does not change the visitor roster.
                 await maintain()
                 guard !Task.isCancelled else { return }
                 let generation = generation, members = members
@@ -322,7 +339,7 @@ public final class AppModel {
 
     private func fetchVideos(for members: [Member], ids requested: [String]?) async throws -> [Video] {
         var rejection: any Error = PeopleError.auth(.invalidGrant)
-        for member in members {
+        for member in members where !member.isVisitor {
             do {
                 let token = try await store.accessToken(for: member.id)
                 if let requested {
@@ -488,5 +505,73 @@ extension AppModel {
         picks = withCurrentNames(Array(queue.prefix(Blender.targetLength)))
         if !picks.contains(where: { $0.id == failedToOpen }) { failedToOpen = nil }
         return fresh.count
+    }
+}
+
+extension AppModel {
+    public func invite() async {
+        guard room == nil, canInvite, !inviting else { return }
+        inviting = true
+        inviteMessage = nil
+        defer { inviting = false }
+        do {
+            let data = try await roomRequest("", nil, [:])
+            let created = try JSONDecoder().decode(FriendRoom.self, from: data)
+            guard canInvite else { return }
+            room = created
+        } catch { inviteMessage = "Couldn’t create the invite. Try again." }
+    }
+
+    public func watchInvites() async {
+        guard let room else { return }
+        while !Task.isCancelled && self.room?.code == room.code {
+            if clock.now.timeIntervalSince1970 * 1000 >= room.expiresAt {
+                await endInvites()
+                return
+            }
+            if isActive { await refreshInvites() }
+            try? await Task.sleep(for: .seconds(4))
+        }
+    }
+
+    public func refreshInvites(removing id: UUID? = nil) async {
+        guard let room else { return }
+        let revision = roomRevision
+        let voteCode = vote.phase == .ended ? nil : vote.linkURL?.lastPathComponent
+        let fields = id.map { ["id": $0.uuidString.lowercased()] } ?? voteCode.map { ["vote": $0] } ?? [:]
+        do {
+            let action = id == nil ? "sync" : "remove"
+            let data = try await roomRequest("/\(room.code)/\(action)", room.host, fields)
+            guard revision == roomRevision, self.room?.code == room.code else { return }
+            let roster = try JSONDecoder().decode(FriendRoom.Roster.self, from: data)
+            let next = roster.guests.compactMap { guest -> Member? in
+                if let existing = visitors.first(where: { $0.id == guest.id }) { return existing }
+                guard var member = try? room.member(guest) else { return nil }
+                member.isVisitor = true
+                return member
+            }
+            inviteMessage = next.count == roster.guests.count ? nil : "A friend couldn’t join. Share the full link again."
+            if next != visitors {
+                roomRevision += 1
+                visitors = next
+                await sync()
+            }
+        } catch FriendRoom.Failure.expired {
+            if self.room?.code == room.code { await endInvites() }
+        } catch {
+            if self.room?.code == room.code { inviteMessage = "Couldn’t update the group. Retrying…" }
+        }
+    }
+
+    public func endInvites() async {
+        guard let room else { return }
+        self.room = nil
+        roomRevision += 1
+        inviteMessage = nil
+        visitors = []
+        await sync()
+        do { _ = try await roomRequest("/\(room.code)/end", room.host, [:]) }
+        catch FriendRoom.Failure.expired {}
+        catch { inviteMessage = "Removed here. The link may stay open until it expires." }
     }
 }

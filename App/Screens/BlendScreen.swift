@@ -66,7 +66,7 @@ private struct Building: View {
         }
     }
     var body: some View {
-        let slots = model.slots
+        let slots = model.slots + model.visitors.indices.map { model.people.count + $0 }
         GeometryReader { g in
             ScrollView {
                 VStack(spacing: 46) {

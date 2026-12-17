@@ -46,7 +46,7 @@ public enum Blender {
     public static func blend(members: [Member], candidates: [Video], now: Date) -> BlendOutcome {
         guard members.count >= 2 else { return .needsMoreMembers }
         let likedSets = members.map { Set($0.profile.liked.map(\.id)) }
-        let confidence = members.map { Scoring.confidence($0.profile) }
+        let confidence = members.map { $0.isVisitor ? 1 : Scoring.confidence($0.profile) }
 
         var seen = Set<String>()
         let scored: [Scored] = candidates.compactMap { video in

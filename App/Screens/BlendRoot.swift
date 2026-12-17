@@ -47,6 +47,7 @@ private struct RootContent: View {
                         }
                     }
             }
+            .task(id: model.inviteURL) { await model.watchInvites() }
             .sheet(isPresented: $nav.adding) { SignInSheet() }
             .environment(nav)
             .environment(\.gutter, g.size.width < 375 ? 16 : 22)
@@ -130,13 +131,16 @@ private struct GroupScreen: View {
                         VStack(alignment: .leading, spacing: 16) {
                             Text("Who’s Watching?").heading()
                             Text(
-                                "Add yourself, then pass the phone to a friend. Blend needs two people to pick videos for the group."
+                                "Sign in on this phone, then invite friends from theirs. Blend needs two people to pick videos."
                             )
                             add.padding(.top, 8)
                         }.padding(.horizontal, pad).padding(.top, 20)
                     } else {
                         SectionTitle("People").padding(.horizontal, pad).padding(.top, 12)
                         Roster()
+                        if model.canInvite {
+                            FriendInvites().padding(.horizontal, pad).padding(.top, 12)
+                        }
                         add.padding(.horizontal, pad).padding(.top, 12)
                         if inlineControls { controls }
                     }
@@ -153,7 +157,7 @@ private struct GroupScreen: View {
             nav.adding = true
         } label: {
             Label("Add Person", systemImage: "plus")
-        }.buttonStyle(ActionStyle(primary: !ready))
+        }.buttonStyle(ActionStyle(primary: !model.canInvite))
     }
     private var controls: some View {
         VStack(spacing: 8) {
@@ -170,7 +174,7 @@ private struct GroupScreen: View {
                     case .temporarilyUnavailable: Text("\(model.name(p)) is temporarily unavailable.")
                     }
                 }
-            } else if model.people.count > model.members.count {
+            } else if model.people.count + model.visitors.count > model.members.count {
                 Text("Only people marked Ready take part.")
             }
             Button("Blend") {

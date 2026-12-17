@@ -14,7 +14,7 @@ p,li{margin:0 0 12px}.dim{color:var(--dim)}a{color:var(--link)}ul{padding-left:2
 <p>Blend uses YouTube API Services to read your YouTube data. By using Blend you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>What Blend reads</h2>
-<p>When you sign in with Google, Blend asks for read-only access to your YouTube account. It reads:</p>
+<p>When you sign in on the host iPhone, Blend asks for read-only access to your YouTube account. It reads:</p>
 <ul>
 <li>your channel name and channel ID</li>
 <li>videos you have liked</li>
@@ -27,7 +27,12 @@ p,li{margin:0 0 12px}.dim{color:var(--dim)}a{color:var(--link)}ul{padding-left:2
 <p>Blend turns this data into a short taste summary and compares it with the summaries of the other people in the group to choose videos. A pick can show a short reason, such as a channel that several people follow, with your name. You can turn your name off. Your lists of likes, subscriptions and playlists are never shown on screen.</p>
 
 <h2>Where it is stored</h2>
-<p>Your sign-in, your lists and your taste summary stay on the iPhone running Blend. They are never sent to a server run by Blend. Optional features share limited information as described below.</p>
+<p>For people signed in on the host iPhone, sign-ins, lists and individual taste summaries stay there. Optional features share limited information as described below.</p>
+<h2>Joining by invitation</h2>
+<p>Anyone with the invitation can join until it ends or fills up. Guests choose interests manually. When Google sign-in is available, your browser can instead read the categories and channel IDs of up to 50 liked videos and up to 50 subscriptions. It keeps your Google token on your device. The summary includes category counts, up to 12 subscribed channel IDs and like counts for up to 12 channels.</p>
+<p>Your browser encrypts your name and summary for the host phone. Blend’s Cloudflare server relays the encrypted data, a random identifier and a session key for up to four hours. The host phone decrypts it in memory to make picks. The host sees your name. Choosing Leave Group, being removed by the host or ending invitations removes your entry from the server when connected. If the connection fails, the invitation still expires.</p>
+<p>This tab keeps a temporary key and name to resume the invitation. Remember Me saves your name and summary on this browser for reuse for seven days. Expired entries are removed when you next open an invitation. Choose Forget Me on a new invitation or clear this site’s data to remove them sooner.</p>
+<p>When voting starts, an open invitation automatically joins the ballot with your name. Vote data is separate and follows the retention rules below. The host should ask before sending combined interests to Gemini.</p>
 <h2>Find More with Gemini</h2>
 <p>With the group’s permission, Blend sends up to ten combined topics through its Cloudflare server to Google Gemini to suggest searches. YouTube receives the searches through a signed-in account. To rank results, Gemini receives the topics and public video IDs, titles, ages and whether each channel is new to the group. Blend does not send names, sign-ins, individual taste summaries or lists to Gemini. Topics may still reveal interests.</p>
 <p>Blend stores a host access code in the phone’s Keychain. Delete All Data removes it. The server saves usage counts, not topics or results. Cloudflare and Google process requests under their own policies. You can keep using Blend without Gemini.</p>
@@ -35,7 +40,7 @@ p,li{margin:0 0 12px}.dim{color:var(--dim)}a{color:var(--link)}ul{padding-left:2
 <p>Your sign-in is kept in the iPhone's Keychain so Blend can refresh your data. Your taste summary is kept in the app's private storage.</p>
 
 <h2 id="voting">Group voting</h2>
-<p>The owner of the phone can start a vote so friends can choose between the picks on their own phones, at vote.ryanhq.me. Voting is optional, and nothing is sent there until the owner starts a vote.</p>
+<p>The owner of the phone can start a vote so friends can choose between the picks on their own phones, at vote.ryanhq.me. Voting is optional. Opening a group invitation can also connect you to a ballot, as described above.</p>
 <p><strong>What the app sends.</strong> For each pick: the video ID, title, channel name, thumbnail link and its place in the group's order. Anyone with the vote link can see the picks and the result. The app does not send your name, your likes, subscriptions or playlists, your taste summary, or the reason a video was picked.</p>
 <p><strong>What voters send.</strong> The name they type, their yes or no answers and their ratings. Only the phone's owner sees the names. Voters never see each other's names or answers. The result shows everyone the total score of each finalist.</p>
 <p><strong>How long it is kept.</strong> When the owner taps End Voting, the names, answers and picks are deleted at once. You can't open a vote once 24 hours have passed since it started. Its data is deleted then, and if that fails the server tries again every hour.</p>

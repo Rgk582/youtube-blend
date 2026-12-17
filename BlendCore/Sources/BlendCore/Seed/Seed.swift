@@ -35,9 +35,16 @@ public struct Seed: Sendable {
     public func makeModel(sleep: @escaping @Sendable (Duration) async -> Void = { try? await Task.sleep(for: $0) },
                           openURL: @escaping @MainActor (URL) async -> Bool = { _ in true }) -> AppModel {
         let google = SeedGoogle(seed: self)
-        return AppModel(auth: google, api: google, secrets: SeedSecrets(), voteService: SeedVotes(outcome: vote),
+        let model = AppModel(auth: google, api: google, secrets: SeedSecrets(), voteService: SeedVotes(outcome: vote),
                         directory: .temporaryDirectory.appending(path: "seed-\(UUID().uuidString)"), region: "US",
                         sleep: sleep, discovery: { request, _ in request.candidates?.map(\.id) ?? ["astronomy", "food"] }, openURL: openURL)
+        model.roomRequest = { path, _, _ in
+            if path.isEmpty {
+                return Data(#"{"code":"testInvitation000000000000000000","host":"test","expiresAt":4102444800000}"#.utf8)
+            }
+            return Data(#"{"guests":[]}"#.utf8)
+        }
+        return model
     }
 
     /// Call before `AppModel.start()`.

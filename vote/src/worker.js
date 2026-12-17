@@ -1,3 +1,4 @@
+import { rooms, runRoom } from './rooms.js';
 import { cleanDiscovery, generate, reserve } from './discovery.js';
 import * as L from './logic.js';
 import { makeCode, verifyCode, randomBase64url, randomInt, KEY_RE } from './codes.js';
@@ -169,7 +170,14 @@ export async function handle(request, env, limiters = bindingLimiters(env)) {
   }
   const isApi = url.pathname === '/api' || url.pathname.startsWith('/api/');
   let res;
-  if (url.pathname === '/api/discovery') {
+  const joinPage = /^\/invite\/[\w-]{32}$/.test(url.pathname);
+  if (joinPage) {
+    res = await env.ASSETS.fetch(new Request(new URL('/invite', url)));
+  } else if (url.pathname === '/api/invite-config') {
+    res = json(200, { client: env.GOOGLE_WEB_CLIENT_ID || null });
+  } else if (url.pathname === '/api/rooms' || url.pathname.startsWith('/api/rooms/')) {
+    res = await rooms(request, url, env, limiters, readBody);
+  } else if (url.pathname === '/api/discovery') {
     res = await discovery(request, env, limiters);
   } else if (isApi) {
     res = await api(request, url, env, limiters);
@@ -181,6 +189,10 @@ export async function handle(request, env, limiters = bindingLimiters(env)) {
   }
   const out = new Response(res.body, res);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+  if (joinPage || url.pathname === '/invite') {
+    out.headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com; style-src 'self' https://accounts.google.com/gsi/style; frame-ancestors 'none'; base-uri 'none'");
+    out.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  }
   if (isApi) out.headers.set('Cache-Control', 'no-store');
   return out;
 }
@@ -198,6 +210,7 @@ export class VoteSession {
   async fetch(request) {
     const { op, key, args } = await request.json();
     try {
+      if (op === 'room') return runRoom(this.ctx.storage, this.now(), key, args);
       if (op === 'reserveDiscovery') return json(reserve(this.ctx.storage, this.now()) ? 204 : 429);
       const out = await this.run(op, key, args);
       return out === null ? json(204) : json(200, out);
