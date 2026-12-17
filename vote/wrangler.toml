@@ -65,3 +65,7 @@ namespace_id = "1003"
 # No request logs of our own (rule V5).
 [observability]
 enabled = false
+
+[vars]
+# Public browser OAuth identifier. No client secret is used.
+GOOGLE_WEB_CLIENT_ID = "368907719584-kt10j1ich1v29d6l2bb33nh62qctr0vv.apps.googleusercontent.com"
